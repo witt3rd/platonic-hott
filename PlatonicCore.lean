@@ -3,6 +3,7 @@ module
 public import PlatonicCore.Foundations.RepresentationTypes
 public import PlatonicCore.Transport.TransportTypes
 public import PlatonicCore.Transport.SignedPermTypes
+public import PlatonicCore.Geometry.LocalGlobalTypes
 
 @[expose] public section
 
