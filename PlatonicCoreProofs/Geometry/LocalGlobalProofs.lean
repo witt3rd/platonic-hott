@@ -98,6 +98,29 @@ def localAtlas_constant_glues_global {G : Type u} {P : Type v} {X : Type w}
     rw [hConst x] at hx
     exact hx
 
+/-- **Čech Cocycle Descent (Trivial Transition Cocycle Glues Globally):**
+    if a `LocalAtlas` on a reflexive cover with basepoint `c₀ : X` has trivial
+    transition cocycle (`∀ c, atlas.transition c₀ c = grp.one`), it glues into a
+    global constructive `AlignmentWitness` with pose `atlas.poseAt c₀`. -/
+def localAtlas_trivial_cocycle_glues_global {G : Type u} {P : Type v} {X : Type w}
+    {grp : SymGroup G} {act : SymAction grp P}
+    {nbhd : NeighborhoodSystem X} {f g : X → P}
+    (hRefl : ∀ x : X, nbhd.inPatch x x)
+    (atlas : LocalAtlas act nbhd f g)
+    (c₀ : X) (hTriv : ∀ c : X, atlas.transition c₀ c = grp.one) :
+    AlignmentWitness act f g :=
+  localAtlas_constant_glues_global hRefl atlas (atlas.poseAt c₀) fun c => by
+    have h := hTriv c
+    unfold LocalAtlas.transition at h
+    calc
+      atlas.poseAt c = grp.mul (atlas.poseAt c) grp.one := (grp.mul_one _).symm
+      _ = grp.mul (atlas.poseAt c) (grp.mul (grp.inv (atlas.poseAt c₀)) (atlas.poseAt c₀)) := by
+            rw [grp.mul_left_inv]
+      _ = grp.mul (grp.mul (atlas.poseAt c) (grp.inv (atlas.poseAt c₀))) (atlas.poseAt c₀) :=
+            (grp.mul_assoc _ _ _).symm
+      _ = grp.mul grp.one (atlas.poseAt c₀) := by rw [h]
+      _ = atlas.poseAt c₀ := grp.one_mul _
+
 /-! ## 2. Concrete Counterexample: Local Alignment Does Not Imply Global Alignment -/
 
 /-- Explicit constructive `LocalAtlas` aligning `modelA` and `modelB` on `twoPatchNbhd`:
@@ -130,6 +153,12 @@ theorem local_does_not_imply_global_witness :
   have ha := he .a
   have hc := he .c
   cases e <;> simp [rot90Action, Rot90.actVec, modelA, modelB] at ha hc
+
+/-- Concrete non-trivial Čech transition cocycle witness on `twoPatchAtlas`:
+    transitioning from patch `a` to patch `c` incurs the non-identity rotation `r90 ≠ r0`. -/
+theorem twoPatchAtlas_nontrivial_cocycle :
+    twoPatchAtlas.transition .a .c = .r90 ∧ twoPatchAtlas.transition .a .c ≠ rot90Group.one := by
+  decide
 
 /-! ## 3. Polynomial-Functor View Bundle Theorems (Pre-`witt3rd/Poly` Bridge) -/
 
