@@ -2,6 +2,7 @@ module
 
 public import PlatonicCoreProofs.Foundations.RepresentationProofs
 public import PlatonicCoreProofs.Transport.TransportProofs
+public import PlatonicCoreProofs.Transport.SignedPermProofs
 
 public section
 

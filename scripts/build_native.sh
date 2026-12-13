@@ -25,10 +25,12 @@ if [ ! -d "$vbm_rt_inc" ]; then
 fi
 
 ir_c=".lake/build/ir/PlatonicCore/Transport/TransportTypes.c"
-if [ ! -f "$ir_c" ]; then
+ir_b8_c=".lake/build/ir/PlatonicCore/Transport/SignedPermTypes.c"
+if [ ! -f "$ir_c" ] || [ ! -f "$ir_b8_c" ]; then
   lake build PlatonicCore >/dev/null
 fi
 [ -f "$ir_c" ] || { echo "build_native: $ir_c missing after lake build" >&2; exit 1; }
+[ -f "$ir_b8_c" ] || { echo "build_native: $ir_b8_c missing after lake build" >&2; exit 1; }
 
 tc=$(dirname "$(dirname "$(readlink -f "$(command -v lean)")")")
 tmp=$(mktemp -d)
@@ -57,6 +59,7 @@ cf_abi=(
 )
 
 clang "${cf_lean[@]}" -c "$ir_c" -o "$tmp/transport_types.o"
+clang "${cf_lean[@]}" -c "$ir_b8_c" -o "$tmp/signed_perm_types.o"
 clang "${cf_abi[@]}" -c "$here/abi/platonic_hott.c" -o "$tmp/abi.o"
 
 keep=(
@@ -68,6 +71,16 @@ keep=(
   platonic_hott_c4_transport_probe_eval
   platonic_hott_c4_materialize_view
   platonic_hott_c4_transport_probe_batch
+  platonic_hott_b8_id_pose
+  platonic_hott_b8_valid_pose
+  platonic_hott_b8_src_lane
+  platonic_hott_b8_neg_bit
+  platonic_hott_b8_inv_pose
+  platonic_hott_b8_compose_pose
+  platonic_hott_b8_act_vec8
+  platonic_hott_b8_dot8
+  platonic_hott_b8_materialize_view
+  platonic_hott_b8_transport_probe_batch
 )
 
 und_args=()
@@ -75,7 +88,8 @@ for k in "${keep[@]}"; do
   und_args+=(--undefined="$k")
 done
 
-ld.lld -r --gc-sections "${und_args[@]}" -o "$tmp/all.o" "$tmp/transport_types.o" "$tmp/abi.o"
+ld.lld -r --gc-sections "${und_args[@]}" -o "$tmp/all.o" \
+  "$tmp/transport_types.o" "$tmp/signed_perm_types.o" "$tmp/abi.o"
 printf '%s\n' "${keep[@]}" > "$tmp/keep.txt"
 objcopy --keep-global-symbols="$tmp/keep.txt" "$tmp/all.o" "$out/platonic_core.o"
 

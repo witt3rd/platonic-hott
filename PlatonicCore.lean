@@ -2,6 +2,7 @@ module
 
 public import PlatonicCore.Foundations.RepresentationTypes
 public import PlatonicCore.Transport.TransportTypes
+public import PlatonicCore.Transport.SignedPermTypes
 
 @[expose] public section
 

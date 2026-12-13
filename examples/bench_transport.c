@@ -99,6 +99,136 @@ static void verify_axioms_and_witnesses(void) {
   printf("[PASS] Verified {apple, elephant, rat} witness and exhaustive INT64_MIN/MAX C4 laws.\n");
 }
 
+static uint32_t random_b8_pose(uint64_t *rng) {
+  uint8_t perm[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+  for (uint8_t i = 7; i > 0; --i) {
+    uint8_t j = (uint8_t)(splitmix64(rng) % (uint64_t)(i + 1));
+    uint8_t tmp = perm[i];
+    perm[i] = perm[j];
+    perm[j] = tmp;
+  }
+  uint32_t pose = 0;
+  uint8_t signs = (uint8_t)(splitmix64(rng) & 0xFFu);
+  for (uint8_t i = 0; i < 8; ++i) {
+    pose |= ((uint32_t)(perm[i] & 7u)) << (i * 3u);
+  }
+  pose |= ((uint32_t)signs) << 24u;
+  return pose;
+}
+
+static void verify_and_bench_b8(void) {
+  uint64_t rng = 0x4238506c61746f6eull;
+  const uint32_t id = platonic_hott_b8_id_pose();
+  check_or_die(platonic_hott_b8_valid_pose(id) == 1, "B8 id valid");
+  check_or_die(platonic_hott_b8_inv_pose(id) == id, "B8 id inv");
+  check_or_die(platonic_hott_b8_valid_pose(0u) == 0, "B8 all-zero pose rejected");
+
+  /* Verify 2,000 random B8 poses (out of 10,321,920) on extreme INT64_MIN/MAX + random 8D vectors. */
+  platonic_vec8_t edge_u = {{INT64_MIN, INT64_MAX, -1, 0, 1, INT64_MIN + 7, -42, INT64_MAX - 9}};
+  platonic_vec8_t edge_v = {{INT64_MAX, INT64_MIN, 3, -5, INT64_MIN, 11, 13, -1}};
+  for (int t = 0; t < 2000; ++t) {
+    uint32_t p1 = random_b8_pose(&rng);
+    uint32_t p2 = random_b8_pose(&rng);
+    uint32_t inv1 = platonic_hott_b8_inv_pose(p1);
+    uint32_t comp = platonic_hott_b8_compose_pose(p2, p1);
+    check_or_die(platonic_hott_b8_valid_pose(p1) == 1, "B8 random pose valid");
+    check_or_die(platonic_hott_b8_valid_pose(inv1) == 1, "B8 inv pose valid");
+    check_or_die(platonic_hott_b8_valid_pose(comp) == 1, "B8 composed pose valid");
+    check_or_die(platonic_hott_b8_compose_pose(inv1, p1) == id, "B8 left inverse");
+    check_or_die(platonic_hott_b8_compose_pose(p1, inv1) == id, "B8 right inverse");
+
+    platonic_vec8_t au = platonic_hott_b8_act_vec8(p1, edge_u);
+    platonic_vec8_t av = platonic_hott_b8_act_vec8(p1, edge_v);
+    platonic_vec8_t back = platonic_hott_b8_act_vec8(inv1, au);
+    platonic_vec8_t c1 = platonic_hott_b8_act_vec8(p2, au);
+    platonic_vec8_t c2 = platonic_hott_b8_act_vec8(comp, edge_u);
+    for (int i = 0; i < 8; ++i) {
+      check_or_die(back.v[i] == edge_u.v[i], "B8 action inverse");
+      check_or_die(c1.v[i] == c2.v[i], "B8 action composition");
+    }
+    check_or_die(
+        platonic_hott_b8_dot8(au, av) == platonic_hott_b8_dot8(edge_u, edge_v),
+        "B8 dot8 invariance on INT64_MIN/MAX");
+  }
+  printf("[PASS] Verified 2,000 random B8 subset O(8) poses (10.3M group) on INT64_MIN/MAX 8D vectors.\n");
+
+  constexpr size_t N = 65536;
+  constexpr size_t K = 32;
+  constexpr int ITERS = 20;
+
+  platonic_vec8_t *canonical = calloc(N, sizeof(platonic_vec8_t));
+  platonic_vec8_t *all_views = calloc(K * N, sizeof(platonic_vec8_t));
+  uint32_t *poses = calloc(K, sizeof(uint32_t));
+  int64_t *scores_canon = calloc(N, sizeof(int64_t));
+  int64_t *scores_brute = calloc(K * N, sizeof(int64_t));
+  check_or_die(canonical && all_views && poses && scores_canon && scores_brute, "calloc B8");
+
+  for (size_t i = 0; i < N; ++i) {
+    for (int j = 0; j < 8; ++j) {
+      canonical[i].v[j] = (int64_t)splitmix64(&rng);
+    }
+  }
+  for (size_t k = 0; k < K; ++k) {
+    poses[k] = random_b8_pose(&rng);
+    platonic_hott_b8_materialize_view(poses[k], canonical, N, all_views + k * N);
+  }
+  platonic_vec8_t w;
+  for (int j = 0; j < 8; ++j) {
+    w.v[j] = (int64_t)splitmix64(&rng);
+  }
+
+  volatile int64_t sink = 0;
+  uint64_t t0 = now_ns();
+  for (int it = 0; it < ITERS; ++it) {
+    for (size_t k = 0; k < K; ++k) {
+      platonic_hott_b8_transport_probe_batch(
+          poses[k], w, all_views + k * N, N, scores_brute + k * N);
+    }
+    sink ^= scores_brute[it % (K * N)];
+  }
+  uint64_t t_brute_ns = now_ns() - t0;
+
+  uint64_t t1 = now_ns();
+  for (int it = 0; it < ITERS; ++it) {
+    platonic_hott_b8_transport_probe_batch(id, w, canonical, N, scores_canon);
+    sink ^= scores_canon[it % N];
+  }
+  uint64_t t_shape_ns = now_ns() - t1;
+
+  for (size_t k = 0; k < K; ++k) {
+    for (size_t i = 0; i < N; ++i) {
+      if (scores_brute[k * N + i] != scores_canon[i]) {
+        fprintf(stderr, "B8 MISMATCH at view %zu, point %zu\n", k, i);
+        exit(1);
+      }
+    }
+  }
+
+  const double mem_brute_mib = (double)(K * N * sizeof(platonic_vec8_t)) / (1024.0 * 1024.0);
+  const double mem_shape_mib =
+      (double)(N * sizeof(platonic_vec8_t) + K * sizeof(uint32_t)) / (1024.0 * 1024.0);
+  const double ms_brute = (double)t_brute_ns / 1e6 / ITERS;
+  const double ms_shape = (double)t_shape_ns / 1e6 / ITERS;
+
+  printf("[PASS] B8 bit-exact agreement across all %zu x %zu = %zu 8D view-point evaluations.\n",
+         K, N, K * N);
+  printf("\n=== 8D B8 Cost Comparison (N=%zu concepts, K=%zu aligned B8 views, 4B pose tags) ===\n",
+         N, K);
+  printf("  Memory  (brute-force K views)       : %8.2f MiB\n", mem_brute_mib);
+  printf("  Memory  (1 canonical shape + K tags): %8.4f MiB (%.2fx reduction)\n",
+         mem_shape_mib, mem_brute_mib / mem_shape_mib);
+  printf("  Compute (score all K views)         : %8.3f ms / pass\n", ms_brute);
+  printf("  Compute (certified canonical-once)  : %8.3f ms / pass (%.2fx speedup)\n",
+         ms_shape, ms_brute / ms_shape);
+  (void)sink;
+
+  free(canonical);
+  free(all_views);
+  free(poses);
+  free(scores_canon);
+  free(scores_brute);
+}
+
 int main(void) {
   verify_axioms_and_witnesses();
 
@@ -180,5 +310,8 @@ int main(void) {
   free(poses);
   free(scores_canon);
   free(scores_brute);
+
+  printf("\n");
+  verify_and_bench_b8();
   return 0;
 }

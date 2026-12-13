@@ -42,9 +42,11 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && ./s
 - `PlatonicCore.lean`, `PlatonicCore/` — `Init`-only executable Lean 4.36.0 core library (C23 codegen target, `nl-fast` verified):
   - `PlatonicCore/Foundations/RepresentationTypes.lean` — `SymGroup`, `SymAction`, `AlignedUpTo`, `KernelInvariant`, JEPA `PositivePairSystem` / `ViewConsistent`, realist `FactorsThroughWorld`, and concrete $C_4$ orthogonal setup on `{apple, elephant, rat}`.
   - `PlatonicCore/Transport/TransportTypes.lean` — `Type`-valued `AlignmentWitness`, groupoid composition, `transportModel`, `transportProbe`, `ShapePoseFamily`, and `@[export]`-ready `Int64` $C_4$ transport kernels.
+  - `PlatonicCore/Transport/SignedPermTypes.lean` — arbitrary-dimension hyperoctahedral group `SignedPerm d` ($B_d \subset O(d)$) and `@[export]` packed 4-byte (`UInt32`) $B_8 \subset O(8)$ kernels (`10,321,920` symmetries).
 - `PlatonicCoreProofs.lean`, `PlatonicCoreProofs/` — proof-only library (never linked into C23, `nl-fast` verified):
   - `PlatonicCoreProofs/Foundations/RepresentationProofs.lean` — equivalence laws, kernel/JEPA/world-factoring invariance, and `vision_language_platonic_witness`.
   - `PlatonicCoreProofs/Transport/TransportProofs.lean` — transport-instead-of-recompute theorem (`(transportProbe w h) ∘ g = h ∘ f`), shape+pose factoring invariance, and `Int64` ring-invariance proofs for C23 kernels.
+  - `PlatonicCoreProofs/Transport/SignedPermProofs.lean` — `SymGroup`/`SymAction` for `SignedPerm d`, unconditional `d`-dimensional `Int64` dot-product invariance (`dotFinI64_signedPerm_invariant`), and packed $B_8$ witnesses.
 - `include/platonic_hott.h`, `abi/platonic_hott.c`, `scripts/build_native.sh` — freestanding zero-libc C23 ABI & build pipeline producing `libplatonic_core.{a,so}` (`nm -u` empty).
 - `examples/bench_transport.c` — C23 differential verification (`{apple, elephant, rat}` + `INT64_MIN/MAX`) and shape+pose vs. brute-force cost benchmark.
 - `docs/ROADMAP.md` — phased formalization plan connecting `PlatonicCore`, `witt3rd/HoTTLean` (`SetModel` / univalence / HITs), `witt3rd/Poly`, and Mathlib `ℝ` extraction.
