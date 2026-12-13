@@ -32,6 +32,9 @@ rsync -az --delete --exclude .lake --exclude .git \
 # Build PlatonicCore + PlatonicCoreProofs (default, zero-Mathlib) + dual-kernel verify with nano-lean (nl-fast)
 ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake build'
 ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake env nl-fast --olean PlatonicCore && lake env nl-fast --olean PlatonicCoreProofs'
+
+# Build freestanding zero-libc C23 library (`libplatonic_core.{a,so}`, `nm -u` empty) + run C23 verification/benchmark
+ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && ./scripts/build_native.sh .build/native && clang -std=c23 -O2 -Wall -Wextra -Werror -Iinclude examples/bench_transport.c .build/native/libplatonic_core.a -o .build/bench_transport && .build/bench_transport'
 ```
 
 ## Map
@@ -42,6 +45,8 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lak
 - `PlatonicCoreProofs.lean`, `PlatonicCoreProofs/` — proof-only library (never linked into C23, `nl-fast` verified):
   - `PlatonicCoreProofs/Foundations/RepresentationProofs.lean` — equivalence laws, kernel/JEPA/world-factoring invariance, and `vision_language_platonic_witness`.
   - `PlatonicCoreProofs/Transport/TransportProofs.lean` — transport-instead-of-recompute theorem (`(transportProbe w h) ∘ g = h ∘ f`), shape+pose factoring invariance, and `Int64` ring-invariance proofs for C23 kernels.
+- `include/platonic_hott.h`, `abi/platonic_hott.c`, `scripts/build_native.sh` — freestanding zero-libc C23 ABI & build pipeline producing `libplatonic_core.{a,so}` (`nm -u` empty).
+- `examples/bench_transport.c` — C23 differential verification (`{apple, elephant, rat}` + `INT64_MIN/MAX`) and shape+pose vs. brute-force cost benchmark.
 - `docs/ROADMAP.md` — phased formalization plan connecting `PlatonicCore`, `witt3rd/HoTTLean` (`SetModel` / univalence / HITs), `witt3rd/Poly`, and Mathlib `ℝ` extraction.
 - `CONTRIBUTING.md` — machine-agnostic Lean 4.36.0 setup, verification, and contribution guide.
 - `mise.toml`, `lean-toolchain`, `lakefile.toml` — Lean `4.36.0` toolchain and Lake config.
