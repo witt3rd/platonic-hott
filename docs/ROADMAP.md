@@ -48,10 +48,10 @@ Formalizing the **Platonic Representation Hypothesis (PRH)** (Huh et al. 2024; J
 - [x] Verified semantic compilation (`PlatonicHoTT/Semantics.lean`): compile all nine synthetic PRH theorems into `GroupoidModel.SetModel.uHomSeq` morphisms (`sem_*`, `sem_*_tp`) with zero `sorry` / zero custom axioms.
 - [x] Concrete `C₄` & packed 4-byte `B₈` C23 equivalence bridge (`PlatonicHoTT/Bridge.lean`): prove `c4Equiv_transportProbe_eq` and `b8Equiv_transportProbe_eq` (decoding every valid 32-bit `b8ValidPose pose = 1` tag across all 10.3M symmetries in `B₈ ⊂ O(8)` to `b8ActC23`), witnessed on the `INT64_MIN`/`INT64_MAX` benchmark suite (`b8_bridge_edge_witness`).
 
-### Phase 3 — Euclidean / Orthogonal & Kernel Realization (`PlatonicAnalytic/`, Mathlib `v4.36.0`)
-- [ ] Real inner-product spaces & orthogonal group $O(n)$ instantiating `SymGroup` and `SymAction`.
-- [ ] **Gram-Matrix Identifiability:** Prove that two finite point clouds $f, g : \text{Fin } m \to \mathbb{R}^n$ have identical Gram matrices $G_f = G_g$ iff $\exists Q \in O(n),\ g = Q \circ f$.
-- [ ] **Orthogonal Procrustes & CKA Invariance:** Prove CKA (Centered Kernel Alignment) is invariant under $O(n)$ and isotropic scaling, connecting empirical alignment metrics directly to `AlignedUpTo`.
+### Phase 3 — Euclidean / Orthogonal & Kernel Realization (`PlatonicAnalytic/`, Mathlib `v4.36.0`) ✅
+- [x] Real inner-product spaces (`EuclideanSpace ℝ (Fin n)`) & orthogonal group $O(n)$ instantiating `SymGroup`, `SymAction`, `inner_orthogonal_invariant`, `dist_orthogonal_invariant`, continuous probe transport `linearProbe_transport_eq`, and concrete $O(2)$ witness `orthogonal_2d_rotation_witness` (`PlatonicAnalytic/Orthogonal.lean`).
+- [x] **Gram-Matrix Identifiability (`gram_identifiability`):** Prove that two finite point clouds $f, g : \text{Fin } m \to \mathbb{R}^n$ have identical Gram matrices $G_f = G_g$ iff $\exists Q \in O(n),\ g = Q \circ f$ (`PlatonicAnalytic/GramIdentifiability.lean`).
+- [x] **Linear CKA Invariance (`linearCKA_orthogonal_invariant`, `linearCKA_scale_invariant`, `linearCKA_eq_one_of_aligned`):** Prove Linear CKA is invariant under independent $O(n)$ transformations and nonzero isotropic scaling, and equals `1` on non-degenerate `AlignedUpTo` pairs (`PlatonicAnalytic/GramIdentifiability.lean`).
 
 ---
 

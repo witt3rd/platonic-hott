@@ -30,6 +30,6 @@ rev = "1a40883522b6832865d044b024b4f0e8cb06d8be"
 [[lean_lib]]
 name = "PlatonicHoTT"
 
-# Phase 3 (staged): Mathlib ℝ Euclidean / O(n) / Gram-kernel realization
-# [[lean_lib]]
-# name = "PlatonicAnalytic"
+# Phase 3: Mathlib ℝ Euclidean / O(n) / Gram-kernel realization
+[[lean_lib]]
+name = "PlatonicAnalytic"

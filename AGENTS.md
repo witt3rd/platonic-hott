@@ -13,7 +13,7 @@ Treat the platonic representation as a **type** $P$, and a trained model's embed
 | **`PlatonicCore/`** | Zero-Mathlib, `Init`-only executable algebraic & transport core: symmetry actions, `Type`-valued `AlignmentWitness`, constructive `transportProbe` / shape+pose factoring, and C23-exported transport kernels (`libplatonic_core`) | Core Lean 4.36.0 `Init` only (freestanding C23 target) |
 | **`PlatonicCoreProofs/`** | Machine-checked proofs for `PlatonicCore` (never linked into C23 artifacts): equivalence laws, kernel/JEPA/world-factoring invariance, transport-instead-of-recompute theorems, and concrete non-vacuity witnesses | `PlatonicCore` + Core Lean 4.36.0 (`nl-fast` verified) |
 | **`PlatonicHoTT/`** *(Phase 2, active)* | Synthetic HoTT formalization inside `witt3rd/HoTTLean` + `witt3rd/Poly`: univalent alignment-as-path (`ua_of_equiv`), synthetic probe transport (`synthetic_transportProbe_comp`), Structure Identity Principle for `RepStructure` (`rep_eq_of_path`), path-induction kernel & JEPA view-consistency invariance, and verified compilation into `GroupoidModel.SetModel.uHomSeq` | `witt3rd/HoTTLean`, `witt3rd/Poly` (Mathlib `v4.36.0`) |
-| **`PlatonicAnalytic/`** *(staged, Phase 3)* | Concrete Euclidean / Hilbert-space realization over $\mathbb{R}$: orthogonal group $O(n)$, Gram-matrix identifiability ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), Procrustes alignment, and PMI / CKA kernels | Mathlib `v4.36.0` |
+| **`PlatonicAnalytic/`** *(Phase 3, active)* | Concrete Euclidean / Hilbert-space realization over $\mathbb{R}$: orthogonal group $O(n)$ instantiating `SymGroup`/`SymAction`, continuous linear-probe transport, Gram-matrix identifiability ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), and Linear CKA orthogonal/scale invariance | Mathlib `v4.36.0` |
 
 ## Invariants
 
@@ -38,6 +38,9 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && ./s
 
 # Build Phase 2 synthetic HoTT library (`PlatonicHoTT` on `witt3rd/HoTTLean` + `witt3rd/Poly`)
 ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake build PlatonicHoTT'
+
+# Build Phase 3 real Euclidean / O(n) / Gram-identifiability library (`PlatonicAnalytic` on Mathlib `v4.36.0`)
+ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake build PlatonicAnalytic'
 ```
 
 ## Map
@@ -56,7 +59,10 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lak
   - `PlatonicHoTT/Theory.lean` — `ua_of_equiv`, `ua_of_equiv_sec`, `transport_ua_of_equiv_sec`, `transportProbe_path`, `synthetic_transportProbe_apply` / `synthetic_transportProbe_comp`, `RepStructure`, univalent SIP `rep_eq_of_path` / `rep_eq_of_equiv`, `synthetic_rep_kernel_eq`, and `synthetic_viewConsistent_transport`.
   - `PlatonicHoTT/TransportBeta.lean` — univalent probe-transport β-rule (`transportProbe_ua_beta`), end-to-end equivalence transport-instead-of-recompute (`synthetic_transportProbe_equiv_comp`), and `PolyView` scene-coherence transport (`synthetic_polyView_sceneCoherent_transport`).
   - `PlatonicHoTT/Semantics.lean` — verified compilation of all nine synthetic PRH theorems into `GroupoidModel.SetModel.uHomSeq` morphisms (`sem_*`, `sem_*_tp`).
-  - `PlatonicHoTT/Bridge.lean` — concrete level-0 `Equiv` bridge to the freestanding C23 kernels (`c4Equiv`, `c4Equiv_transportProbe_eq`, `b8DecodeSignedPerm`, `b8Equiv`, `b8Equiv_transportProbe_eq`, and `INT64_MIN`/`INT64_MAX` edge witness `b8_bridge_edge_witness`).
+  - `PlatonicHoTT/Bridge.lean` — concrete level-0 `Equiv` bridge to the freestanding C23 kernels (`c4Equiv`, `c4Equiv_transportProbe_eq`, `b8DecodeSignedPerm`, `b8Equiv`, `b8Equiv_transportProbe_eq`, `b8Equiv_transportProbe_beta`, and `INT64_MIN`/`INT64_MAX` edge witness `b8_bridge_edge_witness`).
+- `PlatonicAnalytic.lean`, `PlatonicAnalytic/` — real Euclidean (`ℝⁿ`) Mathlib `v4.36.0` realization:
+  - `PlatonicAnalytic/Orthogonal.lean` — `orthogonalSymGroup n`, `orthogonalSymAction n`, `inner_orthogonal_invariant`, `dist_orthogonal_invariant`, continuous probe transport `linearProbe_transport_eq`, and concrete $O(2)$ rotation witness `orthogonal_2d_rotation_witness`.
+  - `PlatonicAnalytic/GramIdentifiability.lean` — flagship `gram_identifiability` ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), plus `linearCKA_orthogonal_invariant`, `linearCKA_scale_invariant`, and `linearCKA_eq_one_of_aligned`.
 - `include/platonic_hott.h`, `abi/platonic_hott.c`, `scripts/build_native.sh` — freestanding zero-libc C23 ABI & build pipeline producing `libplatonic_core.{a,so}` (`nm -u` empty).
 - `examples/bench_transport.c` — C23 differential verification (`{apple, elephant, rat}` + `INT64_MIN/MAX`) and shape+pose vs. brute-force cost benchmark.
 - `docs/ROADMAP.md` — phased formalization plan connecting `PlatonicCore`, `witt3rd/HoTTLean` (`SetModel` / univalence / HITs), `witt3rd/Poly`, and Mathlib `ℝ` extraction.
