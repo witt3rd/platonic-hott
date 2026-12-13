@@ -36,6 +36,16 @@ instance instWf_funext₀₀ :
     Fact (HoTT0.setModelHott₀Interp.Wf (defEnv PlatonicHoTT.synthetic_transportProbe_comp)) :=
   ⟨HoTT0.setModelHott₀Interp_wf_funext₀₀⟩
 
+/-- Well-formedness of `setModelHott₀Interp` on `rep_eq_of_equiv`'s joint `{funext₀₀, setUv₀₀}` environment. -/
+instance instWf_rep_eq_of_equiv :
+    Fact (HoTT0.setModelHott₀Interp.Wf (defEnv PlatonicHoTT.rep_eq_of_equiv)) :=
+  ⟨HoTT0.setModelHott₀Interp_wf_of_mem fun c Al eq => by
+    unfold defEnv Axioms.snoc at eq
+    split_ifs at eq with h1 h2
+    · cases eq; exact Or.inr (Or.inl ⟨h1, rfl⟩)
+    · cases eq; exact Or.inr (Or.inr ⟨h2, rfl⟩)
+    · cases eq⟩
+
 /-! ## Compiled Semantic Morphisms in `GroupoidModel.SetModel.uHomSeq` -/
 
 /-- Compiled semantic morphism for `PlatonicHoTT.ua_of_equiv` (set univalence alignment-as-path). -/
@@ -67,6 +77,17 @@ theorem sem_rep_eq_of_path_tp :
     sem_rep_eq_of_path ≫ SetModel.uHomSeq[PlatonicHoTT.rep_eq_of_path.l].tp =
       HoTT0.setModelHott₀Interp.interpTy PlatonicHoTT.rep_eq_of_path.wf_tp :=
   HoTT0.setModelHott₀Interp.interpTm_tp PlatonicHoTT.rep_eq_of_path.wf_val
+
+/-- Compiled semantic morphism for the full univalent SIP `PlatonicHoTT.rep_eq_of_equiv`
+    (combining `setUv₀₀` and `funext₀₀` simultaneously in `SetModel.uHomSeq`). -/
+def sem_rep_eq_of_equiv :
+    𝟭_ Ctx.{4} ⟶ SetModel.uHomSeq[PlatonicHoTT.rep_eq_of_equiv.l].Tm :=
+  HoTT0.setModelHott₀Interp.interpTm PlatonicHoTT.rep_eq_of_equiv.wf_val
+
+theorem sem_rep_eq_of_equiv_tp :
+    sem_rep_eq_of_equiv ≫ SetModel.uHomSeq[PlatonicHoTT.rep_eq_of_equiv.l].tp =
+      HoTT0.setModelHott₀Interp.interpTy PlatonicHoTT.rep_eq_of_equiv.wf_tp :=
+  HoTT0.setModelHott₀Interp.interpTm_tp PlatonicHoTT.rep_eq_of_equiv.wf_val
 
 /-- Compiled semantic morphism for `PlatonicHoTT.synthetic_rep_kernel_eq` (axiom-free). -/
 def sem_rep_kernel_eq :

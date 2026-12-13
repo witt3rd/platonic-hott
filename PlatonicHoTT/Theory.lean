@@ -94,6 +94,20 @@ hott0 def ua_of_equiv {P Q : Type} (hP : isSet₀ P) (hQ : isSet₀ Q)
     (e : Σ (f : P → Q), isEquiv₀₀ f) : Identity P Q :=
   setUv₀₀_inv hP hQ e
 
+-- Right-inverse (section) direction of `setUv₀₀`, carrying the transport β-rule
+-- `transport₀ (ua_of_equiv_sec hP hQ e) a = e.1 a`.
+hott0 def ua_of_equiv_sec {P Q : Type} (hP : isSet₀ P) (hQ : isSet₀ Q)
+    (e : Σ (f : P → Q), isEquiv₀₀ f) : Identity P Q :=
+  (setUv₀₀ hP hQ).2.1 e
+
+set_option maxHeartbeats 1500000 in
+hott0 def transport_ua_of_equiv_sec {P Q : Type} (hP : isSet₀ P) (hQ : isSet₀ Q)
+    (e : Σ (f : P → Q), isEquiv₀₀ f) (a : P) :
+    Identity (transport₀ (ua_of_equiv_sec hP hQ e) a) (e.1 a) :=
+  ((setUv₀₀ hP hQ).2.2.2 e).rec
+    (motive := fun e' _ => Identity (transport₀ (ua_of_equiv_sec hP hQ e) a) (e'.1 a))
+    Identity.rfl₀
+
 -- Synthetic transport of a probe / readout `h : P → Y` along a path `p : Identity P Q`:
 -- `q ↦ h (transport₀ p.symm₁ q)`.
 hott0 def transportProbe_path {P Q Y : Type} (p : Identity P Q) (h : P → Y) : Q → Y :=
@@ -214,6 +228,34 @@ hott0 def rep_eq_of_path {X V : Type} (R₁ R₂ : RepStructure X V)
     (hKer : ∀ (a b : R₁.carrier), Identity (R₁.ker a b) (R₂.ker (transport₀ p a) (transport₀ p b))) :
     Identity R₁ R₂ :=
   Sigma.eq₁ p (rep_data_eq_of_path p R₁.data R₂.data hEmb hKer)
+
+-- Helper lifting a carrier path `p` plus a pointwise transport homotopy `transport₀ p a = φ a`
+-- into a path `Identity R₁ R₂` in `RepStructure X V`.
+set_option maxHeartbeats 800000 in
+hott0 def rep_eq_of_path_homotopy {X V : Type} (R₁ R₂ : RepStructure X V)
+    (p : Identity R₁.carrier R₂.carrier)
+    (φ : R₁.carrier → R₂.carrier)
+    (hT : ∀ (a : R₁.carrier), Identity (transport₀ p a) (φ a))
+    (hEmb : ∀ (x : X), Identity (φ (R₁.emb x)) (R₂.emb x))
+    (hKer : ∀ (a b : R₁.carrier), Identity (R₁.ker a b) (R₂.ker (φ a) (φ b))) :
+    Identity R₁ R₂ :=
+  rep_eq_of_path R₁ R₂ p
+    (fun x => (hT (R₁.emb x)).trans₀ (hEmb x))
+    (fun a b => (hKer a b).trans₀ (ap₂ R₂.ker (hT a).symm₀ (hT b).symm₀))
+
+-- Full Univalent Structure Identity Principle for Platonic Representations (`rep_eq_of_equiv`):
+-- Any equivalence `e : R₁.carrier ≃ R₂.carrier` between 0-truncated representation spaces
+-- that aligns `R₁.emb` to `R₂.emb` and preserves `R₁.ker` to `R₂.ker` yields a path
+-- `Identity R₁ R₂` in `RepStructure X V` (combining `setUv₀₀` and `funext₀₀`).
+set_option maxHeartbeats 2000000 in
+hott0 def rep_eq_of_equiv {X V : Type} (R₁ R₂ : RepStructure X V)
+    (hP : isSet₀ R₁.carrier) (hQ : isSet₀ R₂.carrier)
+    (e : Σ (φ : R₁.carrier → R₂.carrier), isEquiv₀₀ φ)
+    (hEmb : ∀ (x : X), Identity (e.1 (R₁.emb x)) (R₂.emb x))
+    (hKer : ∀ (a b : R₁.carrier), Identity (R₁.ker a b) (R₂.ker (e.1 a) (e.1 b))) :
+    Identity R₁ R₂ :=
+  rep_eq_of_path_homotopy R₁ R₂ (ua_of_equiv_sec hP hQ e) e.1
+    (transport_ua_of_equiv_sec hP hQ e) hEmb hKer
 
 /-! ## 4. Kernel Invariance & JEPA View-Consistency via Path Induction -/
 
