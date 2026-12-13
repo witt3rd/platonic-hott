@@ -10,13 +10,14 @@ Treat the platonic representation as a **type** $P$, and a trained model's embed
 
 | Library | Role | Dependencies |
 | --- | --- | --- |
-| **`PlatonicCore/`** | Zero-Mathlib algebraic & discrete foundations: symmetry actions, representation alignment (`AlignedUpTo`), kernel invariance, JEPA positive-pair ("good views") structure, local vs. global truncation hierarchy, and statistical vs. realist world-factoring | Core Lean 4.36.0 + `Std` (`nl-fast` verified) |
+| **`PlatonicCore/`** | Zero-Mathlib, `Init`-only executable algebraic & transport core: symmetry actions, `Type`-valued `AlignmentWitness`, constructive `transportProbe` / shape+pose factoring, and C23-exported transport kernels (`libplatonic_core`) | Core Lean 4.36.0 `Init` only (freestanding C23 target) |
+| **`PlatonicCoreProofs/`** | Machine-checked proofs for `PlatonicCore` (never linked into C23 artifacts): equivalence laws, kernel/JEPA/world-factoring invariance, transport-instead-of-recompute theorems, and concrete non-vacuity witnesses | `PlatonicCore` + Core Lean 4.36.0 (`nl-fast` verified) |
 | **`PlatonicHoTT/`** *(staged, Phase 2)* | Synthetic HoTT theories (`declare_theory platonic`) inside `witt3rd/HoTTLean` + `witt3rd/Poly`: univalent transport of representations along equivalences, set quotients / HITs for point clouds modulo isometries, and semantic extraction via `SetModel.uHomSeq` | `witt3rd/HoTTLean`, `witt3rd/Poly` |
 | **`PlatonicAnalytic/`** *(staged, Phase 3)* | Concrete Euclidean / Hilbert-space realization over $\mathbb{R}$: orthogonal group $O(n)$, Gram-matrix identifiability ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), Procrustes alignment, and PMI / CKA kernels | Mathlib `v4.36.0` |
 
 ## Invariants
 
-- **Core-first, zero-Mathlib `PlatonicCore`:** `PlatonicCore` depends only on Core Lean 4.36.0 + `Std` and is dual-kernel verified with `nl-fast`.
+- **Core-first, `Init`-only `PlatonicCore` (Lean → C23):** Following `/home/dt/src/witt3rd/vbm`, `PlatonicCore` imports `Init` only (never `Std`, `Lean`, or `PlatonicCoreProofs`) so Lake's generated C compiles to a freestanding C23 library (`nm -u` empty). Proofs live in `PlatonicCoreProofs` (never linked) and both libraries are dual-kernel verified with `nl-fast`.
 - **Empirical & mathematical honesty (zero `sorry` / `axiom` / `unsafe`):** Never introduce `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, or `csimp`. Empirical model properties (kernel matrices, view distributions, alignment tolerances) live in explicit `structure` interfaces paired with concrete non-vacuity witnesses.
 - **Lean 4.36.0 `module` hygiene:** Put `module` on line 1, split `*Types.lean` / `*Proofs.lean` (~150–250 lines), use `@[expose] public section ... end` in `*Types.lean`, and plain `public section ... end` with private proof-only `import`s in `*Proofs.lean`. Full rules: `.agents/skills/lean4-vbm/SKILL.md` and `.agents/skills/lean4-spec-auditor/SKILL.md`.
 - **No builds on `roger`:** `roger` has `/etc/vbm/no-build-host`. Run all `lake` and `nl-fast` commands on `mcfeely` (default interactive build host; `x` fallback for heavy parallel builds; keep `et` free for signed releases).
@@ -28,15 +29,19 @@ Treat the platonic representation as a **type** $P$, and a trained model's embed
 rsync -az --delete --exclude .lake --exclude .git \
   ~/src/witt3rd/platonic-hott/ mcfeely:~/src/witt3rd/platonic-hott/
 
-# Build PlatonicCore (default, zero-Mathlib) + dual-kernel verify with nano-lean (nl-fast)
+# Build PlatonicCore + PlatonicCoreProofs (default, zero-Mathlib) + dual-kernel verify with nano-lean (nl-fast)
 ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake build'
-ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake env nl-fast --olean PlatonicCore'
+ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake env nl-fast --olean PlatonicCore && lake env nl-fast --olean PlatonicCoreProofs'
 ```
 
 ## Map
 
-- `PlatonicCore.lean`, `PlatonicCore/` — zero-Mathlib Lean 4.36.0 core library (`nl-fast` dual-kernel verified):
-  - `PlatonicCore/Foundations/Representation{Types,Proofs}.lean` — `SymGroup`, `SymAction`, `AlignedUpTo` equivalence relation, `KernelInvariant` & Gram-kernel preservation, JEPA `PositivePair` view consistency, statistical vs. realist `WorldFactoring`, and concrete $D_4$ orthogonal witness on `{apple, elephant, rat}`.
+- `PlatonicCore.lean`, `PlatonicCore/` — `Init`-only executable Lean 4.36.0 core library (C23 codegen target, `nl-fast` verified):
+  - `PlatonicCore/Foundations/RepresentationTypes.lean` — `SymGroup`, `SymAction`, `AlignedUpTo`, `KernelInvariant`, JEPA `PositivePairSystem` / `ViewConsistent`, realist `FactorsThroughWorld`, and concrete $C_4$ orthogonal setup on `{apple, elephant, rat}`.
+  - `PlatonicCore/Transport/TransportTypes.lean` — `Type`-valued `AlignmentWitness`, groupoid composition, `transportModel`, `transportProbe`, `ShapePoseFamily`, and `@[export]`-ready `Int64` $C_4$ transport kernels.
+- `PlatonicCoreProofs.lean`, `PlatonicCoreProofs/` — proof-only library (never linked into C23, `nl-fast` verified):
+  - `PlatonicCoreProofs/Foundations/RepresentationProofs.lean` — equivalence laws, kernel/JEPA/world-factoring invariance, and `vision_language_platonic_witness`.
+  - `PlatonicCoreProofs/Transport/TransportProofs.lean` — transport-instead-of-recompute theorem (`(transportProbe w h) ∘ g = h ∘ f`), shape+pose factoring invariance, and `Int64` ring-invariance proofs for C23 kernels.
 - `docs/ROADMAP.md` — phased formalization plan connecting `PlatonicCore`, `witt3rd/HoTTLean` (`SetModel` / univalence / HITs), `witt3rd/Poly`, and Mathlib `ℝ` extraction.
 - `CONTRIBUTING.md` — machine-agnostic Lean 4.36.0 setup, verification, and contribution guide.
 - `mise.toml`, `lean-toolchain`, `lakefile.toml` — Lean `4.36.0` toolchain and Lake config.

@@ -1,22 +1,22 @@
 module
 
 public import PlatonicCore.Foundations.RepresentationTypes
-public import PlatonicCore.Foundations.RepresentationProofs
+public import PlatonicCore.Transport.TransportTypes
 
 @[expose] public section
 
 /-!
-# `PlatonicCore` — Zero-Mathlib Foundations for the Platonic Representation Hypothesis
+# `PlatonicCore` — `Init`-Only Executable Core for the Platonic Representation Hypothesis
 
-Core Lean 4.36.0 + `Std` library (`nl-fast` dual-kernel verified) formalizing the
-symmetry-alignment, kernel-invariance, positive-pair (JEPA view), and world-factoring
-algebra underlying the HoTT view of the Platonic Representation Hypothesis.
+Zero-Mathlib, `Init`-only Lean 4.36.0 core library (C23 codegen target, `nl-fast`
+dual-kernel verified). Proofs live in `PlatonicCoreProofs` and are never linked
+into native C23 artifacts.
 -/
 
 namespace PlatonicCore
 
-/-- Library semantic version marker (Phase 0.5 seed). -/
-def platonicCoreVersion : Nat := 1
+/-- Library semantic version marker (Phase 1 constructive transport). -/
+def platonicCoreVersion : Nat := 2
 
 end PlatonicCore
 

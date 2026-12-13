@@ -21,6 +21,8 @@ Machine-checked foundational laws for `PlatonicCore.Foundations`:
 
 namespace PlatonicCore.Foundations
 
+universe u v w r s
+
 /-! ## 1. Equivalence Relation Laws for `AlignedUpTo` -/
 
 /-- Every model is aligned with itself via the identity symmetry. -/
@@ -99,7 +101,7 @@ theorem aligned_preserves_worldFactoring
 /-! ## 3. Concrete `C₄ ⊂ O(2)` Non-Vacuity Witnesses -/
 
 /-- `C₄` forms a `SymGroup`. -/
-def rot90Group : SymGroup Rot90 where
+@[expose] def rot90Group : SymGroup Rot90 where
   one := .r0
   mul := Rot90.mul
   inv := Rot90.inv
@@ -110,7 +112,7 @@ def rot90Group : SymGroup Rot90 where
   mul_right_inv := by intro a; cases a <;> rfl
 
 /-- `C₄` acts orthogonally on `ℤ × ℤ`. -/
-def rot90Action : SymAction rot90Group (Int × Int) where
+@[expose] def rot90Action : SymAction rot90Group (Int × Int) where
   act := Rot90.actVec
   act_one := by
     rintro ⟨x, y⟩

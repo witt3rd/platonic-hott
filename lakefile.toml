@@ -1,9 +1,16 @@
 name = "platonic-hott"
 version = "0.1.0"
-defaultTargets = ["PlatonicCore"]
+defaultTargets = ["PlatonicCore", "PlatonicCoreProofs"]
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
 
 [[lean_lib]]
 name = "PlatonicCore"
+
+[[lean_lib]]
+name = "PlatonicCoreProofs"
 
 # Phase 2 (staged): Synthetic HoTT library building on witt3rd/HoTTLean & witt3rd/Poly
 # [[require]]

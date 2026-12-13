@@ -34,10 +34,11 @@ Formalizing the **Platonic Representation Hypothesis (PRH)** (Huh et al. 2024; J
   - Statistical vs. realist factoring (`WorldFactoring`) separating convergence to data statistics from factoring through a latent world type.
   - Concrete $D_4$ signed-permutation orthogonal witness on a 3-point cloud in $\mathbb{Z}^2$ (distinct coordinates, aligned by $90^\circ$ rotation, identical integer Gram kernel).
 
-### Phase 1 — Discrete Geometry, Truncation Hierarchy & Polynomial Lenses (`PlatonicCore/`)
-- [ ] **Local vs. Global Alignment Hierarchy:** Formalize neighborhood-graph isomorphism (`LocalAligned`) vs. global symmetry alignment (`AlignedUpTo`), proving global alignment implies local alignment while constructing a concrete counterexample where local neighborhood agreement fails to extend globally.
-- [ ] **Co-occurrence / PMI Kernel Algebra:** Exact integer/rational positive-pair co-occurrence matrices and kernel-induced equivalence relations.
-- [ ] **Polynomial Functor Interface (pre-`Poly` bridge):** Dependent view/observation families as univariate polynomial functors $Z \leftarrow \text{Views} \to X$ preparing the `witt3rd/Poly` bridge.
+### Phase 1 — Constructive Transport, Bare-Metal C23 Extraction & Discrete Geometry (`PlatonicCore/` + `PlatonicCoreProofs/`)
+- [ ] **Executable Core / Proofs Split (`Init`-only `PlatonicCore`):** Separate `Init`-only `PlatonicCore` (compiled to freestanding C23 following `/home/dt/src/witt3rd/vbm`) from `PlatonicCoreProofs` (never linked into native artifacts, dual-kernel verified with `nl-fast`).
+- [ ] **Constructive Transport & Shape+Pose Factoring (`PlatonicCore/Transport/`):** Lift `AlignedUpTo` (`Prop`) to a data-carrying `AlignmentWitness` (`Type`) with executable `transportModel`, `transportProbe`, and canonical-shape + pose-tag factoring (`ShapePoseFamily`), proving `(transportProbe w h) ∘ g = h ∘ f` and exact `Int64` ring-invariance for C23-exported $C_4$ transport kernels.
+- [ ] **Freestanding C23 Artifact & Cost Harness (`include/`, `abi/`, `scripts/build_native.sh`):** Compile Lake's generated C + thin C23 ABI shim + `vbm-rt` runtime into a zero-libc `libplatonic_core.a` / `.so` (`nm -u` empty), plus a C23 benchmark comparing compute-once + transport-pose against brute-force per-view probe evaluation.
+- [ ] **Local vs. Global Alignment Hierarchy & Co-occurrence Algebra:** Formalize neighborhood-graph isomorphism (`LocalAligned`) vs. global symmetry alignment (`AlignedUpTo`) with a counterexample, plus exact integer/rational co-occurrence matrices and a univariate polynomial-functor view interface ($Z \leftarrow \text{Views} \to X$) preparing the `witt3rd/Poly` bridge.
 
 ### Phase 2 — Synthetic HoTT & Semantic Extraction (`PlatonicHoTT/` on `witt3rd/HoTTLean` + `witt3rd/Poly`)
 - [ ] Wire `witt3rd/HoTTLean` (pinned to `master`, including `SetModel.uHomSeq`, `funext₀₀`, `setUv₀₀`, and native finite types) and `witt3rd/Poly` in `lakefile.toml`.

@@ -25,6 +25,8 @@ Representation Hypothesis (PRH) in the HoTT style:
 
 namespace PlatonicCore.Foundations
 
+universe u v w r
+
 /-- Constructive group structure for a symmetry group `G` (e.g., `O(n)` or a
     finite signed-permutation / dihedral subgroup). -/
 structure SymGroup (G : Type u) where
