@@ -1,0 +1,6 @@
+/.lake/
+*.olean
+*.olean.private
+*.ilean
+*.c
+*.o

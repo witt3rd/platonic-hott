@@ -1,0 +1,19 @@
+name = "platonic-hott"
+version = "0.1.0"
+defaultTargets = ["PlatonicCore"]
+
+[[lean_lib]]
+name = "PlatonicCore"
+
+# Phase 2 (staged): Synthetic HoTT library building on witt3rd/HoTTLean & witt3rd/Poly
+# [[require]]
+# name = "HoTTLean"
+# git = "https://github.com/witt3rd/HoTTLean"
+# rev = "master"
+#
+# [[lean_lib]]
+# name = "PlatonicHoTT"
+
+# Phase 3 (staged): Mathlib ℝ Euclidean / O(n) / Gram-kernel realization
+# [[lean_lib]]
+# name = "PlatonicAnalytic"

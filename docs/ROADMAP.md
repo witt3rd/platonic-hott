@@ -1,0 +1,58 @@
+# `platonic-hott` Formalization Roadmap
+
+Formalizing the **Platonic Representation Hypothesis (PRH)** (Huh et al. 2024; JEPA positive-pair / good-view geometry; linear & orthogonal identifiability) in Homotopy Type Theory (HoTT), connecting zero-Mathlib algebraic foundations (`PlatonicCore`) to synthetic HoTT (`witt3rd/HoTTLean` + `witt3rd/Poly`) and Euclidean/kernel extraction (`PlatonicAnalytic`).
+
+---
+
+## Guiding HoTT Dictionary
+
+| Empirical / ML Concept | HoTT / Type-Theoretic Formulation |
+| --- | --- |
+| Platonic representation ("shared shape") | A type $P$ (or a higher inductive type quotienting by irrelevant symmetries) |
+| Model embedding (vision, text, multimodal) | A map $f : X \to P$ (a point in the function space $X \to P$) |
+| Orthogonal alignment / isometry | An equivalence $e : P \simeq P$, transported via univalence to a path $\mathsf{ua}(e) : f = g$ |
+| Underlying scenes / world events $Z$ | A base type $Z$ with observation maps / dependent types of views over $Z$ |
+| JEPA "good views" / positive pairs | A relation / dependent pair type $\mathsf{PosPair}(Z)$ over shared latent scenes |
+| Senses of similarity (apple/elephant/rat) | Distinct kernel maps $K : P \times P \to V$ or distinct HIT quotients out of the same base type |
+| Local vs. global vs. metric geometry | Hierarchy of truncation levels (0-types / sets, 1-types / groupoids) and neighborhood vs. global path spaces |
+| Statistical vs. realist convergence | Whether the co-occurrence type $P_{\text{data}}$ factors through a latent world map $Z_{\text{world}} \to P_{\text{data}}$ |
+
+---
+
+## Phased Plan
+
+### Phase 0 — VBM Scaffold & Hygiene ✅
+- [x] Lean `v4.36.0` toolchain (`lean-toolchain`, `mise.toml`, `lakefile.toml`).
+- [x] In-repo VBM & spec-auditor skills (`.agents/skills/`), `AGENTS.md` / `README.md`, `CONTRIBUTING.md`.
+
+### Phase 0.5 — Zero-Mathlib Core Representation Algebra (`PlatonicCore/Foundations/`) ✅
+- [x] `RepresentationTypes.lean` & `RepresentationProofs.lean`:
+  - `SymGroup`, `SymAction`, `AlignedUpTo` equivalence relation (`aligned_refl`, `aligned_symm`, `aligned_trans`).
+  - `KernelInvariant` & `aligned_preserves_kernel` (aligned models induce identical similarity kernels).
+  - Multiple senses of similarity (`apple`/`elephant`/`rat` distinct-kernel non-uniqueness witness).
+  - JEPA `PositivePair` view consistency preserved under symmetry alignment.
+  - Statistical vs. realist factoring (`WorldFactoring`) separating convergence to data statistics from factoring through a latent world type.
+  - Concrete $D_4$ signed-permutation orthogonal witness on a 3-point cloud in $\mathbb{Z}^2$ (distinct coordinates, aligned by $90^\circ$ rotation, identical integer Gram kernel).
+
+### Phase 1 — Discrete Geometry, Truncation Hierarchy & Polynomial Lenses (`PlatonicCore/`)
+- [ ] **Local vs. Global Alignment Hierarchy:** Formalize neighborhood-graph isomorphism (`LocalAligned`) vs. global symmetry alignment (`AlignedUpTo`), proving global alignment implies local alignment while constructing a concrete counterexample where local neighborhood agreement fails to extend globally.
+- [ ] **Co-occurrence / PMI Kernel Algebra:** Exact integer/rational positive-pair co-occurrence matrices and kernel-induced equivalence relations.
+- [ ] **Polynomial Functor Interface (pre-`Poly` bridge):** Dependent view/observation families as univariate polynomial functors $Z \leftarrow \text{Views} \to X$ preparing the `witt3rd/Poly` bridge.
+
+### Phase 2 — Synthetic HoTT & Semantic Extraction (`PlatonicHoTT/` on `witt3rd/HoTTLean` + `witt3rd/Poly`)
+- [ ] Wire `witt3rd/HoTTLean` (pinned to `master`, including `SetModel.uHomSeq`, `funext₀₀`, `setUv₀₀`, and native finite types) and `witt3rd/Poly` in `lakefile.toml`.
+- [ ] `declare_theory platonic`: synthetic representation type `P`, embeddings `f g : X → P`, transport of kernel invariance along univalent paths `Identity f g` via `funext₀₀` + `setUv₀₀`.
+- [ ] Set quotients / HITs (as `HoTTLean` adds quotient/HIT support) for "finite point cloud modulo symmetry group", with semantic interpretation in `GroupoidModel.SetModel.uHomSeq`.
+- [ ] Extract concrete Mathlib/Lean statements from synthetic `platonic` theorems via `interpTm`.
+
+### Phase 3 — Euclidean / Orthogonal & Kernel Realization (`PlatonicAnalytic/`, Mathlib `v4.36.0`)
+- [ ] Real inner-product spaces & orthogonal group $O(n)$ instantiating `SymGroup` and `SymAction`.
+- [ ] **Gram-Matrix Identifiability:** Prove that two finite point clouds $f, g : \text{Fin } m \to \mathbb{R}^n$ have identical Gram matrices $G_f = G_g$ iff $\exists Q \in O(n),\ g = Q \circ f$.
+- [ ] **Orthogonal Procrustes & CKA Invariance:** Prove CKA (Centered Kernel Alignment) is invariant under $O(n)$ and isotropic scaling, connecting empirical alignment metrics directly to `AlignedUpTo`.
+
+---
+
+## Explicit Scope Boundaries
+
+- **In scope:** Machine-checked algebraic, synthetic-HoTT, and geometric theorems about representation alignment, kernel identifiability, JEPA positive-pair invariance, truncation hierarchies, and statistical vs. realist factoring.
+- **Out of scope:** Empirical LLM/VLM training runs, benchmark scraping, or claims that HoTT eliminates architectural bottlenecks (e.g., quadratic attention).
