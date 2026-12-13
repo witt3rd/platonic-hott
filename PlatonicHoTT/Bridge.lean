@@ -1,11 +1,11 @@
 module
 
-public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Logic.Equiv.Defs
 public import PlatonicCore.Transport.TransportTypes
 public import PlatonicCore.Transport.SignedPermTypes
-public import PlatonicCoreProofs.Transport.TransportProofs
 public import PlatonicCoreProofs.Transport.SignedPermProofs
+import Mathlib.Data.Fintype.Pigeonhole
+import PlatonicCoreProofs.Transport.TransportProofs
 
 public section
 
@@ -254,6 +254,16 @@ theorem b8Equiv_transportProbe_eq (pose : UInt32) (hValid : b8ValidPose pose = 1
     (w v : Fin 8 → Int64) :
     dotFinI64 (b8ActC23 pose w) (b8ActC23 pose v) = dotFinI64 w v :=
   b8Equiv_dot8_invariant pose hValid w v
+
+/-- **Concrete `B₈` Probe-Transport β-Identity (matches `transportProbe_ua_beta`):**
+    Evaluating a linear probe `dotFinI64 w` on the inverse-transported point
+    `(b8Equiv pose hValid).symm q` computes bit-for-bit identically to scoring `q` with
+    the forward-transported weight vector `b8ActC23 pose w` on ALL `Int64` inputs `q`. -/
+theorem b8Equiv_transportProbe_beta (pose : UInt32) (hValid : b8ValidPose pose = 1)
+    (w q : Fin 8 → Int64) :
+    dotFinI64 w ((b8Equiv pose hValid).symm q) = dotFinI64 (b8ActC23 pose w) q :=
+  (b8Equiv_dot8_invariant pose hValid w ((b8Equiv pose hValid).symm q)).symm.trans
+    (congrArg (dotFinI64 (b8ActC23 pose w)) ((b8Equiv pose hValid).apply_symm_apply q))
 
 /-! ## 3. Concrete Non-Vacuity Witness on the `INT64_MIN`/`INT64_MAX` Benchmark Vectors -/
 

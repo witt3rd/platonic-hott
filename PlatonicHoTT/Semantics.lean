@@ -4,10 +4,13 @@ import PlatonicHoTT.TransportBeta
 # `PlatonicHoTT.Semantics` — Compilation of Synthetic PRH Theorems into `SetModel.uHomSeq`
 
 Compiles the synthetic HoTT theorems of `PlatonicHoTT.Theory` (`ua_of_equiv`,
-`synthetic_transportProbe_comp`, `rep_eq_of_path`, `synthetic_rep_kernel_eq`,
-`synthetic_viewConsistent_transport`) into verified semantic morphisms in
-`GroupoidModel.SetModel.uHomSeq` under `HoTT0.setModelHott₀Interp`, with
-machine-checked semantic typing (`interpTm_tp`) and zero `sorry` / custom axioms.
+`synthetic_transportProbe_comp`, `rep_eq_of_path`, `rep_eq_of_equiv`,
+`synthetic_rep_kernel_eq`, `synthetic_viewConsistent_transport`) and
+`PlatonicHoTT.TransportBeta` (`transportProbe_ua_beta`,
+`synthetic_transportProbe_equiv_comp`, `synthetic_polyView_sceneCoherent_transport`)
+into verified semantic morphisms in `GroupoidModel.SetModel.uHomSeq` under
+`HoTT0.setModelHott₀Interp`, with machine-checked semantic typing (`interpTm_tp`)
+and zero `sorry` / custom axioms.
 -/
 
 noncomputable section
