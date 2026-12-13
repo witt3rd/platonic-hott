@@ -1,4 +1,4 @@
-import PlatonicHoTT.Theory
+import PlatonicHoTT.TransportBeta
 
 /-!
 # `PlatonicHoTT.Semantics` — Compilation of Synthetic PRH Theorems into `SetModel.uHomSeq`
@@ -108,6 +108,51 @@ theorem sem_viewConsistent_transport_tp :
     sem_viewConsistent_transport ≫ SetModel.uHomSeq[PlatonicHoTT.synthetic_viewConsistent_transport.l].tp =
       HoTT0.setModelHott₀Interp.interpTy PlatonicHoTT.synthetic_viewConsistent_transport.wf_tp :=
   HoTT0.setModelHott₀Interp.interpTm_tp PlatonicHoTT.synthetic_viewConsistent_transport.wf_val
+
+/-- Compiled semantic morphism for `PlatonicHoTT.transportProbe_ua_beta`
+    (β-computation rule: probe transport along `ua(e)` computes to `h ∘ e⁻¹`). -/
+def sem_transportProbe_ua_beta :
+    𝟭_ Ctx.{4} ⟶ SetModel.uHomSeq[PlatonicHoTT.transportProbe_ua_beta.l].Tm :=
+  HoTT0.setModelHott₀Interp.interpTm PlatonicHoTT.transportProbe_ua_beta.wf_val
+
+theorem sem_transportProbe_ua_beta_tp :
+    sem_transportProbe_ua_beta ≫ SetModel.uHomSeq[PlatonicHoTT.transportProbe_ua_beta.l].tp =
+      HoTT0.setModelHott₀Interp.interpTy PlatonicHoTT.transportProbe_ua_beta.wf_tp :=
+  HoTT0.setModelHott₀Interp.interpTm_tp PlatonicHoTT.transportProbe_ua_beta.wf_val
+
+/-- Well-formedness of `setModelHott₀Interp` on `synthetic_transportProbe_equiv_comp`'s
+    joint `{funext₀₀, setUv₀₀}` environment. -/
+instance instWf_transportProbe_equiv_comp :
+    Fact (HoTT0.setModelHott₀Interp.Wf (defEnv PlatonicHoTT.synthetic_transportProbe_equiv_comp)) :=
+  ⟨HoTT0.setModelHott₀Interp_wf_of_mem fun c Al eq => by
+    unfold defEnv Axioms.snoc at eq
+    split_ifs at eq with h1 h2
+    · cases eq; exact Or.inr (Or.inl ⟨h1, rfl⟩)
+    · cases eq; exact Or.inr (Or.inr ⟨h2, rfl⟩)
+    · cases eq⟩
+
+/-- Compiled semantic morphism for `PlatonicHoTT.synthetic_transportProbe_equiv_comp`
+    (end-to-end univalent transport-instead-of-recompute combining `setUv₀₀` and `funext₀₀`). -/
+def sem_transportProbe_equiv_comp :
+    𝟭_ Ctx.{4} ⟶ SetModel.uHomSeq[PlatonicHoTT.synthetic_transportProbe_equiv_comp.l].Tm :=
+  HoTT0.setModelHott₀Interp.interpTm PlatonicHoTT.synthetic_transportProbe_equiv_comp.wf_val
+
+theorem sem_transportProbe_equiv_comp_tp :
+    sem_transportProbe_equiv_comp ≫ SetModel.uHomSeq[PlatonicHoTT.synthetic_transportProbe_equiv_comp.l].tp =
+      HoTT0.setModelHott₀Interp.interpTy PlatonicHoTT.synthetic_transportProbe_equiv_comp.wf_tp :=
+  HoTT0.setModelHott₀Interp.interpTm_tp PlatonicHoTT.synthetic_transportProbe_equiv_comp.wf_val
+
+/-- Compiled semantic morphism for `PlatonicHoTT.synthetic_polyView_sceneCoherent_transport`
+    (axiom-free `PolyView` scene-coherence transport along representation paths). -/
+def sem_polyView_sceneCoherent_transport :
+    𝟭_ Ctx.{4} ⟶ SetModel.uHomSeq[PlatonicHoTT.synthetic_polyView_sceneCoherent_transport.l].Tm :=
+  HoTT0.setModelHott₀Interp.interpTm PlatonicHoTT.synthetic_polyView_sceneCoherent_transport.wf_val
+
+theorem sem_polyView_sceneCoherent_transport_tp :
+    sem_polyView_sceneCoherent_transport ≫
+        SetModel.uHomSeq[PlatonicHoTT.synthetic_polyView_sceneCoherent_transport.l].tp =
+      HoTT0.setModelHott₀Interp.interpTy PlatonicHoTT.synthetic_polyView_sceneCoherent_transport.wf_tp :=
+  HoTT0.setModelHott₀Interp.interpTm_tp PlatonicHoTT.synthetic_polyView_sceneCoherent_transport.wf_val
 
 end PlatonicHoTT.Semantics
 

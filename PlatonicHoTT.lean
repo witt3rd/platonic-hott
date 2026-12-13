@@ -1,5 +1,7 @@
 import PlatonicHoTT.Theory
+import PlatonicHoTT.TransportBeta
 import PlatonicHoTT.Semantics
+import PlatonicHoTT.Bridge
 
 /-!
 # `PlatonicHoTT` — Synthetic Homotopy Type Theory Layer for the Platonic Representation Hypothesis
