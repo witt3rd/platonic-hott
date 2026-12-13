@@ -12,14 +12,23 @@ name = "PlatonicCore"
 [[lean_lib]]
 name = "PlatonicCoreProofs"
 
-# Phase 2 (staged): Synthetic HoTT library building on witt3rd/HoTTLean & witt3rd/Poly
-# [[require]]
-# name = "HoTTLean"
-# git = "https://github.com/witt3rd/HoTTLean"
-# rev = "master"
-#
-# [[lean_lib]]
-# name = "PlatonicHoTT"
+# Phase 2: Synthetic HoTT library building on witt3rd/HoTTLean & witt3rd/Poly
+[[require]]
+name = "Poly"
+git = "https://github.com/witt3rd/Poly"
+rev = "17af072b645db36ffc6536215b897dd4447e18a9"
+
+[[require]]
+name = "checkdecls"
+path = ".lake/packages/Poly/vendor/checkdecls"
+
+[[require]]
+name = "hottlean"
+git = "https://github.com/witt3rd/HoTTLean"
+rev = "1a40883522b6832865d044b024b4f0e8cb06d8be"
+
+[[lean_lib]]
+name = "PlatonicHoTT"
 
 # Phase 3 (staged): Mathlib ℝ Euclidean / O(n) / Gram-kernel realization
 # [[lean_lib]]

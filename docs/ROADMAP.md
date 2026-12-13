@@ -42,10 +42,10 @@ Formalizing the **Platonic Representation Hypothesis (PRH)** (Huh et al. 2024; J
 - [x] **Local vs. Global Alignment Hierarchy & Polynomial View Bundles (`PlatonicCore/Geometry/`):** Formalize `NeighborhoodSystem`, `LocallyAligned`, `LocalAtlas` (with cocycle transitions & gluing theorem `localAtlas_constant_glues_global`), prove `aligned_implies_locallyAligned` with the strict separation counterexample `local_does_not_imply_global_witness` on `Chart4`, and add the `PolyView` univariate polynomial-functor view interface ($Z \leftarrow \Sigma_z \text{Fiber}(z) \to X$) bridging to `witt3rd/Poly`.
 
 ### Phase 2 — Synthetic HoTT & Semantic Extraction (`PlatonicHoTT/` on `witt3rd/HoTTLean` + `witt3rd/Poly`)
-- [ ] Wire `witt3rd/HoTTLean` (pinned to `master`, including `SetModel.uHomSeq`, `funext₀₀`, `setUv₀₀`, and native finite types) and `witt3rd/Poly` in `lakefile.toml`.
-- [ ] `declare_theory platonic`: synthetic representation type `P`, embeddings `f g : X → P`, transport of kernel invariance along univalent paths `Identity f g` via `funext₀₀` + `setUv₀₀`.
-- [ ] Set quotients / HITs (as `HoTTLean` adds quotient/HIT support) for "finite point cloud modulo symmetry group", with semantic interpretation in `GroupoidModel.SetModel.uHomSeq`.
-- [ ] Extract concrete Mathlib/Lean statements from synthetic `platonic` theorems via `interpTm`.
+- [x] Wire `witt3rd/HoTTLean` (pinned to `1a40883`, including `SetModel.uHomSeq`, `funext₀₀`, `setUv₀₀`, and native finite types) and `witt3rd/Poly` in `lakefile.toml` while keeping default `lake build` (`PlatonicCore` + `PlatonicCoreProofs`) zero-Mathlib.
+- [x] Synthetic PRH core (`PlatonicHoTT/Theory.lean`): `ua_of_equiv`, `transportProbe_path`, `synthetic_transportProbe_apply` / `synthetic_transportProbe_comp`, bundled `RepStructure`, Structure Identity Principle `rep_eq_of_path`, path-induction kernel invariance `synthetic_rep_kernel_eq`, and JEPA `synthetic_viewConsistent_transport`.
+- [x] Verified semantic compilation (`PlatonicHoTT/Semantics.lean`): compile all five synthetic PRH theorems into `GroupoidModel.SetModel.uHomSeq` morphisms (`sem_*`, `sem_*_tp`) with zero `sorry` / zero custom axioms.
+- [ ] Set quotients / HITs (as `HoTTLean` adds quotient/HIT support) for "finite point cloud modulo symmetry group", plus concrete `C₄` / `B₈` semantic readout & `witt3rd/Poly` bundle bridge.
 
 ### Phase 3 — Euclidean / Orthogonal & Kernel Realization (`PlatonicAnalytic/`, Mathlib `v4.36.0`)
 - [ ] Real inner-product spaces & orthogonal group $O(n)$ instantiating `SymGroup` and `SymAction`.

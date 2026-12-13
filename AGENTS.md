@@ -12,7 +12,7 @@ Treat the platonic representation as a **type** $P$, and a trained model's embed
 | --- | --- | --- |
 | **`PlatonicCore/`** | Zero-Mathlib, `Init`-only executable algebraic & transport core: symmetry actions, `Type`-valued `AlignmentWitness`, constructive `transportProbe` / shape+pose factoring, and C23-exported transport kernels (`libplatonic_core`) | Core Lean 4.36.0 `Init` only (freestanding C23 target) |
 | **`PlatonicCoreProofs/`** | Machine-checked proofs for `PlatonicCore` (never linked into C23 artifacts): equivalence laws, kernel/JEPA/world-factoring invariance, transport-instead-of-recompute theorems, and concrete non-vacuity witnesses | `PlatonicCore` + Core Lean 4.36.0 (`nl-fast` verified) |
-| **`PlatonicHoTT/`** *(staged, Phase 2)* | Synthetic HoTT theories (`declare_theory platonic`) inside `witt3rd/HoTTLean` + `witt3rd/Poly`: univalent transport of representations along equivalences, set quotients / HITs for point clouds modulo isometries, and semantic extraction via `SetModel.uHomSeq` | `witt3rd/HoTTLean`, `witt3rd/Poly` |
+| **`PlatonicHoTT/`** *(Phase 2, active)* | Synthetic HoTT formalization inside `witt3rd/HoTTLean` + `witt3rd/Poly`: univalent alignment-as-path (`ua_of_equiv`), synthetic probe transport (`synthetic_transportProbe_comp`), Structure Identity Principle for `RepStructure` (`rep_eq_of_path`), path-induction kernel & JEPA view-consistency invariance, and verified compilation into `GroupoidModel.SetModel.uHomSeq` | `witt3rd/HoTTLean`, `witt3rd/Poly` (Mathlib `v4.36.0`) |
 | **`PlatonicAnalytic/`** *(staged, Phase 3)* | Concrete Euclidean / Hilbert-space realization over $\mathbb{R}$: orthogonal group $O(n)$, Gram-matrix identifiability ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), Procrustes alignment, and PMI / CKA kernels | Mathlib `v4.36.0` |
 
 ## Invariants
@@ -35,6 +35,9 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lak
 
 # Build freestanding zero-libc C23 library (`libplatonic_core.{a,so}`, `nm -u` empty) + run C23 verification/benchmark
 ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && ./scripts/build_native.sh .build/native && clang -std=c23 -O2 -Wall -Wextra -Werror -Iinclude examples/bench_transport.c .build/native/libplatonic_core.a -o .build/bench_transport && .build/bench_transport'
+
+# Build Phase 2 synthetic HoTT library (`PlatonicHoTT` on `witt3rd/HoTTLean` + `witt3rd/Poly`)
+ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lake build PlatonicHoTT'
 ```
 
 ## Map
@@ -49,6 +52,9 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && ./s
   - `PlatonicCoreProofs/Transport/TransportProofs.lean` — transport-instead-of-recompute theorem (`(transportProbe w h) ∘ g = h ∘ f`), shape+pose factoring invariance, and `Int64` ring-invariance proofs for C23 kernels.
   - `PlatonicCoreProofs/Transport/SignedPermProofs.lean` — `SymGroup`/`SymAction` for `SignedPerm d`, unconditional `d`-dimensional `Int64` dot-product invariance (`dotFinI64_signedPerm_invariant`), and packed $B_8$ witnesses.
   - `PlatonicCoreProofs/Geometry/LocalGlobalProofs.lean` — `aligned_implies_locallyAligned`, cocycle & gluing theorems, strict separation counterexample (`local_does_not_imply_global_witness`), and `PolyView` JEPA/world-factoring theorems.
+- `PlatonicHoTT.lean`, `PlatonicHoTT/` — synthetic HoTT library on `witt3rd/HoTTLean` (`GroupoidModel.SetModel.uHomSeq`):
+  - `PlatonicHoTT/Theory.lean` — `ua_of_equiv`, `transportProbe_path`, `synthetic_transportProbe_apply` / `synthetic_transportProbe_comp`, `RepStructure`, Structure Identity Principle `rep_eq_of_path`, `synthetic_rep_kernel_eq`, and `synthetic_viewConsistent_transport`.
+  - `PlatonicHoTT/Semantics.lean` — verified compilation of all five synthetic PRH theorems into `GroupoidModel.SetModel.uHomSeq` morphisms (`sem_*`, `sem_*_tp`).
 - `include/platonic_hott.h`, `abi/platonic_hott.c`, `scripts/build_native.sh` — freestanding zero-libc C23 ABI & build pipeline producing `libplatonic_core.{a,so}` (`nm -u` empty).
 - `examples/bench_transport.c` — C23 differential verification (`{apple, elephant, rat}` + `INT64_MIN/MAX`) and shape+pose vs. brute-force cost benchmark.
 - `docs/ROADMAP.md` — phased formalization plan connecting `PlatonicCore`, `witt3rd/HoTTLean` (`SetModel` / univalence / HITs), `witt3rd/Poly`, and Mathlib `ℝ` extraction.
