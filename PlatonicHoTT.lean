@@ -1,7 +1,9 @@
 import PlatonicHoTT.Theory
 import PlatonicHoTT.TransportBeta
 import PlatonicHoTT.Quotient
+import PlatonicHoTT.Hierarchy
 import PlatonicHoTT.Semantics
+import PlatonicHoTT.HierarchySemantics
 import PlatonicHoTT.Bridge
 
 /-!

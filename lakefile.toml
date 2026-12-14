@@ -25,7 +25,7 @@ path = ".lake/packages/Poly/vendor/checkdecls"
 [[require]]
 name = "hottlean"
 git = "https://github.com/witt3rd/HoTTLean"
-rev = "9e73d028169303db301f772a5dec4f0ffb5e8f92"
+rev = "a374de90bdc936e4c46b890a06d490079b8b0dd3"
 
 [[lean_lib]]
 name = "PlatonicHoTT"
