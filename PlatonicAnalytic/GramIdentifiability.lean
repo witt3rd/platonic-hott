@@ -128,11 +128,79 @@ theorem gram_identifiability {m n : ℕ} (f g : Fin m → EucSpace n) :
 @[expose] def frobInner {m : ℕ} (A B : Fin m → Fin m → ℝ) : ℝ :=
   ∑ i : Fin m, ∑ j : Fin m, A i j * B i j
 
-/-- Linear CKA (squared cosine similarity of Gram matrices in Frobenius inner product):
-    `CKA(f, g) = ⟨G_f, G_g⟩_F² / (⟨G_f, G_f⟩_F · ⟨G_g, G_g⟩_F)`. -/
+/-- Uncentered Linear CKA (squared cosine similarity of Gram matrices in Frobenius inner product):
+    `CKA(f, g) = ⟨G_f, G_g⟩_F² / (⟨G_f, G_f⟩_F · ⟨G_g, G_g⟩_F)`.
+    Coincides with centered CKA whenever the representations `f, g` are zero-mean. -/
 @[expose] noncomputable def linearCKA {m n : ℕ} (f g : Fin m → EucSpace n) : ℝ :=
   (frobInner (gramMatrix f) (gramMatrix g)) ^ 2 /
     (frobInner (gramMatrix f) (gramMatrix f) * frobInner (gramMatrix g) (gramMatrix g))
+
+/-- The Frobenius self-inner product `⟨A, A⟩_F` is always non-negative. -/
+theorem frobInner_self_nonneg {m : ℕ} (A : Fin m → Fin m → ℝ) :
+    0 ≤ frobInner A A := by
+  unfold frobInner
+  exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => mul_self_nonneg (A i j)
+
+/-- **Frobenius Cauchy–Schwarz Inequality:** `⟨A, B⟩_F² ≤ ⟨A, A⟩_F · ⟨B, B⟩_F`. -/
+theorem frobInner_cauchy_schwarz {m : ℕ} (A B : Fin m → Fin m → ℝ) :
+    (frobInner A B) ^ 2 ≤ frobInner A A * frobInner B B := by
+  have hAA : 0 ≤ frobInner A A := frobInner_self_nonneg A
+  rcases eq_or_lt_of_le hAA with hzero | hpos
+  · have hA0 : ∀ i j, A i j = 0 := by
+      have hsum : ∑ i : Fin m, ∑ j : Fin m, A i j * A i j = 0 := hzero.symm
+      intro i j
+      have hi : ∑ j' : Fin m, A i j' * A i j' = 0 :=
+        (Finset.sum_eq_zero_iff_of_nonneg (fun k _ =>
+          Finset.sum_nonneg fun l _ => mul_self_nonneg (A k l))).mp hsum i (Finset.mem_univ i)
+      have hij : A i j * A i j = 0 :=
+        (Finset.sum_eq_zero_iff_of_nonneg (fun l _ => mul_self_nonneg (A i l))).mp
+          hi j (Finset.mem_univ j)
+      exact mul_self_eq_zero.mp hij
+    have hAB : frobInner A B = 0 := by
+      unfold frobInner
+      simp [hA0]
+    rw [hAB, ← hzero]
+    norm_num
+  · set a := frobInner A A
+    set b := frobInner A B
+    have hnn : 0 ≤ frobInner (fun i j => a * B i j - b * A i j)
+                             (fun i j => a * B i j - b * A i j) :=
+      frobInner_self_nonneg _
+    have hexpand :
+        frobInner (fun i j => a * B i j - b * A i j) (fun i j => a * B i j - b * A i j) =
+          a * (a * frobInner B B - b ^ 2) := by
+      have h1 : ∀ i j,
+          (a * B i j - b * A i j) * (a * B i j - b * A i j) =
+            a ^ 2 * (B i j * B i j) - (2 * a * b) * (A i j * B i j) + b ^ 2 * (A i j * A i j) :=
+        fun i j => by ring
+      have h2 :
+          frobInner (fun i j => a * B i j - b * A i j) (fun i j => a * B i j - b * A i j) =
+            a ^ 2 * frobInner B B - (2 * a * b) * frobInner A B + b ^ 2 * frobInner A A := by
+        unfold frobInner
+        simp_rw [h1, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      rw [h2]
+      dsimp only [a, b]
+      ring
+    rw [hexpand] at hnn
+    have hdiff : 0 ≤ a * frobInner B B - b ^ 2 :=
+      nonneg_of_mul_nonneg_right hnn hpos
+    linarith
+
+/-- **Linear CKA Range Bounds:** `0 ≤ linearCKA f g ≤ 1` for all point clouds `f, g`. -/
+theorem linearCKA_bounds {m n : ℕ} (f g : Fin m → EucSpace n) :
+    0 ≤ linearCKA f g ∧ linearCKA f g ≤ 1 := by
+  unfold linearCKA
+  have hff : 0 ≤ frobInner (gramMatrix f) (gramMatrix f) := frobInner_self_nonneg _
+  have hgg : 0 ≤ frobInner (gramMatrix g) (gramMatrix g) := frobInner_self_nonneg _
+  have hden : 0 ≤ frobInner (gramMatrix f) (gramMatrix f) *
+      frobInner (gramMatrix g) (gramMatrix g) := mul_nonneg hff hgg
+  constructor
+  · exact div_nonneg (sq_nonneg _) hden
+  · rcases eq_or_lt_of_le hden with hzero | hpos
+    · rw [← hzero, div_zero]
+      norm_num
+    · rw [div_le_one hpos]
+      exact frobInner_cauchy_schwarz (gramMatrix f) (gramMatrix g)
 
 /-- **Orthogonal Invariance of Linear CKA:**
     Applying independent orthogonal transformations `Q₁, Q₂ ∈ O(n)` leaves `linearCKA` unchanged. -/
