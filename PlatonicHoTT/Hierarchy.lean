@@ -15,7 +15,7 @@ quotients (`Trunc` + `SetQuot`) inside `HoTT0` (jointly sound under the 27-axiom
    every symmetry action preserves the tree's node count `wtreeSize`.
 3. **`SceneTreeShapeSpace P G act`:** quotient moduli space `SetQuot (WBinTree P) (TreeAligned G act)`
    of hierarchical scene trees modulo a symmetry group action `act : G → P → P`.
-4. **`treeShape_eq_of_aligned`, `treeSize_descends_to_shape`, `treeSize_descends_mk`:**
+4. **`treeShape_eq_of_aligned`, `treeSize_descends_to_shape`, `treeShape_descend_mk`:**
    symmetry-aligned scene hierarchies become path-equal in `SceneTreeShapeSpace`, and
    `wtreeSize` descends cleanly to a pose-free invariant with a propositional β-rule.
 -/
