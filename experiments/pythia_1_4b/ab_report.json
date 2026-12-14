@@ -1,0 +1,144 @@
+{
+  "model": "/home/dt/models/pythia-1.4b",
+  "device": "NVIDIA GB10",
+  "calib_prompts": 8,
+  "eval_prompts": 8,
+  "eval_tokens_pos_gt_0": 182,
+  "c23_verification": {
+    "poses_validated": 16,
+    "pose_bytes_total": 64,
+    "edge_int64_dot_invariant": true,
+    "lane_decode_bit_exact": true,
+    "c23_vs_gpu_max_abs_diff": 0.0
+  },
+  "candidate_B_L20_L21_slice10": {
+    "calib_ortho_rel_err": 0.1426,
+    "calib_ortho_orthogonality_err": 3.264944764292826e-14,
+    "calib_b8_rel_err": 0.2011,
+    "b8_poses_hex": [
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688",
+      "0x00fac688"
+    ],
+    "arms": {
+      "unmodified": {
+        "top1_agree_pct": 100.0,
+        "logit_kl_nats": 0.0,
+        "top1_agree_all_pos_pct": 100.0,
+        "slice_cka_vs_unmod": 1.0,
+        "pose_tag_bytes": 0,
+        "slice_bytes_per_tok": 256,
+        "decode_us_per_tok": 15347.4,
+        "decode_toks_per_s": 65.2,
+        "decode_best_ms": 981.9
+      },
+      "ortho_O128": {
+        "top1_agree_pct": 95.05,
+        "logit_kl_nats": 0.00817,
+        "top1_agree_all_pos_pct": 92.11,
+        "slice_cka_vs_unmod": 0.9932,
+        "pose_tag_bytes": 32768,
+        "slice_bytes_per_tok": 256,
+        "decode_us_per_tok": 15356.3,
+        "decode_toks_per_s": 65.1,
+        "decode_best_ms": 982.07
+      },
+      "c23_b8_exact": {
+        "top1_agree_pct": 95.05,
+        "logit_kl_nats": 0.008831,
+        "top1_agree_all_pos_pct": 93.16,
+        "slice_cka_vs_unmod": 0.9933,
+        "pose_tag_bytes": 64,
+        "slice_bytes_per_tok": 256,
+        "decode_us_per_tok": null,
+        "decode_toks_per_s": null,
+        "note": "CPU ctypes FFI verified bit-exact; see c23_b8_gpu for GPU decode timing"
+      },
+      "c23_b8_gpu": {
+        "top1_agree_pct": 95.05,
+        "logit_kl_nats": 0.008831,
+        "top1_agree_all_pos_pct": 93.16,
+        "slice_cka_vs_unmod": 0.9933,
+        "pose_tag_bytes": 64,
+        "slice_bytes_per_tok": 256,
+        "decode_us_per_tok": 15353.0,
+        "decode_toks_per_s": 65.1,
+        "decode_best_ms": 982.56
+      },
+      "identity_skip": {
+        "top1_agree_pct": 94.51,
+        "logit_kl_nats": 0.008911,
+        "top1_agree_all_pos_pct": 94.21,
+        "slice_cka_vs_unmod": 0.9933,
+        "pose_tag_bytes": 0,
+        "slice_bytes_per_tok": 256,
+        "decode_us_per_tok": 15350.7,
+        "decode_toks_per_s": 65.1,
+        "decode_best_ms": 982.34
+      },
+      "width_pruned": {
+        "top1_agree_pct": 47.8,
+        "logit_kl_nats": 0.959055,
+        "top1_agree_all_pos_pct": 45.79,
+        "slice_cka_vs_unmod": 0.0,
+        "pose_tag_bytes": 0,
+        "slice_bytes_per_tok": 256,
+        "decode_us_per_tok": 15365.3,
+        "decode_toks_per_s": 65.1,
+        "decode_best_ms": 983.27
+      }
+    }
+  },
+  "candidate_A_L16_h08_h09": {
+    "calib_ortho_rel_err": 0.434,
+    "calib_ortho_orthogonality_err": 1.7318594113103702e-14,
+    "arms": {
+      "unmodified": {
+        "top1_agree_pct": 100.0,
+        "logit_kl_nats": 0.0,
+        "top1_agree_all_pos_pct": 100.0,
+        "head_cka_vs_unmod": 1.0,
+        "pose_tag_bytes": 0,
+        "l16_kv_saved_bytes_per_tok": 0,
+        "decode_us_per_tok": 15417.9,
+        "decode_toks_per_s": 64.9,
+        "decode_best_ms": 985.61
+      },
+      "ortho_O128": {
+        "top1_agree_pct": 97.25,
+        "logit_kl_nats": 0.002135,
+        "top1_agree_all_pos_pct": 97.37,
+        "head_cka_vs_unmod": 0.9356,
+        "pose_tag_bytes": 32768,
+        "l16_kv_saved_bytes_per_tok": 512,
+        "decode_us_per_tok": 15423.1,
+        "decode_toks_per_s": 64.8,
+        "decode_best_ms": 986.76
+      },
+      "head_pruned": {
+        "top1_agree_pct": 98.35,
+        "logit_kl_nats": 0.002296,
+        "top1_agree_all_pos_pct": 98.42,
+        "head_cka_vs_unmod": 0.0,
+        "pose_tag_bytes": 0,
+        "l16_kv_saved_bytes_per_tok": 512,
+        "decode_us_per_tok": 15412.5,
+        "decode_toks_per_s": 64.9,
+        "decode_best_ms": 986.28
+      }
+    }
+  }
+}

@@ -32,7 +32,7 @@ fi
 [ -f "$ir_c" ] || { echo "build_native: $ir_c missing after lake build" >&2; exit 1; }
 [ -f "$ir_b8_c" ] || { echo "build_native: $ir_b8_c missing after lake build" >&2; exit 1; }
 
-tc=$(dirname "$(dirname "$(readlink -f "$(command -v lean)")")")
+tc=$(lean --print-prefix)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
