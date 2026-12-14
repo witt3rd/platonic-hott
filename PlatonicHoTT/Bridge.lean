@@ -296,6 +296,60 @@ theorem b8_bridge_edge_witness :
     dotFinI64 benchEdgeU benchEdgeV :=
   b8Equiv_transportProbe_eq sampleB8Pose b8_sample_pose_witness.2.2.1 benchEdgeU benchEdgeV
 
+/-! ## 4. Concrete Packed 4-Byte `B₈` Shape Quotient Reification -/
+
+/-- Two 8D embeddings `f, g : X → (Fin 8 → Int64)` are `B₈`-aligned when a single
+    valid packed 4-byte `B₈` pose (`b8ValidPose pose = 1`) maps `f x` to `g x`
+    for every datum `x : X`. -/
+@[expose] def B8EmbRel (X : Type) (f g : X → (Fin 8 → Int64)) : Prop :=
+  ∃ pose : UInt32, b8ValidPose pose = 1 ∧ ∀ x, b8ActC23 pose (f x) = g x
+
+/-- Concrete `B₈` shape quotient: embeddings `X → (Fin 8 → Int64)` modulo valid
+    packed 4-byte `B₈` poses (reifying `PlatonicHoTT.ShapeSpace` on the C23 ABI). -/
+@[expose] def B8ShapeSpace (X : Type) : Type :=
+  Quot (B8EmbRel X)
+
+/-- Quotient projection mapping an embedding `f : X → (Fin 8 → Int64)` to its pose-free `B₈` shape. -/
+@[expose] def b8ShapeOf {X : Type} (f : X → (Fin 8 → Int64)) : B8ShapeSpace X :=
+  Quot.mk (B8EmbRel X) f
+
+/-- Any valid packed 4-byte `B₈` pose identifies an embedding with its rotated copy
+    in `B8ShapeSpace X`. -/
+theorem b8Shape_eq_of_validPose {X : Type} (pose : UInt32) (hValid : b8ValidPose pose = 1)
+    (f : X → (Fin 8 → Int64)) :
+    b8ShapeOf f = b8ShapeOf (fun x => b8ActC23 pose (f x)) :=
+  Quot.sound ⟨pose, hValid, fun _ => rfl⟩
+
+/-- Canonical descent of the wrapping 64-bit Gram kernel `dotFinI64` to `B8ShapeSpace X`
+    (reifying `PlatonicHoTT.kernel_descends_to_shape` on the C23 ABI). -/
+@[expose] def b8KernelDescend {X : Type} : B8ShapeSpace X → (X → X → Int64) :=
+  Quot.lift (fun f x y => dotFinI64 (f x) (f y)) (by
+    intro f g ⟨pose, hValid, hfg⟩
+    funext x y
+    rw [← hfg x, ← hfg y]
+    exact (b8Equiv_dot8_invariant pose hValid (f x) (f y)).symm)
+
+/-- β-computation rule for `b8KernelDescend` on any representative embedding `f`
+    (reifying `PlatonicHoTT.kernel_descends_to_shape_mk`). -/
+theorem b8KernelDescend_mk {X : Type} (f : X → (Fin 8 → Int64)) :
+    b8KernelDescend (b8ShapeOf f) = fun x y => dotFinI64 (f x) (f y) :=
+  rfl
+
+/-- Two-point benchmark embedding pairing `benchEdgeU` (`true`) and `benchEdgeV` (`false`). -/
+@[expose] def benchEdgePair : Bool → (Fin 8 → Int64)
+  | true => benchEdgeU
+  | false => benchEdgeV
+
+/-- Concrete quotient edge witness on `INT64_MIN`/`INT64_MAX`: `benchEdgePair` and its
+    `sampleB8Pose`-rotated embedding denote the exact same element of `B8ShapeSpace Bool`,
+    and the descended kernel evaluates bit-for-bit to `dotFinI64 benchEdgeU benchEdgeV`. -/
+theorem b8_quotient_edge_witness :
+    b8ShapeOf benchEdgePair = b8ShapeOf (fun b => b8ActC23 sampleB8Pose (benchEdgePair b)) ∧
+    b8KernelDescend (b8ShapeOf (fun b => b8ActC23 sampleB8Pose (benchEdgePair b))) true false =
+      dotFinI64 benchEdgeU benchEdgeV :=
+  ⟨b8Shape_eq_of_validPose sampleB8Pose b8_sample_pose_witness.2.2.1 benchEdgePair,
+   b8_bridge_edge_witness⟩
+
 end PlatonicHoTT.Bridge
 
 end
