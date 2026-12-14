@@ -1,0 +1,3283 @@
+{
+  "voice": "elevenlabs/eleven-v4-turbo",
+  "sample_rate": 24000,
+  "duration": 319.185,
+  "scenes": [
+    {
+      "id": "s01_thesis",
+      "text": "Train a vision model and a language model on the same world, and their raw embedding coordinates look completely different. Yet rotate one cloud of concepts\u2014apple, elephant, rat\u2014by ninety degrees, and the two shapes lock into exact alignment. The Platonic Representation Hypothesis observes that diverse models converge toward a shared geometry, up to orthogonal symmetry. In Homotopy Type Theory, agreement up to symmetry is not a sloppy post-hoc approximation. By univalence, an equivalence between representation spaces becomes a genuine path: u a of e, connecting model f directly to model g. Once alignment is a path, geometry becomes an executable primitive.",
+      "start": 0.0,
+      "speech": 46.838,
+      "duration": 47.438,
+      "words": [
+        {
+          "word": "Train",
+          "start": 0.06,
+          "end": 0.25
+        },
+        {
+          "word": "a",
+          "start": 0.25,
+          "end": 0.45
+        },
+        {
+          "word": "vision",
+          "start": 0.45,
+          "end": 0.7
+        },
+        {
+          "word": "model",
+          "start": 0.7,
+          "end": 1.09
+        },
+        {
+          "word": "and",
+          "start": 1.09,
+          "end": 1.33
+        },
+        {
+          "word": "a",
+          "start": 1.39,
+          "end": 1.67
+        },
+        {
+          "word": "language",
+          "start": 1.67,
+          "end": 2.11
+        },
+        {
+          "word": "model",
+          "start": 2.11,
+          "end": 2.46
+        },
+        {
+          "word": "on",
+          "start": 2.46,
+          "end": 2.82
+        },
+        {
+          "word": "the",
+          "start": 2.82,
+          "end": 3.07
+        },
+        {
+          "word": "same",
+          "start": 3.07,
+          "end": 3.32
+        },
+        {
+          "word": "world,",
+          "start": 3.32,
+          "end": 3.55
+        },
+        {
+          "word": "and",
+          "start": 3.87,
+          "end": 4.17
+        },
+        {
+          "word": "their",
+          "start": 4.17,
+          "end": 4.47
+        },
+        {
+          "word": "raw",
+          "start": 4.47,
+          "end": 4.68
+        },
+        {
+          "word": "embedding",
+          "start": 4.68,
+          "end": 5.04
+        },
+        {
+          "word": "coordinates",
+          "start": 5.04,
+          "end": 5.49
+        },
+        {
+          "word": "look",
+          "start": 5.49,
+          "end": 5.67
+        },
+        {
+          "word": "completely",
+          "start": 5.74,
+          "end": 6.25
+        },
+        {
+          "word": "different.",
+          "start": 6.25,
+          "end": 6.74
+        },
+        {
+          "word": "Yet",
+          "start": 7.33,
+          "end": 7.5
+        },
+        {
+          "word": "rotate",
+          "start": 7.5,
+          "end": 7.79
+        },
+        {
+          "word": "one",
+          "start": 7.79,
+          "end": 8.05
+        },
+        {
+          "word": "cloud",
+          "start": 8.05,
+          "end": 8.49
+        },
+        {
+          "word": "of",
+          "start": 8.49,
+          "end": 8.79
+        },
+        {
+          "word": "concepts\u2014apple,",
+          "start": 8.79,
+          "end": 9.53
+        },
+        {
+          "word": "elephant,",
+          "start": 9.89,
+          "end": 11.04
+        },
+        {
+          "word": "rat\u2014by",
+          "start": 11.28,
+          "end": 11.63
+        },
+        {
+          "word": "ninety",
+          "start": 12.0,
+          "end": 12.66
+        },
+        {
+          "word": "degrees,",
+          "start": 12.66,
+          "end": 13.12
+        },
+        {
+          "word": "and",
+          "start": 13.5,
+          "end": 13.72
+        },
+        {
+          "word": "the",
+          "start": 13.72,
+          "end": 14.08
+        },
+        {
+          "word": "two",
+          "start": 14.08,
+          "end": 14.28
+        },
+        {
+          "word": "shapes",
+          "start": 14.28,
+          "end": 14.73
+        },
+        {
+          "word": "lock",
+          "start": 14.73,
+          "end": 14.91
+        },
+        {
+          "word": "into",
+          "start": 14.91,
+          "end": 15.13
+        },
+        {
+          "word": "exact",
+          "start": 15.13,
+          "end": 15.52
+        },
+        {
+          "word": "alignment.",
+          "start": 15.52,
+          "end": 16.04
+        },
+        {
+          "word": "The",
+          "start": 16.66,
+          "end": 16.92
+        },
+        {
+          "word": "Platonic",
+          "start": 16.92,
+          "end": 17.44
+        },
+        {
+          "word": "Representation",
+          "start": 17.44,
+          "end": 18.3
+        },
+        {
+          "word": "Hypothesis",
+          "start": 18.3,
+          "end": 18.97
+        },
+        {
+          "word": "observes",
+          "start": 19.06,
+          "end": 19.78
+        },
+        {
+          "word": "that",
+          "start": 19.78,
+          "end": 19.99
+        },
+        {
+          "word": "diverse",
+          "start": 19.99,
+          "end": 20.27
+        },
+        {
+          "word": "models",
+          "start": 20.27,
+          "end": 20.74
+        },
+        {
+          "word": "converge",
+          "start": 20.74,
+          "end": 21.3
+        },
+        {
+          "word": "toward",
+          "start": 21.3,
+          "end": 21.57
+        },
+        {
+          "word": "a",
+          "start": 21.57,
+          "end": 21.73
+        },
+        {
+          "word": "shared",
+          "start": 21.73,
+          "end": 21.98
+        },
+        {
+          "word": "geometry,",
+          "start": 21.98,
+          "end": 22.64
+        },
+        {
+          "word": "up",
+          "start": 23.08,
+          "end": 23.22
+        },
+        {
+          "word": "to",
+          "start": 23.22,
+          "end": 23.43
+        },
+        {
+          "word": "orthogonal",
+          "start": 23.43,
+          "end": 24.14
+        },
+        {
+          "word": "symmetry.",
+          "start": 24.14,
+          "end": 24.6
+        },
+        {
+          "word": "In",
+          "start": 25.19,
+          "end": 25.64
+        },
+        {
+          "word": "Homotopy",
+          "start": 25.64,
+          "end": 25.99
+        },
+        {
+          "word": "Type",
+          "start": 25.99,
+          "end": 26.24
+        },
+        {
+          "word": "Theory,",
+          "start": 26.24,
+          "end": 26.69
+        },
+        {
+          "word": "agreement",
+          "start": 26.96,
+          "end": 27.61
+        },
+        {
+          "word": "up",
+          "start": 27.65,
+          "end": 28.18
+        },
+        {
+          "word": "to",
+          "start": 28.18,
+          "end": 28.4
+        },
+        {
+          "word": "symmetry",
+          "start": 28.4,
+          "end": 29.11
+        },
+        {
+          "word": "is",
+          "start": 29.11,
+          "end": 29.34
+        },
+        {
+          "word": "not",
+          "start": 29.34,
+          "end": 29.54
+        },
+        {
+          "word": "a",
+          "start": 29.54,
+          "end": 29.79
+        },
+        {
+          "word": "sloppy",
+          "start": 29.79,
+          "end": 30.14
+        },
+        {
+          "word": "post-hoc",
+          "start": 30.14,
+          "end": 30.42
+        },
+        {
+          "word": "approximation.",
+          "start": 30.42,
+          "end": 30.9
+        },
+        {
+          "word": "By",
+          "start": 31.49,
+          "end": 31.95
+        },
+        {
+          "word": "univalence,",
+          "start": 31.95,
+          "end": 32.52
+        },
+        {
+          "word": "an",
+          "start": 32.63,
+          "end": 32.81
+        },
+        {
+          "word": "equivalence",
+          "start": 32.81,
+          "end": 33.34
+        },
+        {
+          "word": "between",
+          "start": 33.34,
+          "end": 33.9
+        },
+        {
+          "word": "representation",
+          "start": 33.9,
+          "end": 34.68
+        },
+        {
+          "word": "spaces",
+          "start": 34.68,
+          "end": 35.1
+        },
+        {
+          "word": "becomes",
+          "start": 35.35,
+          "end": 35.84
+        },
+        {
+          "word": "a",
+          "start": 35.84,
+          "end": 36.37
+        },
+        {
+          "word": "genuine",
+          "start": 36.37,
+          "end": 36.66
+        },
+        {
+          "word": "path:",
+          "start": 36.66,
+          "end": 36.77
+        },
+        {
+          "word": "u",
+          "start": 37.31,
+          "end": 37.68
+        },
+        {
+          "word": "a",
+          "start": 37.68,
+          "end": 38.08
+        },
+        {
+          "word": "of",
+          "start": 38.08,
+          "end": 38.3
+        },
+        {
+          "word": "e,",
+          "start": 38.3,
+          "end": 38.69
+        },
+        {
+          "word": "connecting",
+          "start": 39.17,
+          "end": 39.46
+        },
+        {
+          "word": "model",
+          "start": 39.46,
+          "end": 40.0
+        },
+        {
+          "word": "f",
+          "start": 40.0,
+          "end": 40.34
+        },
+        {
+          "word": "directly",
+          "start": 40.46,
+          "end": 40.84
+        },
+        {
+          "word": "to",
+          "start": 40.84,
+          "end": 41.04
+        },
+        {
+          "word": "model",
+          "start": 41.04,
+          "end": 41.51
+        },
+        {
+          "word": "g.",
+          "start": 41.51,
+          "end": 41.82
+        },
+        {
+          "word": "Once",
+          "start": 42.49,
+          "end": 42.76
+        },
+        {
+          "word": "alignment",
+          "start": 42.76,
+          "end": 43.27
+        },
+        {
+          "word": "is",
+          "start": 43.27,
+          "end": 43.46
+        },
+        {
+          "word": "a",
+          "start": 43.46,
+          "end": 43.84
+        },
+        {
+          "word": "path,",
+          "start": 43.84,
+          "end": 43.95
+        },
+        {
+          "word": "geometry",
+          "start": 44.21,
+          "end": 44.74
+        },
+        {
+          "word": "becomes",
+          "start": 44.74,
+          "end": 45.24
+        },
+        {
+          "word": "an",
+          "start": 45.24,
+          "end": 45.39
+        },
+        {
+          "word": "executable",
+          "start": 45.46,
+          "end": 46.18
+        },
+        {
+          "word": "primitive.",
+          "start": 46.18,
+          "end": 46.69
+        }
+      ]
+    },
+    {
+      "id": "s02_transport",
+      "text": "Watch what happens when you train a linear probe on a canonical embedding f, and then need that exact probe on a rotated view g. The brute-force habit is to store every view separately and recompute or retrain from scratch. Homotopy Type Theory gives a cleaner operation: transport. Along the univalent path u a of e, path induction carries the probe automatically onto the target pose. Our beta-computation theorem, transportProbe_ua_beta, proves that synthetic transport computes directly to pre-composition with the inverse symmetry\u2014so evaluating the transported probe on g is provably identical to running the original probe on f. Compute once on the shared shape; transport the pose instead of recomputing.",
+      "start": 47.438,
+      "speech": 49.868,
+      "duration": 50.468,
+      "words": [
+        {
+          "word": "Watch",
+          "start": 47.508,
+          "end": 47.808
+        },
+        {
+          "word": "what",
+          "start": 47.808,
+          "end": 48.008
+        },
+        {
+          "word": "happens",
+          "start": 48.008,
+          "end": 48.258
+        },
+        {
+          "word": "when",
+          "start": 48.258,
+          "end": 48.488
+        },
+        {
+          "word": "you",
+          "start": 48.488,
+          "end": 48.758
+        },
+        {
+          "word": "train",
+          "start": 48.758,
+          "end": 48.858
+        },
+        {
+          "word": "a",
+          "start": 48.858,
+          "end": 49.118
+        },
+        {
+          "word": "linear",
+          "start": 49.118,
+          "end": 49.618
+        },
+        {
+          "word": "probe",
+          "start": 49.618,
+          "end": 49.828
+        },
+        {
+          "word": "on",
+          "start": 49.828,
+          "end": 50.038
+        },
+        {
+          "word": "a",
+          "start": 50.038,
+          "end": 50.268
+        },
+        {
+          "word": "canonical",
+          "start": 50.268,
+          "end": 50.718
+        },
+        {
+          "word": "embedding",
+          "start": 50.718,
+          "end": 51.308
+        },
+        {
+          "word": "f,",
+          "start": 51.388,
+          "end": 51.798
+        },
+        {
+          "word": "and",
+          "start": 52.208,
+          "end": 52.498
+        },
+        {
+          "word": "then",
+          "start": 52.498,
+          "end": 52.748
+        },
+        {
+          "word": "need",
+          "start": 52.748,
+          "end": 52.898
+        },
+        {
+          "word": "that",
+          "start": 52.898,
+          "end": 53.168
+        },
+        {
+          "word": "exact",
+          "start": 53.168,
+          "end": 53.498
+        },
+        {
+          "word": "probe",
+          "start": 53.538,
+          "end": 53.928
+        },
+        {
+          "word": "on",
+          "start": 53.928,
+          "end": 54.188
+        },
+        {
+          "word": "a",
+          "start": 54.188,
+          "end": 54.398
+        },
+        {
+          "word": "rotated",
+          "start": 54.398,
+          "end": 54.718
+        },
+        {
+          "word": "view",
+          "start": 54.718,
+          "end": 54.968
+        },
+        {
+          "word": "g.",
+          "start": 54.968,
+          "end": 55.348
+        },
+        {
+          "word": "The",
+          "start": 55.998,
+          "end": 56.358
+        },
+        {
+          "word": "brute-force",
+          "start": 56.358,
+          "end": 57.058
+        },
+        {
+          "word": "habit",
+          "start": 57.098,
+          "end": 57.458
+        },
+        {
+          "word": "is",
+          "start": 57.458,
+          "end": 57.698
+        },
+        {
+          "word": "to",
+          "start": 57.798,
+          "end": 57.968
+        },
+        {
+          "word": "store",
+          "start": 57.968,
+          "end": 58.198
+        },
+        {
+          "word": "every",
+          "start": 58.198,
+          "end": 58.678
+        },
+        {
+          "word": "view",
+          "start": 58.678,
+          "end": 59.138
+        },
+        {
+          "word": "separately",
+          "start": 59.468,
+          "end": 59.868
+        },
+        {
+          "word": "and",
+          "start": 59.868,
+          "end": 60.358
+        },
+        {
+          "word": "recompute",
+          "start": 60.428,
+          "end": 60.858
+        },
+        {
+          "word": "or",
+          "start": 60.858,
+          "end": 61.098
+        },
+        {
+          "word": "retrain",
+          "start": 61.098,
+          "end": 61.338
+        },
+        {
+          "word": "from",
+          "start": 61.338,
+          "end": 61.608
+        },
+        {
+          "word": "scratch.",
+          "start": 61.608,
+          "end": 61.768
+        },
+        {
+          "word": "Homotopy",
+          "start": 62.398,
+          "end": 63.028
+        },
+        {
+          "word": "Type",
+          "start": 63.028,
+          "end": 63.298
+        },
+        {
+          "word": "Theory",
+          "start": 63.298,
+          "end": 63.698
+        },
+        {
+          "word": "gives",
+          "start": 63.698,
+          "end": 64.008
+        },
+        {
+          "word": "a",
+          "start": 64.008,
+          "end": 64.118
+        },
+        {
+          "word": "cleaner",
+          "start": 64.118,
+          "end": 64.538
+        },
+        {
+          "word": "operation:",
+          "start": 64.538,
+          "end": 65.028
+        },
+        {
+          "word": "transport.",
+          "start": 65.418,
+          "end": 66.088
+        },
+        {
+          "word": "Along",
+          "start": 66.708,
+          "end": 67.538
+        },
+        {
+          "word": "the",
+          "start": 67.538,
+          "end": 67.858
+        },
+        {
+          "word": "univalent",
+          "start": 67.858,
+          "end": 68.298
+        },
+        {
+          "word": "path",
+          "start": 68.298,
+          "end": 68.658
+        },
+        {
+          "word": "u",
+          "start": 68.658,
+          "end": 68.868
+        },
+        {
+          "word": "a",
+          "start": 68.868,
+          "end": 69.098
+        },
+        {
+          "word": "of",
+          "start": 69.098,
+          "end": 69.348
+        },
+        {
+          "word": "e,",
+          "start": 69.348,
+          "end": 69.538
+        },
+        {
+          "word": "path",
+          "start": 69.918,
+          "end": 70.178
+        },
+        {
+          "word": "induction",
+          "start": 70.178,
+          "end": 70.818
+        },
+        {
+          "word": "carries",
+          "start": 70.818,
+          "end": 71.148
+        },
+        {
+          "word": "the",
+          "start": 71.148,
+          "end": 71.278
+        },
+        {
+          "word": "probe",
+          "start": 71.278,
+          "end": 71.608
+        },
+        {
+          "word": "automatically",
+          "start": 71.698,
+          "end": 72.298
+        },
+        {
+          "word": "onto",
+          "start": 72.298,
+          "end": 72.648
+        },
+        {
+          "word": "the",
+          "start": 72.648,
+          "end": 72.848
+        },
+        {
+          "word": "target",
+          "start": 72.848,
+          "end": 73.148
+        },
+        {
+          "word": "pose.",
+          "start": 73.148,
+          "end": 73.588
+        },
+        {
+          "word": "Our",
+          "start": 74.028,
+          "end": 74.528
+        },
+        {
+          "word": "beta-computation",
+          "start": 74.528,
+          "end": 75.338
+        },
+        {
+          "word": "theorem,",
+          "start": 75.338,
+          "end": 75.748
+        },
+        {
+          "word": "transportProbe_ua_beta,",
+          "start": 76.058,
+          "end": 76.648
+        },
+        {
+          "word": "proves",
+          "start": 76.688,
+          "end": 77.098
+        },
+        {
+          "word": "that",
+          "start": 77.158,
+          "end": 77.508
+        },
+        {
+          "word": "synthetic",
+          "start": 77.508,
+          "end": 78.548
+        },
+        {
+          "word": "transport",
+          "start": 78.588,
+          "end": 78.888
+        },
+        {
+          "word": "computes",
+          "start": 78.888,
+          "end": 79.548
+        },
+        {
+          "word": "directly",
+          "start": 80.008,
+          "end": 80.828
+        },
+        {
+          "word": "to",
+          "start": 80.828,
+          "end": 81.088
+        },
+        {
+          "word": "pre-composition",
+          "start": 81.088,
+          "end": 81.518
+        },
+        {
+          "word": "with",
+          "start": 81.518,
+          "end": 81.768
+        },
+        {
+          "word": "the",
+          "start": 81.808,
+          "end": 82.238
+        },
+        {
+          "word": "inverse",
+          "start": 82.288,
+          "end": 82.628
+        },
+        {
+          "word": "symmetry\u2014so",
+          "start": 82.628,
+          "end": 82.958
+        },
+        {
+          "word": "evaluating",
+          "start": 82.958,
+          "end": 83.928
+        },
+        {
+          "word": "the",
+          "start": 83.928,
+          "end": 84.098
+        },
+        {
+          "word": "transported",
+          "start": 84.098,
+          "end": 84.598
+        },
+        {
+          "word": "probe",
+          "start": 84.598,
+          "end": 84.858
+        },
+        {
+          "word": "on",
+          "start": 84.858,
+          "end": 85.038
+        },
+        {
+          "word": "g",
+          "start": 85.438,
+          "end": 85.558
+        },
+        {
+          "word": "is",
+          "start": 85.598,
+          "end": 85.918
+        },
+        {
+          "word": "provably",
+          "start": 85.918,
+          "end": 87.288
+        },
+        {
+          "word": "identical",
+          "start": 87.288,
+          "end": 88.188
+        },
+        {
+          "word": "to",
+          "start": 88.418,
+          "end": 88.658
+        },
+        {
+          "word": "running",
+          "start": 88.658,
+          "end": 89.718
+        },
+        {
+          "word": "the",
+          "start": 89.718,
+          "end": 89.948
+        },
+        {
+          "word": "original",
+          "start": 89.988,
+          "end": 91.048
+        },
+        {
+          "word": "probe",
+          "start": 91.048,
+          "end": 91.428
+        },
+        {
+          "word": "on",
+          "start": 91.428,
+          "end": 91.658
+        },
+        {
+          "word": "f.",
+          "start": 91.658,
+          "end": 91.808
+        },
+        {
+          "word": "Compute",
+          "start": 92.418,
+          "end": 92.878
+        },
+        {
+          "word": "once",
+          "start": 92.878,
+          "end": 93.258
+        },
+        {
+          "word": "on",
+          "start": 93.258,
+          "end": 93.558
+        },
+        {
+          "word": "the",
+          "start": 93.558,
+          "end": 93.768
+        },
+        {
+          "word": "shared",
+          "start": 93.768,
+          "end": 93.908
+        },
+        {
+          "word": "shape;",
+          "start": 93.908,
+          "end": 94.148
+        },
+        {
+          "word": "transport",
+          "start": 94.708,
+          "end": 95.098
+        },
+        {
+          "word": "the",
+          "start": 95.098,
+          "end": 95.308
+        },
+        {
+          "word": "pose",
+          "start": 95.308,
+          "end": 95.448
+        },
+        {
+          "word": "instead",
+          "start": 95.448,
+          "end": 95.938
+        },
+        {
+          "word": "of",
+          "start": 95.938,
+          "end": 96.168
+        },
+        {
+          "word": "recomputing.",
+          "start": 96.168,
+          "end": 97.078
+        }
+      ]
+    },
+    {
+      "id": "s03_stack",
+      "text": "PlatonicHoTT formalizes this thesis end-to-end in Lean 4 across three machine-checked layers, with zero sorries. On the left sits PlatonicCore: an Init-only, zero-Mathlib executable algebra dual-kernel checked by nano-lean, compiling straight to an eight-point-two kilobyte freestanding C23 library with zero libc dependencies. In the center sits PlatonicHoTT, built on HoTTLean and SetModel: it proves the full univalent Structure Identity Principle, rep_eq_of_equiv, plus polynomial-view scene coherence, and compiles all nine synthetic theorems into verified semantic morphisms. On the right sits PlatonicAnalytic over real Euclidean space: it instantiates the continuous orthogonal group O of n, proves Gram-matrix identifiability\u2014identical Gram matrices if and only if aligned by an orthogonal map\u2014and closes the zero-to-one range bounds for Linear CKA.",
+      "start": 97.905,
+      "speech": 64.758,
+      "duration": 65.358,
+      "words": [
+        {
+          "word": "PlatonicHoTT",
+          "start": 98.015,
+          "end": 98.865
+        },
+        {
+          "word": "formalizes",
+          "start": 98.945,
+          "end": 99.785
+        },
+        {
+          "word": "this",
+          "start": 99.785,
+          "end": 100.045
+        },
+        {
+          "word": "thesis",
+          "start": 100.045,
+          "end": 100.485
+        },
+        {
+          "word": "end-to-end",
+          "start": 100.565,
+          "end": 100.925
+        },
+        {
+          "word": "in",
+          "start": 100.925,
+          "end": 101.145
+        },
+        {
+          "word": "Lean",
+          "start": 101.145,
+          "end": 101.355
+        },
+        {
+          "word": "4",
+          "start": 101.355,
+          "end": 101.955
+        },
+        {
+          "word": "across",
+          "start": 101.955,
+          "end": 102.365
+        },
+        {
+          "word": "three",
+          "start": 102.405,
+          "end": 102.555
+        },
+        {
+          "word": "machine-checked",
+          "start": 102.555,
+          "end": 103.855
+        },
+        {
+          "word": "layers,",
+          "start": 103.895,
+          "end": 104.385
+        },
+        {
+          "word": "with",
+          "start": 104.725,
+          "end": 104.995
+        },
+        {
+          "word": "zero",
+          "start": 104.995,
+          "end": 105.455
+        },
+        {
+          "word": "sorries.",
+          "start": 105.455,
+          "end": 105.925
+        },
+        {
+          "word": "On",
+          "start": 106.625,
+          "end": 107.175
+        },
+        {
+          "word": "the",
+          "start": 107.175,
+          "end": 107.645
+        },
+        {
+          "word": "left",
+          "start": 107.645,
+          "end": 107.795
+        },
+        {
+          "word": "sits",
+          "start": 107.795,
+          "end": 108.105
+        },
+        {
+          "word": "PlatonicCore:",
+          "start": 108.145,
+          "end": 108.555
+        },
+        {
+          "word": "an",
+          "start": 109.015,
+          "end": 109.195
+        },
+        {
+          "word": "Init-only,",
+          "start": 109.255,
+          "end": 110.035
+        },
+        {
+          "word": "zero-Mathlib",
+          "start": 110.135,
+          "end": 111.245
+        },
+        {
+          "word": "executable",
+          "start": 111.305,
+          "end": 112.075
+        },
+        {
+          "word": "algebra",
+          "start": 112.075,
+          "end": 112.475
+        },
+        {
+          "word": "dual-kernel",
+          "start": 112.475,
+          "end": 113.055
+        },
+        {
+          "word": "checked",
+          "start": 113.055,
+          "end": 113.545
+        },
+        {
+          "word": "by",
+          "start": 113.545,
+          "end": 113.815
+        },
+        {
+          "word": "nano-lean,",
+          "start": 113.875,
+          "end": 114.725
+        },
+        {
+          "word": "compiling",
+          "start": 115.105,
+          "end": 115.765
+        },
+        {
+          "word": "straight",
+          "start": 115.765,
+          "end": 116.045
+        },
+        {
+          "word": "to",
+          "start": 116.045,
+          "end": 116.345
+        },
+        {
+          "word": "an",
+          "start": 116.415,
+          "end": 116.615
+        },
+        {
+          "word": "eight-point-two",
+          "start": 116.675,
+          "end": 116.955
+        },
+        {
+          "word": "kilobyte",
+          "start": 116.955,
+          "end": 117.215
+        },
+        {
+          "word": "freestanding",
+          "start": 117.215,
+          "end": 117.775
+        },
+        {
+          "word": "C23",
+          "start": 117.845,
+          "end": 118.185
+        },
+        {
+          "word": "library",
+          "start": 118.185,
+          "end": 118.895
+        },
+        {
+          "word": "with",
+          "start": 118.895,
+          "end": 119.185
+        },
+        {
+          "word": "zero",
+          "start": 119.185,
+          "end": 119.625
+        },
+        {
+          "word": "libc",
+          "start": 119.625,
+          "end": 119.975
+        },
+        {
+          "word": "dependencies.",
+          "start": 120.275,
+          "end": 122.125
+        },
+        {
+          "word": "In",
+          "start": 122.805,
+          "end": 123.125
+        },
+        {
+          "word": "the",
+          "start": 123.125,
+          "end": 123.325
+        },
+        {
+          "word": "center",
+          "start": 123.325,
+          "end": 123.855
+        },
+        {
+          "word": "sits",
+          "start": 123.855,
+          "end": 124.005
+        },
+        {
+          "word": "PlatonicHoTT,",
+          "start": 124.005,
+          "end": 124.665
+        },
+        {
+          "word": "built",
+          "start": 125.165,
+          "end": 125.385
+        },
+        {
+          "word": "on",
+          "start": 125.385,
+          "end": 125.655
+        },
+        {
+          "word": "HoTTLean",
+          "start": 125.655,
+          "end": 125.925
+        },
+        {
+          "word": "and",
+          "start": 125.925,
+          "end": 126.305
+        },
+        {
+          "word": "SetModel:",
+          "start": 126.305,
+          "end": 127.065
+        },
+        {
+          "word": "it",
+          "start": 127.595,
+          "end": 128.115
+        },
+        {
+          "word": "proves",
+          "start": 128.115,
+          "end": 130.325
+        },
+        {
+          "word": "the",
+          "start": 130.325,
+          "end": 130.855
+        },
+        {
+          "word": "full",
+          "start": 131.185,
+          "end": 131.465
+        },
+        {
+          "word": "univalent",
+          "start": 131.465,
+          "end": 132.385
+        },
+        {
+          "word": "Structure",
+          "start": 132.385,
+          "end": 132.855
+        },
+        {
+          "word": "Identity",
+          "start": 132.855,
+          "end": 133.425
+        },
+        {
+          "word": "Principle,",
+          "start": 133.465,
+          "end": 134.185
+        },
+        {
+          "word": "rep_eq_of_equiv,",
+          "start": 134.185,
+          "end": 134.915
+        },
+        {
+          "word": "plus",
+          "start": 135.395,
+          "end": 135.765
+        },
+        {
+          "word": "polynomial-view",
+          "start": 135.765,
+          "end": 136.875
+        },
+        {
+          "word": "scene",
+          "start": 136.875,
+          "end": 137.115
+        },
+        {
+          "word": "coherence,",
+          "start": 137.115,
+          "end": 137.705
+        },
+        {
+          "word": "and",
+          "start": 138.125,
+          "end": 138.825
+        },
+        {
+          "word": "compiles",
+          "start": 138.895,
+          "end": 139.565
+        },
+        {
+          "word": "all",
+          "start": 139.565,
+          "end": 139.755
+        },
+        {
+          "word": "nine",
+          "start": 139.755,
+          "end": 140.035
+        },
+        {
+          "word": "synthetic",
+          "start": 140.075,
+          "end": 140.545
+        },
+        {
+          "word": "theorems",
+          "start": 140.605,
+          "end": 140.875
+        },
+        {
+          "word": "into",
+          "start": 140.875,
+          "end": 141.175
+        },
+        {
+          "word": "verified",
+          "start": 141.175,
+          "end": 141.805
+        },
+        {
+          "word": "semantic",
+          "start": 141.805,
+          "end": 142.175
+        },
+        {
+          "word": "morphisms.",
+          "start": 142.175,
+          "end": 142.605
+        },
+        {
+          "word": "On",
+          "start": 143.215,
+          "end": 143.485
+        },
+        {
+          "word": "the",
+          "start": 143.485,
+          "end": 143.825
+        },
+        {
+          "word": "right",
+          "start": 143.825,
+          "end": 144.175
+        },
+        {
+          "word": "sits",
+          "start": 144.175,
+          "end": 144.325
+        },
+        {
+          "word": "PlatonicAnalytic",
+          "start": 144.325,
+          "end": 145.275
+        },
+        {
+          "word": "over",
+          "start": 145.275,
+          "end": 145.795
+        },
+        {
+          "word": "real",
+          "start": 145.795,
+          "end": 146.065
+        },
+        {
+          "word": "Euclidean",
+          "start": 146.065,
+          "end": 146.475
+        },
+        {
+          "word": "space:",
+          "start": 146.525,
+          "end": 146.925
+        },
+        {
+          "word": "it",
+          "start": 147.425,
+          "end": 147.775
+        },
+        {
+          "word": "instantiates",
+          "start": 147.775,
+          "end": 148.595
+        },
+        {
+          "word": "the",
+          "start": 148.595,
+          "end": 148.805
+        },
+        {
+          "word": "continuous",
+          "start": 148.805,
+          "end": 149.345
+        },
+        {
+          "word": "orthogonal",
+          "start": 149.345,
+          "end": 150.055
+        },
+        {
+          "word": "group",
+          "start": 150.055,
+          "end": 150.325
+        },
+        {
+          "word": "O",
+          "start": 150.435,
+          "end": 150.695
+        },
+        {
+          "word": "of",
+          "start": 150.695,
+          "end": 150.905
+        },
+        {
+          "word": "n,",
+          "start": 150.905,
+          "end": 151.095
+        },
+        {
+          "word": "proves",
+          "start": 151.575,
+          "end": 151.985
+        },
+        {
+          "word": "Gram-matrix",
+          "start": 151.985,
+          "end": 152.515
+        },
+        {
+          "word": "identifiability\u2014identical",
+          "start": 152.515,
+          "end": 153.615
+        },
+        {
+          "word": "Gram",
+          "start": 153.615,
+          "end": 153.815
+        },
+        {
+          "word": "matrices",
+          "start": 154.145,
+          "end": 154.565
+        },
+        {
+          "word": "if",
+          "start": 154.565,
+          "end": 154.745
+        },
+        {
+          "word": "and",
+          "start": 154.745,
+          "end": 155.205
+        },
+        {
+          "word": "only",
+          "start": 155.205,
+          "end": 155.725
+        },
+        {
+          "word": "if",
+          "start": 155.815,
+          "end": 155.995
+        },
+        {
+          "word": "aligned",
+          "start": 155.995,
+          "end": 156.745
+        },
+        {
+          "word": "by",
+          "start": 156.805,
+          "end": 157.215
+        },
+        {
+          "word": "an",
+          "start": 157.215,
+          "end": 157.605
+        },
+        {
+          "word": "orthogonal",
+          "start": 157.605,
+          "end": 158.285
+        },
+        {
+          "word": "map\u2014and",
+          "start": 158.325,
+          "end": 159.075
+        },
+        {
+          "word": "closes",
+          "start": 159.075,
+          "end": 159.485
+        },
+        {
+          "word": "the",
+          "start": 159.485,
+          "end": 159.695
+        },
+        {
+          "word": "zero-to-one",
+          "start": 159.695,
+          "end": 160.105
+        },
+        {
+          "word": "range",
+          "start": 160.105,
+          "end": 160.365
+        },
+        {
+          "word": "bounds",
+          "start": 160.365,
+          "end": 160.675
+        },
+        {
+          "word": "for",
+          "start": 160.675,
+          "end": 161.075
+        },
+        {
+          "word": "Linear",
+          "start": 161.175,
+          "end": 161.965
+        },
+        {
+          "word": "CKA.",
+          "start": 161.965,
+          "end": 162.445
+        }
+      ]
+    },
+    {
+      "id": "s04_local_global",
+      "text": "Does local neighborhood agreement always guarantee a single global platonic shape? No\u2014and our geometry layer proves the exact obstruction. Take four concepts split into two local clusters: patch one aligns by the identity, while patch two aligns by a ninety-degree rotation. Every local patch matches perfectly, and every local Gram kernel agrees. Yet when you try to bridge across patches, the transition cocycle is non-trivial, fracturing global alignment and breaking cross-patch similarity. Only when that Cech transition cocycle vanishes across the cover does our gluing theorem assemble the local charts into a single global alignment witness.",
+      "start": 163.263,
+      "speech": 42.841,
+      "duration": 43.441,
+      "words": [
+        {
+          "word": "Does",
+          "start": 163.353,
+          "end": 163.753
+        },
+        {
+          "word": "local",
+          "start": 163.753,
+          "end": 164.123
+        },
+        {
+          "word": "neighborhood",
+          "start": 164.123,
+          "end": 164.453
+        },
+        {
+          "word": "agreement",
+          "start": 164.453,
+          "end": 164.843
+        },
+        {
+          "word": "always",
+          "start": 164.953,
+          "end": 165.383
+        },
+        {
+          "word": "guarantee",
+          "start": 165.383,
+          "end": 165.753
+        },
+        {
+          "word": "a",
+          "start": 165.753,
+          "end": 165.943
+        },
+        {
+          "word": "single",
+          "start": 165.943,
+          "end": 166.543
+        },
+        {
+          "word": "global",
+          "start": 166.543,
+          "end": 166.973
+        },
+        {
+          "word": "platonic",
+          "start": 166.973,
+          "end": 167.433
+        },
+        {
+          "word": "shape?",
+          "start": 167.433,
+          "end": 167.783
+        },
+        {
+          "word": "No\u2014and",
+          "start": 168.363,
+          "end": 168.823
+        },
+        {
+          "word": "our",
+          "start": 169.103,
+          "end": 169.193
+        },
+        {
+          "word": "geometry",
+          "start": 169.193,
+          "end": 170.003
+        },
+        {
+          "word": "layer",
+          "start": 170.003,
+          "end": 170.463
+        },
+        {
+          "word": "proves",
+          "start": 170.463,
+          "end": 171.073
+        },
+        {
+          "word": "the",
+          "start": 171.073,
+          "end": 171.413
+        },
+        {
+          "word": "exact",
+          "start": 171.453,
+          "end": 171.673
+        },
+        {
+          "word": "obstruction.",
+          "start": 171.673,
+          "end": 172.153
+        },
+        {
+          "word": "Take",
+          "start": 172.793,
+          "end": 173.093
+        },
+        {
+          "word": "four",
+          "start": 173.093,
+          "end": 173.343
+        },
+        {
+          "word": "concepts",
+          "start": 173.343,
+          "end": 174.083
+        },
+        {
+          "word": "split",
+          "start": 174.133,
+          "end": 174.313
+        },
+        {
+          "word": "into",
+          "start": 174.313,
+          "end": 174.773
+        },
+        {
+          "word": "two",
+          "start": 174.773,
+          "end": 175.193
+        },
+        {
+          "word": "local",
+          "start": 175.193,
+          "end": 175.593
+        },
+        {
+          "word": "clusters:",
+          "start": 175.593,
+          "end": 175.883
+        },
+        {
+          "word": "patch",
+          "start": 176.453,
+          "end": 176.763
+        },
+        {
+          "word": "one",
+          "start": 176.763,
+          "end": 177.213
+        },
+        {
+          "word": "aligns",
+          "start": 177.213,
+          "end": 177.693
+        },
+        {
+          "word": "by",
+          "start": 177.693,
+          "end": 177.843
+        },
+        {
+          "word": "the",
+          "start": 177.843,
+          "end": 178.023
+        },
+        {
+          "word": "identity,",
+          "start": 178.023,
+          "end": 178.643
+        },
+        {
+          "word": "while",
+          "start": 179.023,
+          "end": 179.213
+        },
+        {
+          "word": "patch",
+          "start": 179.213,
+          "end": 179.433
+        },
+        {
+          "word": "two",
+          "start": 179.433,
+          "end": 179.553
+        },
+        {
+          "word": "aligns",
+          "start": 179.603,
+          "end": 179.993
+        },
+        {
+          "word": "by",
+          "start": 179.993,
+          "end": 180.143
+        },
+        {
+          "word": "a",
+          "start": 180.143,
+          "end": 180.423
+        },
+        {
+          "word": "ninety-degree",
+          "start": 180.423,
+          "end": 181.123
+        },
+        {
+          "word": "rotation.",
+          "start": 181.123,
+          "end": 181.903
+        },
+        {
+          "word": "Every",
+          "start": 182.553,
+          "end": 183.193
+        },
+        {
+          "word": "local",
+          "start": 183.193,
+          "end": 183.543
+        },
+        {
+          "word": "patch",
+          "start": 183.543,
+          "end": 183.953
+        },
+        {
+          "word": "matches",
+          "start": 184.023,
+          "end": 184.433
+        },
+        {
+          "word": "perfectly,",
+          "start": 184.433,
+          "end": 184.663
+        },
+        {
+          "word": "and",
+          "start": 185.013,
+          "end": 185.193
+        },
+        {
+          "word": "every",
+          "start": 185.253,
+          "end": 185.763
+        },
+        {
+          "word": "local",
+          "start": 185.763,
+          "end": 186.113
+        },
+        {
+          "word": "Gram",
+          "start": 186.113,
+          "end": 186.303
+        },
+        {
+          "word": "kernel",
+          "start": 186.303,
+          "end": 186.663
+        },
+        {
+          "word": "agrees.",
+          "start": 186.663,
+          "end": 187.123
+        },
+        {
+          "word": "Yet",
+          "start": 187.663,
+          "end": 187.813
+        },
+        {
+          "word": "when",
+          "start": 187.813,
+          "end": 188.103
+        },
+        {
+          "word": "you",
+          "start": 188.103,
+          "end": 188.293
+        },
+        {
+          "word": "try",
+          "start": 188.293,
+          "end": 188.493
+        },
+        {
+          "word": "to",
+          "start": 188.493,
+          "end": 188.683
+        },
+        {
+          "word": "bridge",
+          "start": 188.683,
+          "end": 188.813
+        },
+        {
+          "word": "across",
+          "start": 188.813,
+          "end": 189.103
+        },
+        {
+          "word": "patches,",
+          "start": 189.103,
+          "end": 189.713
+        },
+        {
+          "word": "the",
+          "start": 190.033,
+          "end": 190.193
+        },
+        {
+          "word": "transition",
+          "start": 190.193,
+          "end": 190.903
+        },
+        {
+          "word": "cocycle",
+          "start": 190.903,
+          "end": 191.463
+        },
+        {
+          "word": "is",
+          "start": 191.463,
+          "end": 191.623
+        },
+        {
+          "word": "non-trivial,",
+          "start": 191.623,
+          "end": 192.453
+        },
+        {
+          "word": "fracturing",
+          "start": 192.793,
+          "end": 193.673
+        },
+        {
+          "word": "global",
+          "start": 193.673,
+          "end": 194.323
+        },
+        {
+          "word": "alignment",
+          "start": 194.453,
+          "end": 194.843
+        },
+        {
+          "word": "and",
+          "start": 194.843,
+          "end": 195.063
+        },
+        {
+          "word": "breaking",
+          "start": 195.063,
+          "end": 195.363
+        },
+        {
+          "word": "cross-patch",
+          "start": 195.363,
+          "end": 195.713
+        },
+        {
+          "word": "similarity.",
+          "start": 195.713,
+          "end": 196.283
+        },
+        {
+          "word": "Only",
+          "start": 196.953,
+          "end": 197.273
+        },
+        {
+          "word": "when",
+          "start": 197.273,
+          "end": 197.433
+        },
+        {
+          "word": "that",
+          "start": 197.433,
+          "end": 197.623
+        },
+        {
+          "word": "Cech",
+          "start": 197.623,
+          "end": 197.903
+        },
+        {
+          "word": "transition",
+          "start": 197.943,
+          "end": 198.433
+        },
+        {
+          "word": "cocycle",
+          "start": 198.433,
+          "end": 199.073
+        },
+        {
+          "word": "vanishes",
+          "start": 199.073,
+          "end": 199.623
+        },
+        {
+          "word": "across",
+          "start": 199.623,
+          "end": 199.893
+        },
+        {
+          "word": "the",
+          "start": 199.893,
+          "end": 200.123
+        },
+        {
+          "word": "cover",
+          "start": 200.123,
+          "end": 200.433
+        },
+        {
+          "word": "does",
+          "start": 200.433,
+          "end": 200.663
+        },
+        {
+          "word": "our",
+          "start": 201.023,
+          "end": 201.383
+        },
+        {
+          "word": "gluing",
+          "start": 201.383,
+          "end": 201.813
+        },
+        {
+          "word": "theorem",
+          "start": 201.813,
+          "end": 202.183
+        },
+        {
+          "word": "assemble",
+          "start": 202.183,
+          "end": 202.593
+        },
+        {
+          "word": "the",
+          "start": 202.593,
+          "end": 202.723
+        },
+        {
+          "word": "local",
+          "start": 202.723,
+          "end": 203.023
+        },
+        {
+          "word": "charts",
+          "start": 203.023,
+          "end": 203.163
+        },
+        {
+          "word": "into",
+          "start": 203.163,
+          "end": 203.593
+        },
+        {
+          "word": "a",
+          "start": 203.663,
+          "end": 203.833
+        },
+        {
+          "word": "single",
+          "start": 203.833,
+          "end": 204.553
+        },
+        {
+          "word": "global",
+          "start": 204.553,
+          "end": 204.983
+        },
+        {
+          "word": "alignment",
+          "start": 204.983,
+          "end": 205.663
+        },
+        {
+          "word": "witness.",
+          "start": 205.663,
+          "end": 206.003
+        }
+      ]
+    },
+    {
+      "id": "s05_b8_bare_metal",
+      "text": "To prove that synthetic paths yield real hardware savings, we scaled our bare-metal kernels from two dimensions to the eight-dimensional hyperoctahedral group, B8 inside O of eight. B8 contains over ten point three million exact orthogonal symmetries\u2014yet every single one packs into a four-byte unsigned integer: twenty-four bits for the lane permutation, and eight bits for coordinate signs. Our semantic bridge decodes every valid four-byte tag into a certified equivalence, proving bit-exact dot-product and probe-transport invariance unconditionally over sixty-four-bit two's-complement integers, including INT64_MIN and INT64_MAX. Linking our minimal C23 demo against libplatonic_core across thirty-two aligned views of sixty-five thousand points collapses one hundred twenty-eight megabytes of embeddings down to a single four-megabyte canonical shape plus one hundred twenty-eight bytes of pose tags\u2014a thirty-two-times memory reduction and over fifty-times faster scoring.",
+      "start": 206.704,
+      "speech": 68.206,
+      "duration": 68.806,
+      "words": [
+        {
+          "word": "To",
+          "start": 206.814,
+          "end": 206.934
+        },
+        {
+          "word": "prove",
+          "start": 206.934,
+          "end": 207.184
+        },
+        {
+          "word": "that",
+          "start": 207.184,
+          "end": 207.354
+        },
+        {
+          "word": "synthetic",
+          "start": 207.354,
+          "end": 207.914
+        },
+        {
+          "word": "paths",
+          "start": 207.964,
+          "end": 208.364
+        },
+        {
+          "word": "yield",
+          "start": 208.364,
+          "end": 208.644
+        },
+        {
+          "word": "real",
+          "start": 208.644,
+          "end": 209.044
+        },
+        {
+          "word": "hardware",
+          "start": 209.044,
+          "end": 209.494
+        },
+        {
+          "word": "savings,",
+          "start": 209.494,
+          "end": 209.954
+        },
+        {
+          "word": "we",
+          "start": 210.404,
+          "end": 210.664
+        },
+        {
+          "word": "scaled",
+          "start": 210.664,
+          "end": 210.934
+        },
+        {
+          "word": "our",
+          "start": 210.934,
+          "end": 211.194
+        },
+        {
+          "word": "bare-metal",
+          "start": 211.194,
+          "end": 211.714
+        },
+        {
+          "word": "kernels",
+          "start": 211.714,
+          "end": 212.064
+        },
+        {
+          "word": "from",
+          "start": 212.064,
+          "end": 212.234
+        },
+        {
+          "word": "two",
+          "start": 212.234,
+          "end": 212.434
+        },
+        {
+          "word": "dimensions",
+          "start": 212.434,
+          "end": 213.304
+        },
+        {
+          "word": "to",
+          "start": 213.574,
+          "end": 213.854
+        },
+        {
+          "word": "the",
+          "start": 213.944,
+          "end": 214.154
+        },
+        {
+          "word": "eight-dimensional",
+          "start": 214.194,
+          "end": 215.074
+        },
+        {
+          "word": "hyperoctahedral",
+          "start": 215.074,
+          "end": 215.934
+        },
+        {
+          "word": "group,",
+          "start": 215.934,
+          "end": 216.164
+        },
+        {
+          "word": "B8",
+          "start": 216.664,
+          "end": 216.984
+        },
+        {
+          "word": "inside",
+          "start": 216.984,
+          "end": 217.294
+        },
+        {
+          "word": "O",
+          "start": 217.404,
+          "end": 217.924
+        },
+        {
+          "word": "of",
+          "start": 217.924,
+          "end": 218.214
+        },
+        {
+          "word": "eight.",
+          "start": 218.214,
+          "end": 218.424
+        },
+        {
+          "word": "B8",
+          "start": 219.104,
+          "end": 219.594
+        },
+        {
+          "word": "contains",
+          "start": 219.634,
+          "end": 219.834
+        },
+        {
+          "word": "over",
+          "start": 219.834,
+          "end": 220.204
+        },
+        {
+          "word": "ten",
+          "start": 220.204,
+          "end": 220.354
+        },
+        {
+          "word": "point",
+          "start": 220.404,
+          "end": 220.694
+        },
+        {
+          "word": "three",
+          "start": 220.694,
+          "end": 221.004
+        },
+        {
+          "word": "million",
+          "start": 221.004,
+          "end": 221.894
+        },
+        {
+          "word": "exact",
+          "start": 221.894,
+          "end": 222.444
+        },
+        {
+          "word": "orthogonal",
+          "start": 222.484,
+          "end": 223.224
+        },
+        {
+          "word": "symmetries\u2014yet",
+          "start": 223.224,
+          "end": 223.764
+        },
+        {
+          "word": "every",
+          "start": 224.294,
+          "end": 224.504
+        },
+        {
+          "word": "single",
+          "start": 224.584,
+          "end": 224.974
+        },
+        {
+          "word": "one",
+          "start": 224.974,
+          "end": 225.264
+        },
+        {
+          "word": "packs",
+          "start": 225.264,
+          "end": 225.594
+        },
+        {
+          "word": "into",
+          "start": 225.594,
+          "end": 226.044
+        },
+        {
+          "word": "a",
+          "start": 226.044,
+          "end": 226.314
+        },
+        {
+          "word": "four-byte",
+          "start": 226.314,
+          "end": 226.864
+        },
+        {
+          "word": "unsigned",
+          "start": 226.904,
+          "end": 227.434
+        },
+        {
+          "word": "integer:",
+          "start": 227.434,
+          "end": 227.914
+        },
+        {
+          "word": "twenty-four",
+          "start": 228.494,
+          "end": 229.044
+        },
+        {
+          "word": "bits",
+          "start": 229.044,
+          "end": 229.194
+        },
+        {
+          "word": "for",
+          "start": 229.194,
+          "end": 229.314
+        },
+        {
+          "word": "the",
+          "start": 229.314,
+          "end": 229.504
+        },
+        {
+          "word": "lane",
+          "start": 229.504,
+          "end": 229.764
+        },
+        {
+          "word": "permutation,",
+          "start": 229.764,
+          "end": 230.504
+        },
+        {
+          "word": "and",
+          "start": 230.804,
+          "end": 230.994
+        },
+        {
+          "word": "eight",
+          "start": 231.054,
+          "end": 231.304
+        },
+        {
+          "word": "bits",
+          "start": 231.304,
+          "end": 231.584
+        },
+        {
+          "word": "for",
+          "start": 231.584,
+          "end": 231.784
+        },
+        {
+          "word": "coordinate",
+          "start": 231.784,
+          "end": 232.434
+        },
+        {
+          "word": "signs.",
+          "start": 232.434,
+          "end": 232.604
+        },
+        {
+          "word": "Our",
+          "start": 233.274,
+          "end": 233.504
+        },
+        {
+          "word": "semantic",
+          "start": 233.504,
+          "end": 234.114
+        },
+        {
+          "word": "bridge",
+          "start": 234.114,
+          "end": 234.504
+        },
+        {
+          "word": "decodes",
+          "start": 234.504,
+          "end": 234.994
+        },
+        {
+          "word": "every",
+          "start": 235.054,
+          "end": 235.414
+        },
+        {
+          "word": "valid",
+          "start": 235.414,
+          "end": 235.824
+        },
+        {
+          "word": "four-byte",
+          "start": 235.824,
+          "end": 236.084
+        },
+        {
+          "word": "tag",
+          "start": 236.084,
+          "end": 236.324
+        },
+        {
+          "word": "into",
+          "start": 236.324,
+          "end": 236.774
+        },
+        {
+          "word": "a",
+          "start": 236.774,
+          "end": 236.954
+        },
+        {
+          "word": "certified",
+          "start": 236.954,
+          "end": 237.764
+        },
+        {
+          "word": "equivalence,",
+          "start": 237.764,
+          "end": 238.324
+        },
+        {
+          "word": "proving",
+          "start": 238.794,
+          "end": 239.264
+        },
+        {
+          "word": "bit-exact",
+          "start": 239.264,
+          "end": 240.134
+        },
+        {
+          "word": "dot-product",
+          "start": 240.194,
+          "end": 240.544
+        },
+        {
+          "word": "and",
+          "start": 240.584,
+          "end": 240.884
+        },
+        {
+          "word": "probe-transport",
+          "start": 240.884,
+          "end": 242.454
+        },
+        {
+          "word": "invariance",
+          "start": 242.584,
+          "end": 243.594
+        },
+        {
+          "word": "unconditionally",
+          "start": 243.864,
+          "end": 245.034
+        },
+        {
+          "word": "over",
+          "start": 245.104,
+          "end": 245.364
+        },
+        {
+          "word": "sixty-four-bit",
+          "start": 245.364,
+          "end": 246.474
+        },
+        {
+          "word": "two's-complement",
+          "start": 246.794,
+          "end": 247.974
+        },
+        {
+          "word": "integers,",
+          "start": 247.974,
+          "end": 249.324
+        },
+        {
+          "word": "including",
+          "start": 249.644,
+          "end": 250.384
+        },
+        {
+          "word": "INT64_MIN",
+          "start": 250.384,
+          "end": 250.774
+        },
+        {
+          "word": "and",
+          "start": 250.774,
+          "end": 251.084
+        },
+        {
+          "word": "INT64_MAX.",
+          "start": 251.084,
+          "end": 251.744
+        },
+        {
+          "word": "Linking",
+          "start": 252.274,
+          "end": 253.324
+        },
+        {
+          "word": "our",
+          "start": 253.324,
+          "end": 253.544
+        },
+        {
+          "word": "minimal",
+          "start": 253.544,
+          "end": 254.614
+        },
+        {
+          "word": "C23",
+          "start": 254.614,
+          "end": 254.974
+        },
+        {
+          "word": "demo",
+          "start": 254.974,
+          "end": 255.444
+        },
+        {
+          "word": "against",
+          "start": 255.444,
+          "end": 255.854
+        },
+        {
+          "word": "libplatonic_core",
+          "start": 255.854,
+          "end": 256.194
+        },
+        {
+          "word": "across",
+          "start": 256.194,
+          "end": 256.404
+        },
+        {
+          "word": "thirty-two",
+          "start": 256.404,
+          "end": 256.884
+        },
+        {
+          "word": "aligned",
+          "start": 257.094,
+          "end": 257.564
+        },
+        {
+          "word": "views",
+          "start": 257.604,
+          "end": 257.884
+        },
+        {
+          "word": "of",
+          "start": 257.884,
+          "end": 258.154
+        },
+        {
+          "word": "sixty-five",
+          "start": 258.154,
+          "end": 258.884
+        },
+        {
+          "word": "thousand",
+          "start": 258.884,
+          "end": 259.364
+        },
+        {
+          "word": "points",
+          "start": 259.364,
+          "end": 259.624
+        },
+        {
+          "word": "collapses",
+          "start": 259.624,
+          "end": 260.054
+        },
+        {
+          "word": "one",
+          "start": 260.054,
+          "end": 260.304
+        },
+        {
+          "word": "hundred",
+          "start": 260.304,
+          "end": 260.804
+        },
+        {
+          "word": "twenty-eight",
+          "start": 260.914,
+          "end": 261.244
+        },
+        {
+          "word": "megabytes",
+          "start": 261.244,
+          "end": 262.114
+        },
+        {
+          "word": "of",
+          "start": 262.114,
+          "end": 262.224
+        },
+        {
+          "word": "embeddings",
+          "start": 262.224,
+          "end": 262.614
+        },
+        {
+          "word": "down",
+          "start": 262.614,
+          "end": 262.964
+        },
+        {
+          "word": "to",
+          "start": 262.964,
+          "end": 263.204
+        },
+        {
+          "word": "a",
+          "start": 263.204,
+          "end": 263.474
+        },
+        {
+          "word": "single",
+          "start": 263.474,
+          "end": 263.914
+        },
+        {
+          "word": "four-megabyte",
+          "start": 264.274,
+          "end": 265.304
+        },
+        {
+          "word": "canonical",
+          "start": 265.304,
+          "end": 266.054
+        },
+        {
+          "word": "shape",
+          "start": 266.054,
+          "end": 266.474
+        },
+        {
+          "word": "plus",
+          "start": 266.474,
+          "end": 266.964
+        },
+        {
+          "word": "one",
+          "start": 267.344,
+          "end": 267.594
+        },
+        {
+          "word": "hundred",
+          "start": 267.594,
+          "end": 268.184
+        },
+        {
+          "word": "twenty-eight",
+          "start": 268.184,
+          "end": 268.674
+        },
+        {
+          "word": "bytes",
+          "start": 268.674,
+          "end": 269.124
+        },
+        {
+          "word": "of",
+          "start": 269.124,
+          "end": 269.434
+        },
+        {
+          "word": "pose",
+          "start": 269.434,
+          "end": 269.694
+        },
+        {
+          "word": "tags\u2014a",
+          "start": 269.694,
+          "end": 270.344
+        },
+        {
+          "word": "thirty-two-times",
+          "start": 270.384,
+          "end": 270.904
+        },
+        {
+          "word": "memory",
+          "start": 270.904,
+          "end": 271.474
+        },
+        {
+          "word": "reduction",
+          "start": 271.474,
+          "end": 272.174
+        },
+        {
+          "word": "and",
+          "start": 272.174,
+          "end": 272.494
+        },
+        {
+          "word": "over",
+          "start": 272.674,
+          "end": 273.314
+        },
+        {
+          "word": "fifty-times",
+          "start": 273.314,
+          "end": 273.824
+        },
+        {
+          "word": "faster",
+          "start": 273.824,
+          "end": 274.274
+        },
+        {
+          "word": "scoring.",
+          "start": 274.274,
+          "end": 274.664
+        }
+      ]
+    },
+    {
+      "id": "s06_boundaries",
+      "text": "Let us be equally clear about what this work does not claim. It does not turn quadratic dense attention into a linear-time layer, and fusing approximate floating-point GPU kernels remains separate systems engineering. What it does deliver is a complete, reproducible loop where mathematics directly drives bare-metal execution: from synthetic univalence and Structure Identity in HoTTLean, through real Gram-matrix identifiability and CKA bounds in Mathlib, down to an eight-point-two kilobyte zero-libc C23 library that runs the certified transport at full speed. Zero sorries. Zero custom axioms. Real code from start to finish.",
+      "start": 275.509,
+      "speech": 43.076,
+      "duration": 43.676,
+      "words": [
+        {
+          "word": "Let",
+          "start": 275.579,
+          "end": 275.909
+        },
+        {
+          "word": "us",
+          "start": 275.909,
+          "end": 276.099
+        },
+        {
+          "word": "be",
+          "start": 276.169,
+          "end": 276.349
+        },
+        {
+          "word": "equally",
+          "start": 276.349,
+          "end": 276.739
+        },
+        {
+          "word": "clear",
+          "start": 276.739,
+          "end": 276.919
+        },
+        {
+          "word": "about",
+          "start": 276.919,
+          "end": 277.209
+        },
+        {
+          "word": "what",
+          "start": 277.209,
+          "end": 277.389
+        },
+        {
+          "word": "this",
+          "start": 277.389,
+          "end": 277.599
+        },
+        {
+          "word": "work",
+          "start": 277.599,
+          "end": 277.859
+        },
+        {
+          "word": "does",
+          "start": 277.899,
+          "end": 278.089
+        },
+        {
+          "word": "not",
+          "start": 278.089,
+          "end": 278.459
+        },
+        {
+          "word": "claim.",
+          "start": 278.499,
+          "end": 278.899
+        },
+        {
+          "word": "It",
+          "start": 279.409,
+          "end": 279.539
+        },
+        {
+          "word": "does",
+          "start": 279.539,
+          "end": 279.749
+        },
+        {
+          "word": "not",
+          "start": 279.749,
+          "end": 280.159
+        },
+        {
+          "word": "turn",
+          "start": 280.209,
+          "end": 280.559
+        },
+        {
+          "word": "quadratic",
+          "start": 280.559,
+          "end": 281.139
+        },
+        {
+          "word": "dense",
+          "start": 281.139,
+          "end": 281.369
+        },
+        {
+          "word": "attention",
+          "start": 281.369,
+          "end": 281.809
+        },
+        {
+          "word": "into",
+          "start": 281.809,
+          "end": 282.049
+        },
+        {
+          "word": "a",
+          "start": 282.089,
+          "end": 282.279
+        },
+        {
+          "word": "linear-time",
+          "start": 282.279,
+          "end": 282.929
+        },
+        {
+          "word": "layer,",
+          "start": 282.929,
+          "end": 283.489
+        },
+        {
+          "word": "and",
+          "start": 283.969,
+          "end": 284.159
+        },
+        {
+          "word": "fusing",
+          "start": 284.159,
+          "end": 284.689
+        },
+        {
+          "word": "approximate",
+          "start": 284.689,
+          "end": 285.259
+        },
+        {
+          "word": "floating-point",
+          "start": 285.259,
+          "end": 285.929
+        },
+        {
+          "word": "GPU",
+          "start": 285.929,
+          "end": 286.179
+        },
+        {
+          "word": "kernels",
+          "start": 286.179,
+          "end": 286.479
+        },
+        {
+          "word": "remains",
+          "start": 286.479,
+          "end": 287.019
+        },
+        {
+          "word": "separate",
+          "start": 287.059,
+          "end": 287.689
+        },
+        {
+          "word": "systems",
+          "start": 287.689,
+          "end": 288.089
+        },
+        {
+          "word": "engineering.",
+          "start": 288.089,
+          "end": 288.879
+        },
+        {
+          "word": "What",
+          "start": 289.519,
+          "end": 289.779
+        },
+        {
+          "word": "it",
+          "start": 289.779,
+          "end": 289.949
+        },
+        {
+          "word": "does",
+          "start": 289.949,
+          "end": 290.149
+        },
+        {
+          "word": "deliver",
+          "start": 290.149,
+          "end": 290.639
+        },
+        {
+          "word": "is",
+          "start": 290.639,
+          "end": 290.909
+        },
+        {
+          "word": "a",
+          "start": 290.909,
+          "end": 291.119
+        },
+        {
+          "word": "complete,",
+          "start": 291.119,
+          "end": 291.499
+        },
+        {
+          "word": "reproducible",
+          "start": 291.669,
+          "end": 292.389
+        },
+        {
+          "word": "loop",
+          "start": 292.389,
+          "end": 292.569
+        },
+        {
+          "word": "where",
+          "start": 292.569,
+          "end": 292.839
+        },
+        {
+          "word": "mathematics",
+          "start": 292.839,
+          "end": 293.519
+        },
+        {
+          "word": "directly",
+          "start": 293.519,
+          "end": 293.929
+        },
+        {
+          "word": "drives",
+          "start": 293.969,
+          "end": 294.299
+        },
+        {
+          "word": "bare-metal",
+          "start": 294.299,
+          "end": 294.909
+        },
+        {
+          "word": "execution:",
+          "start": 294.909,
+          "end": 296.099
+        },
+        {
+          "word": "from",
+          "start": 296.609,
+          "end": 296.849
+        },
+        {
+          "word": "synthetic",
+          "start": 296.849,
+          "end": 297.339
+        },
+        {
+          "word": "univalence",
+          "start": 297.339,
+          "end": 298.129
+        },
+        {
+          "word": "and",
+          "start": 298.189,
+          "end": 298.399
+        },
+        {
+          "word": "Structure",
+          "start": 298.399,
+          "end": 298.649
+        },
+        {
+          "word": "Identity",
+          "start": 298.649,
+          "end": 299.459
+        },
+        {
+          "word": "in",
+          "start": 299.459,
+          "end": 299.659
+        },
+        {
+          "word": "HoTTLean,",
+          "start": 299.659,
+          "end": 300.039
+        },
+        {
+          "word": "through",
+          "start": 300.479,
+          "end": 300.749
+        },
+        {
+          "word": "real",
+          "start": 300.749,
+          "end": 301.139
+        },
+        {
+          "word": "Gram-matrix",
+          "start": 301.139,
+          "end": 302.009
+        },
+        {
+          "word": "identifiability",
+          "start": 302.009,
+          "end": 302.989
+        },
+        {
+          "word": "and",
+          "start": 303.059,
+          "end": 303.439
+        },
+        {
+          "word": "CKA",
+          "start": 303.439,
+          "end": 303.819
+        },
+        {
+          "word": "bounds",
+          "start": 303.819,
+          "end": 304.099
+        },
+        {
+          "word": "in",
+          "start": 304.099,
+          "end": 304.509
+        },
+        {
+          "word": "Mathlib,",
+          "start": 304.509,
+          "end": 304.819
+        },
+        {
+          "word": "down",
+          "start": 305.289,
+          "end": 305.849
+        },
+        {
+          "word": "to",
+          "start": 305.929,
+          "end": 306.119
+        },
+        {
+          "word": "an",
+          "start": 306.179,
+          "end": 306.479
+        },
+        {
+          "word": "eight-point-two",
+          "start": 306.479,
+          "end": 306.769
+        },
+        {
+          "word": "kilobyte",
+          "start": 306.769,
+          "end": 307.349
+        },
+        {
+          "word": "zero-libc",
+          "start": 307.439,
+          "end": 308.489
+        },
+        {
+          "word": "C23",
+          "start": 308.489,
+          "end": 308.789
+        },
+        {
+          "word": "library",
+          "start": 308.789,
+          "end": 309.439
+        },
+        {
+          "word": "that",
+          "start": 309.439,
+          "end": 309.749
+        },
+        {
+          "word": "runs",
+          "start": 310.019,
+          "end": 310.149
+        },
+        {
+          "word": "the",
+          "start": 310.149,
+          "end": 310.449
+        },
+        {
+          "word": "certified",
+          "start": 310.449,
+          "end": 310.889
+        },
+        {
+          "word": "transport",
+          "start": 310.889,
+          "end": 311.499
+        },
+        {
+          "word": "at",
+          "start": 311.499,
+          "end": 311.839
+        },
+        {
+          "word": "full",
+          "start": 311.839,
+          "end": 312.209
+        },
+        {
+          "word": "speed.",
+          "start": 312.249,
+          "end": 312.579
+        },
+        {
+          "word": "Zero",
+          "start": 313.109,
+          "end": 313.659
+        },
+        {
+          "word": "sorries.",
+          "start": 313.659,
+          "end": 314.179
+        },
+        {
+          "word": "Zero",
+          "start": 314.569,
+          "end": 315.069
+        },
+        {
+          "word": "custom",
+          "start": 315.069,
+          "end": 315.609
+        },
+        {
+          "word": "axioms.",
+          "start": 315.609,
+          "end": 316.059
+        },
+        {
+          "word": "Real",
+          "start": 316.489,
+          "end": 316.869
+        },
+        {
+          "word": "code",
+          "start": 316.869,
+          "end": 317.249
+        },
+        {
+          "word": "from",
+          "start": 317.249,
+          "end": 317.579
+        },
+        {
+          "word": "start",
+          "start": 317.579,
+          "end": 317.799
+        },
+        {
+          "word": "to",
+          "start": 317.799,
+          "end": 317.979
+        },
+        {
+          "word": "finish.",
+          "start": 317.979,
+          "end": 318.379
+        }
+      ]
+    }
+  ],
+  "tts_model": "elevenlabs/eleven-v4-turbo",
+  "tts_voice": "Brian"
+}

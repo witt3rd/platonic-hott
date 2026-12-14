@@ -6,3 +6,8 @@
 *.o
 *.a
 *.so
+*.mp4
+*.wav
+*.mp3
+docs/explainer/*/shots_all/
+docs/explainer/*/.frames/

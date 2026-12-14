@@ -1,0 +1,42 @@
+## s01_thesis
+Train a vision model and a language model on the same world, and their raw embedding coordinates look completely different.
+Yet rotate one cloud of concepts—apple, elephant, rat—by ninety degrees, and the two shapes lock into exact alignment.
+The Platonic Representation Hypothesis observes that diverse models converge toward a shared geometry, up to orthogonal symmetry.
+In Homotopy Type Theory, agreement up to symmetry is not a sloppy post-hoc approximation.
+By univalence, an equivalence between representation spaces becomes a genuine path: u a of e, connecting model f directly to model g.
+Once alignment is a path, geometry becomes an executable primitive.
+
+## s02_transport
+Watch what happens when you train a linear probe on a canonical embedding f, and then need that exact probe on a rotated view g.
+The brute-force habit is to store every view separately and recompute or retrain from scratch.
+Homotopy Type Theory gives a cleaner operation: transport.
+Along the univalent path u a of e, path induction carries the probe automatically onto the target pose.
+Our beta-computation theorem, transportProbe_ua_beta, proves that synthetic transport computes directly to pre-composition with the inverse symmetry—so evaluating the transported probe on g is provably identical to running the original probe on f.
+Compute once on the shared shape; transport the pose instead of recomputing.
+
+## s03_stack
+PlatonicHoTT formalizes this thesis end-to-end in Lean 4 across three machine-checked layers, with zero sorries.
+On the left sits PlatonicCore: an Init-only, zero-Mathlib executable algebra dual-kernel checked by nano-lean, compiling straight to an eight-point-two kilobyte freestanding C23 library with zero libc dependencies.
+In the center sits PlatonicHoTT, built on HoTTLean and SetModel: it proves the full univalent Structure Identity Principle, rep_eq_of_equiv, plus polynomial-view scene coherence, and compiles all nine synthetic theorems into verified semantic morphisms.
+On the right sits PlatonicAnalytic over real Euclidean space: it instantiates the continuous orthogonal group O of n, proves Gram-matrix identifiability—identical Gram matrices if and only if aligned by an orthogonal map—and closes the zero-to-one range bounds for Linear CKA.
+
+## s04_local_global
+Does local neighborhood agreement always guarantee a single global platonic shape?
+No—and our geometry layer proves the exact obstruction.
+Take four concepts split into two local clusters: patch one aligns by the identity, while patch two aligns by a ninety-degree rotation.
+Every local patch matches perfectly, and every local Gram kernel agrees.
+Yet when you try to bridge across patches, the transition cocycle is non-trivial, fracturing global alignment and breaking cross-patch similarity.
+Only when that Cech transition cocycle vanishes across the cover does our gluing theorem assemble the local charts into a single global alignment witness.
+
+## s05_b8_bare_metal
+To prove that synthetic paths yield real hardware savings, we scaled our bare-metal kernels from two dimensions to the eight-dimensional hyperoctahedral group, B8 inside O of eight.
+B8 contains over ten point three million exact orthogonal symmetries—yet every single one packs into a four-byte unsigned integer: twenty-four bits for the lane permutation, and eight bits for coordinate signs.
+Our semantic bridge decodes every valid four-byte tag into a certified equivalence, proving bit-exact dot-product and probe-transport invariance unconditionally over sixty-four-bit two's-complement integers, including INT64_MIN and INT64_MAX.
+Linking our minimal C23 demo against libplatonic_core across thirty-two aligned views of sixty-five thousand points collapses one hundred twenty-eight megabytes of embeddings down to a single four-megabyte canonical shape plus one hundred twenty-eight bytes of pose tags—a thirty-two-times memory reduction and over fifty-times faster scoring.
+
+## s06_boundaries
+Let us be equally clear about what this work does not claim.
+It does not turn quadratic dense attention into a linear-time layer, and fusing approximate floating-point GPU kernels remains separate systems engineering.
+What it does deliver is a complete, reproducible loop where mathematics directly drives bare-metal execution:
+from synthetic univalence and Structure Identity in HoTTLean, through real Gram-matrix identifiability and CKA bounds in Mathlib, down to an eight-point-two kilobyte zero-libc C23 library that runs the certified transport at full speed.
+Zero sorries. Zero custom axioms. Real code from start to finish.

@@ -65,6 +65,8 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lak
   - `PlatonicAnalytic/GramIdentifiability.lean` — flagship `gram_identifiability` ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), plus `linearCKA_orthogonal_invariant`, `linearCKA_scale_invariant`, and `linearCKA_eq_one_of_aligned`.
 - `include/platonic_hott.h`, `abi/platonic_hott.c`, `scripts/build_native.sh` — freestanding zero-libc C23 ABI & build pipeline producing `libplatonic_core.{a,so}` (`nm -u` empty).
 - `examples/bench_transport.c` — C23 differential verification (`{apple, elephant, rat}` + `INT64_MIN/MAX`) and shape+pose vs. brute-force cost benchmark.
+- `examples/demo_prh.c` — minimal 64-line end-to-end C23 demo linking against freestanding `libplatonic_core.a` (packed 4-byte $B_8$ on `INT64_MIN`/`INT64_MAX`, printing before/after memory & timing + Lean theorem provenance).
+- `docs/explainer/platonic-hott-v1/` — narrated 3D WebGL2 continuous-stage explainer (`TREATMENT.md`, `script.txt`, `script.json`, `explainer.src.html`, `build_page.py`, `index.html`, `shoot_all.py`, `render_mp4.py`).
 - `docs/ROADMAP.md` — phased formalization plan connecting `PlatonicCore`, `witt3rd/HoTTLean` (`SetModel` / univalence / HITs), `witt3rd/Poly`, and Mathlib `ℝ` extraction.
 - `CONTRIBUTING.md` — machine-agnostic Lean 4.36.0 setup, verification, and contribution guide.
 - `mise.toml`, `lean-toolchain`, `lakefile.toml` — Lean `4.36.0` toolchain and Lake config.
