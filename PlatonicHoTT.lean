@@ -10,6 +10,8 @@ import PlatonicHoTT.Bridge
 import PlatonicHoTT.TreeBridge
 import PlatonicHoTT.CubicalPRH
 import PlatonicHoTT.CubicalSemantics
+import PlatonicHoTT.CubicalPoseLoop
+import PlatonicHoTT.CubicalPoseLoopSemantics
 
 /-!
 # `PlatonicHoTT` — Synthetic Homotopy Type Theory Layer for the Platonic Representation Hypothesis

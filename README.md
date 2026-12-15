@@ -24,9 +24,9 @@ On a pretrained transformer, transporting a redundant attention head $h_j \appro
 
 ### 1. Zero-Sorry Dual-Model Formal Stack (Lean 4.36.0)
 - **`PlatonicCore` + `PlatonicCoreProofs`** (`Init`-only, zero Mathlib, `nl-fast` dual-kernel verified): constructive `AlignmentWitness`, `transportProbe`, `ShapePoseFamily`, `LocalAtlas` / Čech cocycle gluing + `Chart4` counterexample, `PolyView`, and packed 4-byte $B_8 \subset O(8)$ kernels compiled to a freestanding zero-libc C23 library (`libplatonic_core.{a,so}`, **8.2 KiB** x86-64 / **9.0 KiB** aarch64, `nm -u` empty).
-- **`PlatonicHoTT`** (`witt3rd/HoTTLean@6ebe0e7` M4 + `witt3rd/Poly`): compiled into **both**
+- **`PlatonicHoTT`** (`witt3rd/HoTTLean@ea0aa31` M4.7 + `witt3rd/Poly`): compiled into **both**
   - **27-axiom `GroupoidModel.SetModel.uHomSeq`** (`S¹`, `Trunc`, `SetQuot` `ShapeSpace`, `Poly.{0}`-backed `WBinTree` `SceneTreeShapeSpace`, `PolyView` / `SceneCoherent` descent, `rep_eq_of_equiv`, `transportProbe_ua_beta`), **and**
-  - **Untruncated CCHM Cubical Sets `Cubical.cubicalUHomSeq` (`cSet.{4}`)** with no `isSet` hypothesis and joint `{ua₀, funext₀₀}` soundness (`CubicalPRH`, `CubicalSemantics`).
+  - **Untruncated CCHM Cubical Sets `Cubical.cubicalUHomSeq` (`cSet.{4}`)** with no `isSet` hypothesis, joint `{ua₀, funext₀₀}` soundness (`CubicalPRH`, `CubicalSemantics`), and 11-axiom Kan-fibrant Higher Inductive Types (`S¹`, `ΣA`, `S²`) hosting cyclic pose-bundle monodromy and spherical 2-cell pose surfaces (`CubicalPoseLoop`, `CubicalPoseLoopSemantics`).
 - **`PlatonicAnalytic`** (Mathlib `v4.36.0`): real Euclidean $O(n)$ action, flagship **`gram_identifiability`** ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), and Linear CKA orthogonal/scale invariance + `[0, 1]` bounds.
 
 ### 2. Bare-Metal Packed 4-Byte $B_8$ C23 Kernel (`examples/demo_prh.c`)
