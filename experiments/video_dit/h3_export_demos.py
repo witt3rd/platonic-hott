@@ -99,11 +99,11 @@ def build_comparisons(out_dir: Path):
     triptych = out_dir / "minimax_h3_37_5_triptych.mp4"
     flt_tri = (
         "[0:v]scale=512:298,drawbox=x=0:y=0:w=512:h=34:color=black@0.65:t=fill,"
-        "drawtext=text='Baseline (0% drop, 2800 heads)':fontcolor=white:fontsize=18:x=12:y=9[v0];"
+        "drawtext=expansion=none:text='Baseline (0% drop, 2800 heads)':fontcolor=white:fontsize=18:x=12:y=9[v0];"
         "[1:v]scale=512:298,drawbox=x=0:y=0:w=512:h=34:color=black@0.65:t=fill,"
-        "drawtext=text='PRH Folded 37.5% (+26.7% faster)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v1];"
+        "drawtext=expansion=none:text='PRH Folded 37.5% (+26.7% faster)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v1];"
         "[2:v]scale=512:298,drawbox=x=0:y=0:w=512:h=34:color=black@0.65:t=fill,"
-        "drawtext=text='Pruned 37.5% (no transport)':fontcolor=#FF6B6B:fontsize=18:x=12:y=9[v2];"
+        "drawtext=expansion=none:text='Pruned 37.5% (no transport)':fontcolor=#FF6B6B:fontsize=18:x=12:y=9[v2];"
         "[v0][v1][v2]hstack=inputs=3[v]"
     )
     subprocess.run(
@@ -123,13 +123,13 @@ def build_comparisons(out_dir: Path):
     grid = out_dir / "minimax_h3_progression_2x2.mp4"
     flt_grid = (
         "[0:v]scale=640:374,drawbox=x=0:y=0:w=640:h=34:color=black@0.65:t=fill,"
-        "drawtext=text='Baseline (0% drop, 210s)':fontcolor=white:fontsize=18:x=12:y=9[v0];"
+        "drawtext=expansion=none:text='Baseline (0% drop, 210s)':fontcolor=white:fontsize=18:x=12:y=9[v0];"
         "[1:v]scale=640:374,drawbox=x=0:y=0:w=640:h=34:color=black@0.65:t=fill,"
-        "drawtext=text='Folded 12.5% (CKA 0.93, +5.9%)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v1];"
+        "drawtext=expansion=none:text='Folded 12.5% (CKA 0.93, +5.9%)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v1];"
         "[2:v]scale=640:374,drawbox=x=0:y=0:w=640:h=34:color=black@0.65:t=fill,"
-        "drawtext=text='Folded 25.0% (CKA 0.69, +15.2%)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v2];"
+        "drawtext=expansion=none:text='Folded 25.0% (CKA 0.69, +15.2%)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v2];"
         "[3:v]scale=640:374,drawbox=x=0:y=0:w=640:h=34:color=black@0.65:t=fill,"
-        "drawtext=text='Folded 37.5% (CKA 0.60, +26.7%)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v3];"
+        "drawtext=expansion=none:text='Folded 37.5% (CKA 0.60, +26.7%)':fontcolor=#7CFC00:fontsize=18:x=12:y=9[v3];"
         "[v0][v1]hstack=inputs=2[top];[v2][v3]hstack=inputs=2[bot];[top][bot]vstack=inputs=2[v]"
     )
     subprocess.run(
