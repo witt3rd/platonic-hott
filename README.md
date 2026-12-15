@@ -50,6 +50,12 @@ Measured on an NVIDIA GB10 (`bfloat16`, `batch=16`, `prefill=256`, `gen=64`) usi
 - Zero-shot orthogonal folding beats matched physical head pruning at **15/15** cross-scale operating points (up to **2.71× lower KL** at `Pythia-2.8B @ 31.25%`).
 - Compounding the freestanding `libplatonic_core.so` 64-byte `B₈` kernel (`512×` smaller than dense `O(128)`, `0.00e+00` C23/GPU diff) onto the recovered `1.4B @ 37.5%` skeleton introduces zero quality cliff.
 
+### 4. Cross-Family Concept Mapper & Zero-Shot Probe Transport (`Pythia-2.8B ↔ Qwen3-4B`)
+Full technical writeup: [`docs/CROSS-FAMILY-CONCEPT-MAPPER.md`](docs/CROSS-FAMILY-CONCEPT-MAPPER.md) · Script: [`experiments/concept_mapper/align_models.py`](experiments/concept_mapper/align_models.py)
+
+- Aligns two completely independent model families (**US EleutherAI `Pythia-2.8B`** [GPT-NeoX, 50k vocab] ↔ **Chinese Alibaba `Qwen3-4B`** [Qwen3 GQA, 152k vocab]) via a single $64 \times 64$ orthogonal matrix $Q \in O(64)$ fitted on 80 concepts (`0.9220` held-out CKA on 80 unseen concepts).
+- Lifts out-of-sample cross-model concept retrieval from **`0.00%`** unaligned to **`92.5%` Top-1 / `100.0%` Top-5**, and takes an 8-domain linear probe trained *only* on Pythia-2.8B from **`0.00%`** unaligned to **`100.0%` zero-shot transported** on Qwen3-4B (matching Qwen's native oracle, with `97.5%–98.75%` in reverse `Qwen → Pythia`).
+
 ---
 
 ## Architecture
@@ -97,7 +103,8 @@ See [`experiments/pythia_1_4b/README.md`](experiments/pythia_1_4b/README.md) for
 
 ## Documentation & Explainers
 
-- **Technical Note (Formal → Pythia `410M → 2.8B`):** [`docs/PYTHIA-HEAD-QUOTIENT.md`](docs/PYTHIA-HEAD-QUOTIENT.md)
+- **Technical Note (Intra-Model Pythia `410M → 2.8B` Head Quotient):** [`docs/PYTHIA-HEAD-QUOTIENT.md`](docs/PYTHIA-HEAD-QUOTIENT.md)
+- **Technical Note (Cross-Family `Pythia-2.8B ↔ Qwen3-4B` Concept Mapper):** [`docs/CROSS-FAMILY-CONCEPT-MAPPER.md`](docs/CROSS-FAMILY-CONCEPT-MAPPER.md)
 - **Formalization Roadmap:** [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - **Interactive 3D WebGL2 Explainers:** [`docs/explainer/platonic-hott-v1/`](docs/explainer/platonic-hott-v1/) (formal stack + bare-metal `B₈`) and [`docs/explainer/platonic-hott-v2/`](docs/explainer/platonic-hott-v2/) (full Lean/HoTT/C23 → Pythia `410M → 2.8B` arc)
 - **Contributing & Machine-Agnostic Setup:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
