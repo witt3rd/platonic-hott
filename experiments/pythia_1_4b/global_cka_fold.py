@@ -127,20 +127,36 @@ def precompute_global_scores(
                     mat[i][j] = v
                     mat[j][i] = v
         else:
-            W_dense = base_model.gpt_neox.layers[l].attention.dense.weight.detach().to(torch.float64).cpu()
-            # Full attention output norm for layer-normalized perturbation
-            full_out = A.reshape(A.shape[0], H * d) @ W_dense.T
+            dev = next(base_model.parameters()).device
+            W_dense = base_model.gpt_neox.layers[l].attention.dense.weight.detach().to(device=dev, dtype=torch.float32)
+            A_gpu = A.to(device=dev, dtype=torch.float32)  # [N, H, d]
+            full_out = A_gpu.reshape(A_gpu.shape[0], H * d) @ W_dense.T
             out_norm = torch.linalg.norm(full_out).item() + 1e-12
-            for i in range(H):
-                for j in range(H):
-                    if i == j:
-                        continue
-                    fit = fit_orthogonal_procrustes(A[:, i, :], A[:, j, :])
-                    diff = A[:, j, :] - (fit["c"] + A[:, i, :] @ fit["M"])  # [N, d]
-                    W_j = W_dense[:, j * d : (j + 1) * d]  # [hidden, d]
-                    delta_r = diff @ W_j.T
-                    rel_pert = torch.linalg.norm(delta_r).item() / out_norm
-                    mat[i][j] = -rel_pert  # higher (closer to 0) = smaller perturbation
+            means = A_gpu.mean(dim=0, keepdim=True)  # [1, H, d]
+            Ac = A_gpu - means  # [N, H, d]
+            # Vectorized pairwise cross-covariance [H, H, d, d]
+            # cov[i, j] = Ac[:, i, :]^T @ Ac[:, j, :]
+            denoms = (Ac * Ac).sum(dim=(0, 2))  # [H]
+            for j in range(H):
+                W_j = W_dense[:, j * d : (j + 1) * d]  # [hidden, d]
+                Yj = Ac[:, j, :]  # [N, d]
+                # Batch all i in 0..H-1 simultaneously: [H, d, d]
+                cov = torch.einsum("nid,ne->ide", Ac, Yj)  # [H, d, d]
+                U, S, Vt = torch.linalg.svd(cov, full_matrices=False)
+                Q = torch.bmm(U, Vt)  # [H, d, d]
+                scales = S.sum(dim=-1) / (denoms + 1e-12)  # [H]
+                M = Q * scales[:, None, None]  # [H, d, d]
+                # pred[i] = Ac[:, i, :] @ M[i] -> [H, N, d]
+                pred = torch.einsum("nid,ide->ine", Ac, M)
+                diff = Yj.unsqueeze(0) - pred  # [H, N, d]
+                # delta_r[i] = diff[i] @ W_j.T -> Frobenius norm squared via Gram W_j.T @ W_j!
+                # ||diff[i] @ W_j.T||_F^2 = sum((diff[i] @ G_j) * diff[i]) where G_j = W_j.T @ W_j [d, d]
+                G_j = W_j.T @ W_j  # [d, d]
+                err_sq = torch.einsum("ind,de,ine->i", diff, G_j, diff).clamp_min(0.0)
+                rel_perts = (err_sq.sqrt() / out_norm).cpu().tolist()
+                for i in range(H):
+                    if i != j:
+                        mat[i][j] = -rel_perts[i]
         score_all[l] = mat
         norms_all[l] = [torch.linalg.norm(A[:, h, :]).item() for h in range(H)]
     return score_all, norms_all
