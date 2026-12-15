@@ -93,7 +93,21 @@ Layering our freestanding zero-libc C23 `libplatonic_core.so` packed 4-byte `B�
 
 ---
 
-## 6. Scope & Honest Boundaries
+## 6. Related Work & Positioning
+
+Two lines of work sit adjacent to `platonic-hott`, neither of which closes the loop demonstrated here:
+
+1. **HoTT-inspired neural architectures & mode connectivity:**
+   - *Functorial Neural Architectures from Higher Inductive Types* (Sargsyan, arXiv:2603.16123, 2026) compiles HIT specifications in Cubical Agda into strict monoidal transport decoders that improve compositional generalization (2–10× on synthetic topological tasks) while proving standard softmax attention is non-functorial for non-trivial quotients—the opposite direction from retrofitting existing pretrained transformers.
+   - *Univalence for Linear Mode Connectivity* workshop notes treat permutation alignment as univalent paths to study loss barriers on small MLPs/ResNets, without extracting transport maps, folding them into weights, or measuring inference memory/throughput.
+2. **Classical symmetry-aware compression & structured pruning:**
+   - Structured head pruning, Procrustes alignment, and equivariant compression can achieve comparable empirical speed/memory trade-offs, but do not route through a machine-checked HoTT + `SetModel` + freestanding C23 proof stack.
+
+**What is distinctive here:** connecting a zero-sorry Lean 4.36.0 + synthetic HoTT (`SetModel.uHomSeq`, 27-axiom `Trunc`/`SetQuot`/`W`-type) + Mathlib `gram_identifiability` + freestanding zero-libc C23 stack directly to a static weight-folded head quotient and `B₈` compound retrofit yielding cross-scale (`410M → 2.8B`) decode speedups and exact physical KV-cache reductions on off-the-shelf pretrained transformers.
+
+---
+
+## 7. Scope & Honest Boundaries
 
 - **What is established:** Static Procrustes folding + physical head/KV removal yields real, scale-increasing decode speedups (`+25%` to `+33%` at 37.5% drop) and exact physical KV reductions (`-25%` to `-50%`) across `410M → 2.8B`, consistently beating pruning zero-shot and recovering to within `+1.2–2.5` WT2 PPL in 200 KL steps.
 - **What is NOT claimed:** This does not turn quadratic attention into linear attention, and after 200-step KL recovery on WikiText-2, folded and pruned skeletons of the same transport-selected head mask converge to nearly identical recovered WT2 PPL (with zero-shot folding remaining decisively superior whenever no post-hoc training is performed).

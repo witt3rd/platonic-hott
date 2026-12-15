@@ -1,0 +1,35 @@
+## s01_hook
+Inside a pretrained language model, dozens of attention heads compute the same underlying geometry from rotated coordinate frames.
+In Layer 16 of Pythia 1.4B, heads eight and nine have completely different raw coordinates—yet their centered Linear CKA hits zero point eight nine.
+In Homotopy Type Theory, univalence turns that orthogonal symmetry into a genuine path: u a of e, connecting one head directly to another.
+And once alignment is a path, you no longer compute both heads: you compute the shape once, and transport the pose.
+
+## s02_stack
+PlatonicHoTT builds this bridge end-to-end in Lean 4 with zero sorries and zero custom axioms.
+At the center sits PlatonicHoTT on HoTTLean and SetModel: twenty-seven jointly sound axioms uniting univalence, set quotients for ShapeSpace, Poly-backed W-types for hierarchical scene trees, and polynomial-view scene coherence.
+Beside it sits PlatonicAnalytic over real Euclidean space, proving Gram-matrix identifiability—identical Gram matrices if and only if aligned by an orthogonal matrix Q in O of n—plus exact zero-to-one bounds for Linear CKA.
+And at the bare-metal base sits PlatonicCore: an Init-only algebra dual-kernel checked by nano-lean that compiles to a nine-kilobyte freestanding C23 library with zero libc dependencies.
+
+## s03_fold
+How does a synthetic path speed up an off-the-shelf transformer?
+First, we rank every candidate head pair globally across all layers by the exact residual-stream perturbation induced by folding head j into a surviving representative head i.
+Unlike scale-invariant CKA, which piles drops into sensitive early layers, this output-weighted transport residual finds the true low-error orbits across the whole network.
+Next, we fold each orthogonal Procrustes map Q statically into the output projection matrix W dense—and physically slice the redundant head out of query-key-value and out of the KV cache.
+Zero runtime pose overhead. Real matrix rows and real KV-cache slabs disappear.
+
+## s04_scale
+We ran this identical zero-training rewrite across three Pythia scales on an NVIDIA GB10: 410 million, 1.4 billion, and 2.8 billion parameters.
+At 37.5 percent of attention heads and KV cache removed, batch-16 decode throughput climbs monotonically with scale: plus 25.4 percent on 410M, plus 30.0 percent on 1.4B, and plus 33.1 percent on 2.8B—saving 600 megabytes of physical KV cache.
+On Pythia 2.8B at 31.25 percent removed—320 of 1,024 heads gone with zero training—decode jumps 26.3 percent at only plus zero point six four perplexity and two point seven times lower KL divergence than matched head pruning.
+Across all fifteen cross-scale operating points, orthogonal transport beats naive pruning every single time.
+
+## s05_recover_compound
+To push past the zero-shot frontier, we freeze the smaller skeleton and run just 200 steps of teacher-student KL distillation on the surviving attention weights—zero added parameters, under three minutes on a single GPU.
+On Pythia 2.8B with 37.5 percent of heads removed, WikiText-2 perplexity drops from 57.8 down to 25.9—within 1.84 points of the unmodified 24.1 baseline—while keeping the full 31.6 percent speedup and 37.5 percent KV reduction.
+Then we layer our freestanding nine-kilobyte C23 B8 kernel directly onto a 128-dimensional residual slice of the recovered 1.4B model.
+Sixty-four bytes of packed pose tags—512 times smaller than a dense orthogonal matrix, verified bit-exact against GPU decode—compose cleanly with zero quality cliff, holding WikiText-2 perplexity at 29.95 where pruning the same slice collapses to 70.72.
+
+## s06_positioning
+Let us stay clear about what is and is not claimed.
+This does not make quadratic attention linear, and after 200-step KL distillation, folded and pruned versions of the same transport-selected skeleton converge to similar recovered perplexity—while zero-shot orthogonal folding stays decisively ahead whenever no post-hoc training is run.
+What is new is the complete verified pipeline: machine-checked univalence, ShapeSpace quotients, Gram identifiability, and a freestanding zero-libc C23 library turning directly into measured, cross-scale decode speedups and physical KV-cache savings on standard pretrained transformers.

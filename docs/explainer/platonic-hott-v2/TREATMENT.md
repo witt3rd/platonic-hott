@@ -1,0 +1,16 @@
+# PlatonicHoTT v2 Explainer — Treatment (`platonic-hott-v2`)
+
+**Subtitle:** *From Univalent Paths to Faster Transformers (Pythia 410M → 2.8B)*
+
+**Format:** ~3.5 minute narrated 3D continuous-stage WebGL2 motion-graphic film + interactive browser player (`index.html`) and 1920×1080 30 fps H.264 MP4 export (`/home/dt/Documents/PlatonicHoTT/platonic-hott-explainer-v2.mp4`).
+**Timing & Audio:** `witt3rd/publishing` (`publishing narrate --tts-model elevenlabs/eleven-v4-turbo --voice Brian`, per-word `cue("phrase")` via `script.json`, normalized to `-16 LUFS` / `-1.5 dBTP`).
+**Visual Rules:** One continuous 3D WebGL2 chamber (dark indigo-black void `#03030a` → `#09071a`, wet mirror floor, persistent glowing transformer head-orbit / latent-space lattice that morphs across all 6 scenes). Names, numbers, and word-cued KaTeX formulas only on screen—no slide cards, no prose paragraphs, no bullet lists.
+
+## 6-Scene Continuous Arc (~3.5 minutes)
+
+1. **`s01_hook` — Symmetry Inside a Transformer** (~30s): 16 glowing attention heads orbit above the wet mirror floor (`Pythia-1.4B Layer 16`). Heads `h08` and `h09` lock together via a luminous cyan univalent path `ua(e) : f = g` (`CKA = 0.89`), turning empirical alignment into an executable transport primitive.
+2. **`s02_stack` — The Verified 27-Axiom Stack** (~35s): The chamber unfolds into three linked rings around the central path: `PlatonicHoTT` (`HoTTLean`, `SetModel.uHomSeq`, 27 axioms, `ShapeSpace`, `WBinTree`, `PolyView` descent), `PlatonicAnalytic` (`gram_identifiability`, `O(n)`, `0 ≤ CKA ≤ 1`), and `PlatonicCore` (`9.0 KiB` freestanding zero-libc C23 `libplatonic_core.so`, `nl-fast` verified, zero `sorry`).
+3. **`s03_fold` — Static Weight Fold & Physical Slicing** (~35s): All 16 heads rank globally across layers by output-weighted transport residual `||(h_j - transport(h_i, Q)) W_j^T|| / ||attn_out||`. Redundant heads dissolve into cyan transport beams that fold statically into `W_dense` (`W_i ← W_i + W_j (sQ)^T`) as their `QKV` rows and KV-cache slabs physically retract (`-37.5% KV`, zero runtime pose overhead).
+4. **`s04_scale` — Cross-Scale Pythia Wins (`410M → 1.4B → 2.8B`)** (~40s): Three glowing crystalline towers rise out of the mirror floor (`410M`, `1.4B`, `2.8B`) showing monotonically increasing decode speedups at `37.5%` drop (`+25.4% → +30.0% → +33.1%` tok/s), exact `-37.5%` physical KV savings (`600 MB` on `2.8B`), zero-shot `2.8B @ 31.25%` (`+26.3%` tok/s, `+0.64 PPL`, `2.71×` lower KL than pruning), and `15/15` wins over pruning.
+5. **`s05_recover_compound` — 200-Step KL Recovery & 64-Byte C23 `B₈` Compound** (~35s): A violet distillation wave sweeps `Pythia-2.8B @ 37.5%` (`WT2 PPL 57.8 → 25.9`, `+1.84` of baseline, `4.5×` lower KL, keeping `+31.6%` tok/s and `-37.5%` KV). Then a compact `64 B` neon-cyan C23 `B₈` ring (`512×` smaller than `32 KiB O(128)`, `0.00e+00` C23/GPU diff) locks onto `L20 → L21 slice 10` of the recovered `1.4B @ 37.5%` model (`WT2 PPL 29.95`, `CKA 0.971`, vs `70.72` pruned).
+6. **`s06_positioning` — Honest Boundaries & Closed Loop** (~25s): The continuous chamber zooms out to frame the closed verified loop from Lean 4.36.0 and HoTT `SetModel` to real Pythia-2.8B speedups, alongside explicit boundaries: constant-factor / KV-bandwidth win (not linear attention), static fold wins zero-shot, 200-step KL closes the tail.

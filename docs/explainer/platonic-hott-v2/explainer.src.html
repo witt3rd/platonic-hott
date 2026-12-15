@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlatonicHoTT v2 — From Univalent Paths to Faster Transformers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root {
+  color-scheme: dark;
+  --void: #03030a;
+  --panel: #090918;
+  --ink: #ffffff;
+  --mute: #9aa4c4;
+  --blue: #2575ff;
+  --cyan: #00f0ff;
+  --violet: #8b2cff;
+  --magenta: #ff2bd6;
+  --crimson: #ff2468;
+  --line: #1b1d38;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--void); color: var(--ink); font: 15px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: "Barlow Condensed", Impact, sans-serif; font-weight: 800; margin: 0; letter-spacing: .03em; text-transform: uppercase; }
+h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: .98; text-shadow: 0 0 28px rgba(0, 240, 255, .32); }
+h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.05; }
+.band { padding: clamp(20px, 3vw, 44px) max(4vw, 18px); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+header p { color: var(--mute); max-width: 78ch; margin: .65em 0 0; }
+
+/* ---------- 16:9 Stage ---------- */
+#stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: var(--void);
+  border-radius: 12px;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow: 0 36px 110px -24px #000, 0 0 0 1px rgba(0, 240, 255, .20);
+}
+#stage:fullscreen { border-radius: 0; aspect-ratio: auto; width: 100vw; height: 100vh; }
+#gl, #hud2d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hud2d { pointer-events: none; }
+
+/* ---------- High-Impact Neon HUD ---------- */
+.ov { position: absolute; pointer-events: none; transition: opacity .55s ease; }
+
+#scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(3,3,12,.84) 0%, rgba(3,3,12,.38) 34%, rgba(3,3,12,0) 56%),
+              linear-gradient(0deg, rgba(3,3,12,.86) 0%, rgba(3,3,12,0) 18%);
+}
+
+#ttl { left: 3.3cqw; top: 2.5cqw; max-width: 56cqw; }
+#ttl small {
+  display: block; font: 700 1.08cqw/1.15 "Barlow Condensed", sans-serif;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--cyan); text-shadow: 0 0 14px rgba(0, 240, 255, .7);
+  margin-bottom: .32cqw;
+}
+#ttl b {
+  display: block; font: 800 3.35cqw/.96 "Barlow Condensed", sans-serif;
+  text-transform: uppercase; letter-spacing: .025em;
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(139, 44, 255, .6), 0 2px 10px rgba(0, 0, 0, .92);
+}
+
+#chip {
+  right: 3.3cqw; top: 2.8cqw;
+  font: 700 1.06cqw/1 "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase;
+  padding: .62cqw 1.2cqw; border-radius: 4px;
+  border: 1px solid currentColor; background: rgba(6, 6, 18, .78);
+  box-shadow: 0 0 20px -4px currentColor;
+}
+#chip.intuition { color: var(--cyan); }
+#chip.proved { color: #66c2ff; }
+#chip.refuted { color: var(--crimson); }
+
+#eq {
+  left: 3.3cqw; top: 11.2cqw; bottom: 16.5cqw; width: 34cqw;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.0cqw;
+}
+#eq .e {
+  font-size: 1.38cqw; color: #ffffff;
+  background: linear-gradient(90deg, rgba(9, 10, 28, .92), rgba(9, 10, 28, .44) 86%, transparent);
+  border-left: 3px solid var(--cyan);
+  padding: .78cqw 1.12cqw; border-radius: 0 6px 6px 0;
+  text-shadow: 0 0 12px rgba(0, 240, 255, .38);
+  opacity: 0; transform: translateX(-1.1cqw);
+  transition: opacity .5s ease, transform .5s ease;
+}
+#eq .e.on { opacity: 1; transform: none; }
+#eq .e.m { border-left-color: var(--magenta); text-shadow: 0 0 12px rgba(255, 43, 214, .42); }
+#eq .e.r { border-left-color: var(--crimson); text-shadow: 0 0 12px rgba(255, 36, 104, .48); }
+
+#eq .t {
+  font: 400 1.04cqw/1.40 Inter, sans-serif; color: #dbe2ff;
+  background: rgba(8, 9, 26, .92); border: 1px solid rgba(0, 240, 255, .34);
+  box-shadow: 0 0 24px -10px rgba(0, 240, 255, .5);
+  border-radius: 6px; padding: .78cqw 1.08cqw;
+  opacity: 0; transform: translateY(.5cqw);
+  transition: opacity .45s ease, transform .45s ease;
+  display: none;
+}
+#eq .t.on { display: block; opacity: 1; transform: none; }
+body.rec #eq .t.on { display: none !important; }
+#eq .t b {
+  display: block; font: 700 1.20cqw/1.1 "Barlow Condensed", sans-serif;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--cyan); text-shadow: 0 0 10px rgba(0, 240, 255, .45);
+  margin-bottom: .22cqw;
+}
+
+#lean {
+  left: 3.3cqw; bottom: 8.8cqw; max-width: 48cqw;
+  font: 500 .92cqw/1.36 "JetBrains Mono", ui-monospace, monospace;
+  color: var(--cyan); text-shadow: 0 0 12px rgba(0, 240, 255, .42);
+}
+#lean span { display: block; color: var(--mute); font-family: Inter, sans-serif; font-weight: 400; font-size: .90cqw; margin-top: .14cqw; text-shadow: none; }
+#lean.refuted { color: var(--crimson); text-shadow: 0 0 12px rgba(255, 36, 104, .5); }
+
+#cap {
+  left: 50%; bottom: 2.0cqw; transform: translateX(-50%);
+  width: min(84cqw, 1280px); text-align: center;
+  font: 500 1.44cqw/1.34 Inter, sans-serif; color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0,0,0,.98), 0 0 14px rgba(37, 117, 255, .38);
+}
+#cap.off { opacity: 0; }
+
+#big {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(0,0,0,0) 28%, rgba(3,3,10,.62));
+  border: 0; cursor: pointer; color: #ffffff;
+}
+#big span {
+  display: grid; place-items: center; width: 9.5cqw; height: 9.5cqw; border-radius: 50%;
+  border: 2px solid var(--cyan); background: rgba(4, 6, 20, .82);
+  font-size: 3.2cqw; padding-left: .5cqw;
+  box-shadow: 0 0 42px rgba(0, 240, 255, .5), inset 0 0 18px rgba(139, 44, 255, .35);
+}
+
+.rec .ov, .rec #eq .e, .rec #eq .t { transition: none !important; }
+.rec #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; border-radius: 0; z-index: 99; box-shadow: none; }
+.rec #big, .rec header, .rec #bar, .rec #chap, .rec #ledger, .rec #gloss, .rec footer { display: none !important; }
+
+/* ---------- Player Controls ---------- */
+#bar { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+button {
+  font: 600 14px/1 Inter, sans-serif; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; min-height: 42px; padding: 0 14px; cursor: pointer;
+}
+button:hover { border-color: var(--cyan); box-shadow: 0 0 12px -4px var(--cyan); }
+button[aria-pressed="true"] { border-color: var(--cyan); background: #0f1630; color: var(--cyan); }
+#time { font: 500 13px "JetBrains Mono", monospace; color: var(--mute); min-width: 104px; }
+#scrub { flex: 1 1 220px; position: relative; height: 42px; display: flex; align-items: center; }
+#seek { width: 100%; accent-color: var(--cyan); height: 42px; margin: 0; }
+#ticks { position: absolute; left: 0; right: 0; top: 50%; height: 12px; transform: translateY(-50%); pointer-events: none; }
+#ticks i { position: absolute; width: 2px; height: 12px; background: var(--cyan); opacity: .7; }
+
+#chap { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
+#chap button { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 10px 14px; height: auto; }
+#chap button.now { border-color: var(--cyan); background: #0d132a; }
+#chap em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--mute); }
+.dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+.d-intuition { background: var(--cyan); color: var(--cyan); }
+.d-proved { background: var(--blue); color: var(--blue); }
+.d-refuted { background: var(--crimson); color: var(--crimson); }
+
+/* ---------- Proof Ledger & Glossary ---------- */
+#ledger { background: #060612; border-top: 1px solid var(--line); }
+#ledger .lede, #gloss .lede { color: var(--mute); max-width: 76ch; margin: .5em 0 1.4em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.card h3 { font-size: 21px; color: var(--cyan); margin-bottom: 6px; }
+.card.ref h3 { color: var(--crimson); }
+.card p { margin: 0 0 10px; color: #cad2ee; font-size: 14px; }
+.card code { font: 400 12px "JetBrains Mono", monospace; color: var(--magenta); word-break: break-word; }
+
+#gloss { background: var(--void); border-top: 1px solid var(--line); }
+#terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px 28px; margin: 1em 0 0; }
+#terms div { border-top: 1px solid var(--line); padding-top: 10px; }
+#terms dt { font: 700 18px "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--cyan); }
+#terms dd { margin: 4px 0 0; color: #d6dcf4; font-size: 14px; }
+footer { color: var(--mute); font-size: 13px; border-top: 1px solid var(--line); }
+footer code { color: var(--cyan); }
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>PlatonicHoTT · Alignment Is a Path</h1>
+  <p>A narrated 3D explainer of the Platonic Representation Hypothesis formalized end-to-end in Lean 4.36.0 (<code>witt3rd/platonic-hott</code>): from synthetic univalence and Structure Identity in <code>HoTTLean</code> (<code>SetModel.uHomSeq</code>), through real <code>O(n)</code> Gram-matrix identifiability and Linear CKA bounds in Mathlib, down to an 8.2 KiB freestanding zero-libc C23 library (<code>libplatonic_core</code>) achieving 32× memory and ~53× compute wins on packed 4-byte <code>B₈</code> transport—all <code>0 sorry</code>.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="hud2d"></canvas>
+    <div id="scrim"></div>
+    <div id="ttl" class="ov"><small id="ttlN">Scene 1 of 6</small><b id="ttlT">Alignment Is a Path</b></div>
+    <div id="chip" class="ov intuition">HoTT Intuition</div>
+    <div id="eq" class="ov"></div>
+    <div id="lean" class="ov"></div>
+    <div id="cap" class="ov" aria-live="polite"></div>
+    <button id="big" aria-label="Play the explainer"><span>▶</span></button>
+  </div>
+  <div id="bar">
+    <button id="play">▶ Play</button>
+    <span id="time">0:00 / 0:00</span>
+    <div id="scrub"><div id="ticks"></div><input id="seek" type="range" min="0" max="1000" value="0"></div>
+    <button id="cc" aria-pressed="true">Captions</button>
+    <button id="fs">Fullscreen</button>
+  </div>
+  <div id="chap"></div>
+  <audio id="au" src="narration.mp3" preload="auto"></audio>
+</div></main>
+
+<section id="ledger" class="band"><div class="wrap">
+  <h2>Proof Ledger · Three-Layer Zero-Sorry Stack</h2>
+  <p class="lede">Every theorem cited in the film is machine-checked in Lean 4.36.0 in <code>witt3rd/platonic-hott</code> with zero <code>sorry</code> and zero custom axioms, paired with the runnable C23 demo <code>examples/demo_prh.c</code>.</p>
+  <div class="cols" id="ledgerCols"></div>
+</div></section>
+
+<section id="gloss" class="band"><div class="wrap">
+  <h2>Glossary</h2>
+  <p class="lede">Plain-English guide to every HoTT, geometric, and bare-metal C23 concept visualized in the film.</p>
+  <dl id="terms"></dl>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <code>witt3rd/platonic-hott</code> · <code>docs/explainer/platonic-hott-v1/</code> · Runnable C23 demo: <code>examples/demo_prh.c</code> · Narration: ElevenLabs v4 Turbo (<code>Brian</code>) via <code>witt3rd/publishing</code> word-level cues · Three.js + custom GLSL shaders + planar wet-floor reflection.
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="vendor/stage.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+
+const { clamp, lerp, sstep, ease, easeOut, rng, makeCues } = window.PublishingStage;
+
+/* ==========================================================================
+ * 1. NARRATION METADATA (Injected by build_page.py from script.json)
+ * ========================================================================== */
+const NARRATION = /*NARRATION_META*/null;
+const { cue: rawCue, scene: getSceneMeta } = makeCues(NARRATION);
+const DUR = Number(NARRATION.duration || 320);
+
+function cueAt(phrase, sceneId, fallbackFrac = 0.5) {
+  const sc = getSceneMeta(sceneId);
+  try {
+    return rawCue(phrase, sceneId);
+  } catch (e) {
+    console.warn(`[cue fallback] "${phrase}" in ${sceneId}:`, e.message);
+    return lerp(sc.start, sc.start + sc.duration, fallbackFrac);
+  }
+}
+
+function buildCaptions(scMeta) {
+  const words = scMeta.words || [];
+  if (!words.length) return [];
+  const caps = [];
+  let cur = [], t0 = words[0].start;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!cur.length) t0 = w.start;
+    cur.push(w.word);
+    const endsSentence = /[.!?]$/.test(w.word);
+    const tooLong = cur.length >= 16;
+    if (endsSentence || tooLong || i === words.length - 1) {
+      caps.push([t0, w.end + 0.18, cur.join(' ')]);
+      cur = [];
+    }
+  }
+  return caps;
+}
+
+/* ==========================================================================
+ * 2. SCENE METADATA, WORD-CUED EQUATIONS, LEDGER & GLOSSARY
+ * ========================================================================== */
+const SCENE_DEFS = [
+  {
+    id: 's01_hook', eyebrow: 'Scene 1 of 6', title: 'Symmetry Inside a Transformer',
+    status: 'intuition', statusLabel: 'Pythia-1.4B L16',
+    lean: 'ua_of_equiv_sec  ·  transportProbe_ua_beta',
+    file: 'PlatonicHoTT/Theory.lean · experiments/pythia_1_4b/instrument.py',
+    ledgerText: 'Attention heads h08 and h09 in Layer 16 of Pythia-1.4B share centered Linear CKA = 0.89 across rotated frames; univalence turns that orthogonal equivalence into an executable path ua(e) : f = g.',
+    eq: [
+      { tex: '\\mathrm{CKA}(h_{08}, h_{09}) = 0.8872 \\quad (\\text{Pythia-1.4B L16})', phrase: 'zero point eight', fb: 0.24, cls: '' },
+      { tex: 'e : P \\simeq P \\;\\xmapsto{\\;\\mathsf{ua}\\;}\\; \\mathsf{ua}(e) : f = g', phrase: 'genuine path', fb: 0.56, cls: 'm' },
+      { tex: '\\text{Compute shape once} \\;\\longrightarrow\\; \\text{transport pose}', phrase: 'transport the pose', fb: 0.82, cls: '' },
+    ],
+    terms: [
+      { phrase: 'zero point eight', fb: 0.24, title: 'Head-Orbit Symmetry', body: 'Heads h08 and h09 in Layer 16 of Pythia-1.4B have distinct coordinates yet 0.89 centered Linear CKA (4.1x above layer mean).' },
+      { phrase: 'genuine path', fb: 0.56, title: 'Univalent Transport', body: 'Univalence identifies orthogonal equivalence with equality, licensing transport instead of recomputation.' },
+    ],
+  },
+  {
+    id: 's02_stack', eyebrow: 'Scene 2 of 6', title: 'The Verified 27-Axiom Stack',
+    status: 'proved', statusLabel: '0 Sorry · Dual-Kernel',
+    lean: 'hott0WSetModelInterp_wf_all  ·  gram_identifiability  ·  dotFinI64_signedPerm_invariant',
+    file: 'PlatonicHoTT/ · PlatonicAnalytic/ · PlatonicCore/ (9.0 KiB zero-libc C23)',
+    ledgerText: 'Three machine-checked Lean 4.36.0 libraries with zero sorry and zero custom axioms: 27-axiom SetModel (HoTTLean + Poly), Mathlib O(n) Gram identifiability + CKA bounds, and 9.0 KiB freestanding C23.',
+    eq: [
+      { tex: '\\mathtt{PlatonicHoTT}:\\; 27\\text{ axioms}\\;(\\mathsf{Trunc},\\mathsf{SetQuot},W,\\mathsf{PolyView})', phrase: 'jointly sound', fb: 0.24, cls: 'm' },
+      { tex: 'G_f = G_g \\iff \\exists Q \\in O(n),\\; g = Q \\circ f \\quad (0 \\le \\mathrm{CKA} \\le 1)', phrase: 'Gram matrices', fb: 0.56, cls: '' },
+      { tex: '\\mathtt{PlatonicCore} \\xrightarrow{\\mathtt{nl\\text{-}fast}} \\mathtt{libplatonic\\_core.so}\\;(9.0\\text{ KiB})', phrase: 'freestanding', fb: 0.82, cls: '' },
+    ],
+    terms: [
+      { phrase: 'jointly sound', fb: 0.24, title: '27-Axiom SetModel', body: 'Jointly sound interpretation of HoTT0, S1, Trunc, SetQuot (ShapeSpace), and Poly-backed W-types in SetModel.uHomSeq.' },
+      { phrase: 'freestanding', fb: 0.82, title: 'Freestanding Zero-Libc C23', body: 'PlatonicCore imports Init only, dual-kernel verified by nano-lean (nl-fast), compiling to a 9.0 KiB shared library with nm -D -u empty.' },
+    ],
+  },
+  {
+    id: 's03_fold', eyebrow: 'Scene 3 of 6', title: 'Static Weight Fold & Physical Slicing',
+    status: 'proved', statusLabel: 'Zero Runtime Pose',
+    lean: 'linearProbe_transport_eq  ·  global_cka_fold.py (--rank residual)',
+    file: 'PlatonicAnalytic/Orthogonal.lean · experiments/pythia_1_4b/global_cka_fold.py',
+    ledgerText: 'Global output-weighted transport-residual ranking selects low-error head orbits across all layers, folds Procrustes Q statically into W_dense/b_dense, and physically slices redundant QKV rows and KV cache.',
+    eq: [
+      { tex: '\\mathrm{err}(l,i,j) = \\frac{\\|(h_j - \\mathrm{transport}(h_i, Q))\\,W_j^\\top\\|_F}{\\|\\mathrm{attn\\_out}_l\\|_F}', phrase: 'perturbation', fb: 0.22, cls: '' },
+      { tex: 'W_{\\text{dense},i} \\leftarrow W_{\\text{dense},i} + W_{\\text{dense},j}(sQ)^\\top', phrase: 'statically into', fb: 0.62, cls: 'm' },
+      { tex: '\\text{Slice } QKV \\text{ rows} \\;\\Longrightarrow\\; -37.5\\%\\text{ KV} \\;\\cdot\\; 0\\text{ B runtime pose}', phrase: 'physically slice', fb: 0.82, cls: '' },
+    ],
+    terms: [
+      { phrase: 'perturbation', fb: 0.22, title: 'Output-Weighted Residual', body: 'Measures exact residual-stream perturbation after W_dense, avoiding the early-layer pile-up of scale-invariant CKA.' },
+      { phrase: 'statically into', fb: 0.62, title: 'Static Procrustes Fold', body: 'Absorbs orthogonal transport Q directly into W_dense and b_dense so dropped heads vanish from both GEMMs and KV cache.' },
+    ],
+  },
+  {
+    id: 's04_scale', eyebrow: 'Scene 4 of 6', title: 'Cross-Scale Pythia Wins (410M → 2.8B)',
+    status: 'proved', statusLabel: '15/15 Beat Pruning',
+    lean: 'Pythia-410M / 1.4B / 2.8B  ·  NVIDIA GB10 (bf16, b16 decode)',
+    file: 'experiments/pythia_1_4b/scale_pythia_{410m,2_8b}_report.json',
+    ledgerText: 'Zero-shot static folding yields monotonically increasing decode speedups (+25.4% -> +30.0% -> +33.1% tok/s at 37.5% drop) and beats head pruning at all 15/15 cross-scale operating points.',
+    eq: [
+      { tex: '37.5\\%\\text{ drop}:\\; +25.4\\%\\;(410\\text{M}) \\to +30.0\\%\\;(1.4\\text{B}) \\to +33.1\\%\\;(2.8\\text{B})', phrase: 'decode throughput', fb: 0.26, cls: '' },
+      { tex: '2.8\\text{B @ }31.25\\%:\\; +26.3\\%\\text{ tok/s} \\;\\cdot\\; +0.64\\text{ PPL} \\;\\cdot\\; 2.71\\times\\text{ lower KL}', phrase: 'perplexity', fb: 0.56, cls: 'm' },
+      { tex: '15 / 15\\text{ cross-scale points beat head pruning}', phrase: 'fifteen', fb: 0.84, cls: '' },
+    ],
+    terms: [
+      { phrase: 'decode throughput', fb: 0.26, title: 'Monotonic Scale Win', body: 'Larger models are more KV-bandwidth bound, so physical head removal speeds up 2.8B (+33.1%, 600 MB KV saved) more than 410M (+25.4%).' },
+      { phrase: 'perplexity', fb: 0.56, title: 'Zero-Shot 2.8B Frontier', body: 'Dropping 320 of 1,024 heads on Pythia-2.8B with zero training keeps PPL within +0.64 of baseline at 2.71x lower KL than pruning.' },
+    ],
+  },
+  {
+    id: 's05_recover_compound', eyebrow: 'Scene 5 of 6', title: '200-Step KL Recovery & C23 B₈ Compound',
+    status: 'proved', statusLabel: 'Recovered + C23 B₈',
+    lean: 'recover_kl.py (200 steps)  ·  compound_b8.py (64 B pose, 0.00e+00 diff)',
+    file: 'experiments/pythia_1_4b/recover_kl_2_8b_report.json · compound_b8_report.json',
+    ledgerText: '200-step KL recovery restores Pythia-2.8B @ 37.5% to WT2 PPL 25.9 (+1.84 of baseline) while keeping +31.6% tok/s and -37.5% KV; 64-byte C23 B8 slice transport composes cleanly on recovered 1.4B.',
+    eq: [
+      { tex: '2.8\\text{B @ }37.5\\%:\\; \\text{WT2 PPL } 57.8 \\to 25.9\\;(+1.84) \\;\\cdot\\; 4.5\\times\\text{ lower KL}', phrase: 'perplexity drops', fb: 0.28, cls: 'm' },
+      { tex: 'B_8\\text{ C23}:\\; 64\\text{ B}\\;(512\\times\\text{ smaller}) \\;\\cdot\\; \\max|\\Delta| = 0.00\\times 10^0', phrase: 'packed pose', fb: 0.62, cls: '' },
+      { tex: '\\text{Compound } 1.4\\text{B}:\\; \\text{WT2 PPL } 29.95\\;(\\text{vs. } 70.72\\text{ pruned})', phrase: 'pruning the same', fb: 0.84, cls: '' },
+    ],
+    terms: [
+      { phrase: 'perplexity drops', fb: 0.28, title: '200-Step KL Recovery', body: 'Freezes MLPs/embeddings and distills only surviving attention weights (~204k WikiText-2 tokens, zero added params).' },
+      { phrase: 'packed pose', fb: 0.62, title: 'Compound C23 B₈ Quotient', body: '16 packed 4-byte B8 poses (64 B vs 32 KiB O(128)) transport L20->L21 slice 10 on the recovered 37.5% skeleton with zero quality cliff.' },
+    ],
+  },
+  {
+    id: 's06_positioning', eyebrow: 'Scene 6 of 6', title: 'Honest Boundaries & Closed Loop',
+    status: 'proved', statusLabel: 'Verified End-to-End',
+    lean: 'Lean 4.36.0 → HoTT SetModel → O(n) → 9.0 KiB C23 → Pythia 2.8B',
+    file: 'docs/PYTHIA-HEAD-QUOTIENT.md · experiments/pythia_1_4b/README.md',
+    ledgerText: 'Explicit scope: constant-factor / KV-bandwidth win (not linear attention); zero-shot fold beats pruning, 200-step KL closes the tail. Complete verified formal-to-empirical pipeline.',
+    eq: [
+      { tex: '\\text{Not claimed: } O(N^2)\\text{ attention} \\not\\to O(N)', phrase: 'quadratic attention', fb: 0.18, cls: 'r' },
+      { tex: '\\text{Zero-shot fold} > \\text{pruning} \\;\\cdot\\; 200\\text{-step KL closes tail}', phrase: 'converge', fb: 0.48, cls: '' },
+      { tex: '\\mathtt{HoTT} \\to \\mathtt{SetModel} \\to O(n) \\to \\mathtt{C23} \\to +33\\%\\text{ tok/s},\\;-37.5\\%\\text{ KV}', phrase: 'complete verified', fb: 0.78, cls: 'm' },
+    ],
+    terms: [
+      { phrase: 'quadratic attention', fb: 0.18, title: 'Explicit Non-Claims', body: 'Reduces effective head width and KV bandwidth by constant factors; does not change quadratic sequence-length scaling.' },
+      { phrase: 'complete verified', fb: 0.78, title: 'End-to-End Closed Loop', body: 'First demonstration routing a machine-checked HoTT + SetModel + zero-libc C23 stack directly into cross-scale Pythia decode speedups.' },
+    ],
+  },
+];
+
+const SCENES = SCENE_DEFS.map(def => {
+  const m = getSceneMeta(def.id);
+  return {
+    ...def,
+    t0: m.start,
+    t1: m.start + m.duration,
+    captions: buildCaptions(m),
+    eq: def.eq.map(e => ({ ...e, at: cueAt(e.phrase, def.id, e.fb) })),
+    terms: def.terms.map(tm => ({ ...tm, at: cueAt(tm.phrase, def.id, tm.fb) })),
+  };
+});
+
+/* ==========================================================================
+ * 3. WEBGL2 / THREE.JS LATENT-SPACE CHAMBER + PLANAR WET FLOOR REFLECTION
+ * ========================================================================== */
+const glCanvas = document.getElementById('gl');
+const hudCanvas = document.getElementById('hud2d');
+const hudCtx = hudCanvas.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: glCanvas,
+  antialias: true,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 120);
+const mirrorCam = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 120);
+
+const FLOOR_Y = -1.62;
+const reflRT = new THREE.WebGLRenderTarget(1280, 720, {
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter,
+  format: THREE.RGBAFormat,
+});
+
+const violetRim = new THREE.DirectionalLight(0x9438ff, 3.0);
+violetRim.position.set(-6.5, 4.4, -3.5);
+scene.add(violetRim);
+const cyanKey = new THREE.DirectionalLight(0x16c2ff, 2.7);
+cyanKey.position.set(6.0, 3.8, 4.2);
+scene.add(cyanKey);
+const magentaUnder = new THREE.PointLight(0xff2bd6, 3.8, 16, 1.5);
+magentaUnder.position.set(1.2, -0.8, 2.2);
+scene.add(magentaUnder);
+scene.add(new THREE.AmbientLight(0x0d0b24, 0.85));
+
+const bgMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: {
+    uTime: { value: 0 },
+    uAccentA: { value: new THREE.Color(0x4a16a8) },
+    uAccentB: { value: new THREE.Color(0x0d4ca8) },
+  },
+  vertexShader: `
+    varying vec3 vDir;
+    void main() {
+      vDir = normalize(position);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vDir;
+    uniform float uTime;
+    uniform vec3 uAccentA, uAccentB;
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+    void main() {
+      vec3 d = normalize(vDir);
+      vec3 voidCol = vec3(0.009, 0.009, 0.026);
+      vec3 cA = normalize(vec3(-0.20, 0.14, -0.97));
+      vec3 cB = normalize(vec3(0.38, -0.02, -0.92));
+      float gA = pow(max(dot(d, cA), 0.0), 3.2);
+      float gB = pow(max(dot(d, cB), 0.0), 3.8);
+      float horiz = exp(-pow((d.y + 0.06) * 5.0, 2.0));
+      float aurora = pow(0.5 + 0.5 * sin(d.x * 5.0 + d.y * 3.0 + uTime * 0.25), 3.0) * horiz * 0.16;
+      vec3 col = voidCol + uAccentA * (gA * 0.44 + aurora) + uAccentB * gB * 0.50 + uAccentA * horiz * 0.18;
+      float grain = (hash(gl_FragCoord.xy + floor(uTime * 10.0) * 0.13) - 0.5) * 0.01;
+      gl_FragColor = vec4(col + grain, 1.0);
+    }
+  `,
+});
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(52, 32, 24), bgMat));
+
+const floorMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: true,
+  uniforms: {
+    uRefl: { value: reflRT.texture },
+    uTime: { value: 0 },
+    uRes: { value: new THREE.Vector2(1920, 1080) },
+  },
+  vertexShader: `
+    varying vec3 vWorld;
+    void main() {
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vWorld = wp.xyz;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vWorld;
+    uniform sampler2D uRefl;
+    uniform float uTime;
+    uniform vec2 uRes;
+    float ripple(vec2 p) {
+      return sin(p.x * 7.2 + uTime * 0.7) * cos(p.y * 6.4 - uTime * 0.5) * 0.0024
+           + sin(p.x * 18.0 - p.y * 13.5 + uTime * 0.4) * 0.0009;
+    }
+    void main() {
+      vec2 screenUV = gl_FragCoord.xy / uRes;
+      float r = ripple(vWorld.xz);
+      vec2 reflUV = vec2(screenUV.x + r, 1.0 - screenUV.y + r * 1.3);
+      vec3 refl = texture2D(uRefl, clamp(reflUV, 0.002, 0.998)).rgb;
+      float dist = length(vWorld.xz - vec2(1.1, 0.0));
+      float fade = exp(-dist * dist * 0.024);
+      float edgeAlpha = smoothstep(15.0, 3.8, dist);
+      vec3 V = normalize(cameraPosition - vWorld);
+      float fres = mix(0.56, 0.96, pow(1.0 - max(V.y, 0.0), 2.0));
+      vec2 gp = abs(fract(vWorld.xz * 0.72 - 0.5) - 0.5) / fwidth(vWorld.xz * 0.72);
+      float grid = (1.0 - smoothstep(0.0, 1.3, min(gp.x, gp.y))) * 0.14 * fade;
+      vec3 floorBase = vec3(0.011, 0.011, 0.030);
+      vec3 col = floorBase + refl * fres * 0.90 * fade + vec3(0.06, 0.38, 0.88) * grid;
+      gl_FragColor = vec4(col, edgeAlpha * 0.96);
+    }
+  `,
+});
+const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(46, 46), floorMat);
+floorMesh.rotation.x = -Math.PI / 2;
+floorMesh.position.y = FLOOR_Y;
+scene.add(floorMesh);
+
+const moteN = 220;
+const moteGeo = new THREE.BufferGeometry();
+const motePos = new Float32Array(moteN * 3);
+const moteCol = new Float32Array(moteN * 3);
+const motePhase = new Float32Array(moteN);
+const rM = rng(4242);
+for (let i = 0; i < moteN; i++) {
+  motePos[i * 3 + 0] = (rM() - 0.36) * 15;
+  motePos[i * 3 + 1] = FLOOR_Y + 0.18 + rM() * 6.0;
+  motePos[i * 3 + 2] = (rM() - 0.5) * 10 - 1.0;
+  const pick = rM();
+  const c = new THREE.Color().setHex(pick < 0.45 ? 0x00f0ff : pick < 0.8 ? 0xb84cff : 0xff2bd6);
+  moteCol[i * 3 + 0] = c.r; moteCol[i * 3 + 1] = c.g; moteCol[i * 3 + 2] = c.b;
+  motePhase[i] = rM() * Math.PI * 2;
+}
+moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+moteGeo.setAttribute('color', new THREE.BufferAttribute(moteCol, 3));
+moteGeo.setAttribute('aPhase', new THREE.BufferAttribute(motePhase, 1));
+const moteMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uTime: { value: 0 } },
+  vertexShader: `
+    attribute vec3 color; attribute float aPhase;
+    varying vec3 vCol; varying float vTwinkle; uniform float uTime;
+    void main() {
+      vCol = color; vTwinkle = 0.45 + 0.55 * sin(uTime * 1.6 + aPhase);
+      vec3 p = position; p.y += sin(uTime * 0.45 + aPhase) * 0.12;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_PointSize = clamp(24.0 / max(-mv.z, 0.5), 2.0, 9.0) * (0.7 + 0.4 * vTwinkle);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vCol; varying float vTwinkle;
+    void main() {
+      float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
+      float g = exp(-d * d * 4.5);
+      gl_FragColor = vec4(vCol * g * 1.3, g * 0.65 * vTwinkle);
+    }
+  `,
+});
+const motePoints = new THREE.Points(moteGeo, moteMat);
+scene.add(motePoints);
+
+/* ==========================================================================
+ * 4. PROCEDURAL SHADER LIBRARY
+ * ========================================================================== */
+function makeWovenTexture() {
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+  const ctx = c.getContext('2d'), img = ctx.createImageData(S, S), d = img.data, cell = 8;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    const fx = (x % cell) / cell, fy = (y % cell) / cell;
+    const strand = ((gx + gy) % 2 === 0)
+      ? Math.sin(fx * Math.PI) * (0.45 + 0.55 * Math.sin(fy * Math.PI))
+      : Math.sin(fy * Math.PI) * (0.45 + 0.55 * Math.sin(fx * Math.PI));
+    const v = Math.floor(clamp(strand, 0, 1) * 255), idx = (y * S + x) * 4;
+    d[idx] = d[idx + 1] = d[idx + 2] = v; d[idx + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+const weaveTex = makeWovenTexture();
+
+function makeWovenMaterial(rimLeft = 0x9e2eff, rimRight = 0x00e6ff, scaleU = 26, scaleV = 14) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uWeave: { value: weaveTex }, uRimL: { value: new THREE.Color(rimLeft) },
+      uRimR: { value: new THREE.Color(rimRight) }, uScale: { value: new THREE.Vector2(scaleU, scaleV) },
+      uTime: { value: 0 },
+    },
+    vertexShader: `
+      varying vec3 vN, vV, vPosL; varying vec2 vUv;
+      void main() {
+        vUv = uv; vPosL = position;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vN = normalize(mat3(modelMatrix) * normal);
+        vV = normalize(cameraPosition - wp.xyz);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vN, vV, vPosL; varying vec2 vUv;
+      uniform sampler2D uWeave; uniform vec3 uRimL, uRimR; uniform vec2 uScale; uniform float uTime;
+      void main() {
+        vec3 N = normalize(vN), V = normalize(vV);
+        vec2 wuv = vUv * uScale;
+        float h = texture2D(uWeave, wuv).r;
+        float hx = texture2D(uWeave, wuv + vec2(0.015, 0.0)).r - h;
+        float hy = texture2D(uWeave, wuv + vec2(0.0, 0.015)).r - h;
+        vec3 Nw = normalize(N + vec3(hx, hy, 0.0) * 1.45);
+        float d1 = max(dot(Nw, normalize(vec3(-0.75, 0.45, 0.55))), 0.0);
+        float d2 = max(dot(Nw, normalize(vec3(0.82, 0.32, 0.58))), 0.0);
+        vec3 col = mix(vec3(0.022, 0.022, 0.062), vec3(0.11, 0.09, 0.24), h) * 0.65
+          + uRimL * d1 * (0.24 + 0.48 * h) + uRimR * d2 * (0.24 + 0.48 * h);
+        float fres = pow(1.0 - max(dot(N, V), 0.0), 2.6);
+        vec3 rimCol = mix(uRimL, uRimR, smoothstep(-1.1, 1.1, vPosL.x));
+        float pulse = 0.08 * smoothstep(0.96, 1.0, abs(sin(vPosL.y * 8.5 + uTime * 0.6)));
+        col += rimCol * (fres * 1.25 + pulse);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+}
+
+function makeGlowTex(innerRgba, outerRgba) {
+  const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
+  const ctx = c.getContext('2d'), g = ctx.createRadialGradient(S/2, S/2, 0, S/2, S/2, S/2);
+  g.addColorStop(0.0, '#ffffff'); g.addColorStop(0.18, innerRgba);
+  g.addColorStop(0.50, outerRgba); g.addColorStop(1.0, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+  return new THREE.CanvasTexture(c);
+}
+const glowCyanTex = makeGlowTex('rgba(0,240,255,0.92)', 'rgba(37,117,255,0.24)');
+const glowMagentaTex = makeGlowTex('rgba(255,70,225,0.92)', 'rgba(139,44,255,0.24)');
+const glowCrimsonTex = makeGlowTex('rgba(255,55,115,0.95)', 'rgba(255,20,80,0.28)');
+
+function makeGlassyOrb(radius = 0.16, coreHex = 0x00f0ff, rimHex = 0x8b2cff, glowTex = glowCyanTex) {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(radius * 0.70, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffffff })));
+  g.add(new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 28, 28),
+    new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uCore: { value: new THREE.Color(coreHex) }, uRim: { value: new THREE.Color(rimHex) } },
+      vertexShader: `varying vec3 vN, vV; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix)*normal); vV = normalize(cameraPosition - wp.xyz); gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `varying vec3 vN, vV; uniform vec3 uCore, uRim; void main() { float ndv = max(dot(normalize(vN), normalize(vV)), 0.0); float fres = pow(1.0 - ndv, 2.2); vec3 col = mix(uCore*0.9, uRim*1.45, fres) + vec3(1.0)*pow(ndv, 5.0)*0.6; gl_FragColor = vec4(col, mix(0.50, 0.96, fres)); }`,
+    })
+  ));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.90 }));
+  halo.scale.setScalar(radius * 6.0);
+  g.add(halo);
+  return g;
+}
+
+function makeWaveformBundle(baseCurve, {
+  strands = 5, amp = 0.06, freq = 14.0, colA = 0x00f0ff, colB = 0x2575ff, radius = 0.018,
+  particles = 120, particleSpread = 0.13, seed = 101,
+} = {}) {
+  const group = new THREE.Group(), mats = [], N = 100;
+  for (let k = 0; k < strands; k++) {
+    const phase = (k / strands) * Math.PI * 2, isCore = k === 0;
+    const r = isCore ? radius * 1.45 : radius * (0.55 + 0.35 * (k % 2));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 }, uProgress: { value: 1 },
+        uColA: { value: new THREE.Color(isCore ? 0xffffff : colA) },
+        uColB: { value: new THREE.Color(colB) },
+        uAmp: { value: isCore ? amp * 0.25 : amp * (0.65 + 0.45 * (k / strands)) },
+        uFreq: { value: freq + k * 3.2 }, uPhase: { value: phase }, uOpacity: { value: isCore ? 0.96 : 0.68 },
+      },
+      vertexShader: `
+        varying vec2 vUv; uniform float uTime, uAmp, uFreq, uPhase;
+        void main() {
+          vUv = uv; float env = sin(uv.x * 3.14159265);
+          float w1 = sin(uv.x * uFreq - uTime * 4.0 + uPhase);
+          float w2 = cos(uv.x * uFreq * 1.7 + uTime * 2.6 - uPhase);
+          vec3 p = position;
+          p.y += (w1 * 0.7 + w2 * 0.3) * uAmp * env;
+          p.z += (w2 * 0.6 - w1 * 0.4) * uAmp * env;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv; uniform float uTime, uProgress, uOpacity; uniform vec3 uColA, uColB;
+        void main() {
+          if (vUv.x > uProgress) discard;
+          float head = exp(-pow((vUv.x - uProgress) * 16.0, 2.0));
+          float pulse = exp(-pow(fract(vUv.x * 2.0 - uTime * 0.62) - 0.5, 2.0) * 30.0);
+          vec3 col = mix(uColA, uColB, vUv.x) + vec3(0.85, 0.96, 1.0) * (pulse * 0.60 + head * 0.95);
+          float a = uOpacity * (0.62 + 0.38 * pulse + 0.5 * head) * smoothstep(0.0, 0.04, uProgress);
+          gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
+        }
+      `,
+    });
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(baseCurve, N, r, 8, false), mat));
+    mats.push(mat);
+  }
+  let pMat = null;
+  if (particles > 0) {
+    const rr = rng(seed), pGeo = new THREE.BufferGeometry();
+    const pos = new Float32Array(particles * 3), aT = new Float32Array(particles), aOff = new Float32Array(particles * 3), aSize = new Float32Array(particles);
+    for (let i = 0; i < particles; i++) {
+      const s = rr(), pt = baseCurve.getPoint(s), ang = rr() * Math.PI * 2;
+      const rad = (0.15 + 0.85 * rr()) * particleSpread * Math.sin(s * Math.PI);
+      pos[i*3] = pt.x + Math.cos(ang)*rad*0.6; pos[i*3+1] = pt.y + Math.sin(ang)*rad; pos[i*3+2] = pt.z + Math.cos(ang+1.2)*rad;
+      aT[i] = s; aOff[i*3] = ang; aOff[i*3+1] = rad; aOff[i*3+2] = 0.6 + rr()*1.1; aSize[i] = 10 + rr()*16;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pGeo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
+    pGeo.setAttribute('aOff', new THREE.BufferAttribute(aOff, 3));
+    pGeo.setAttribute('aSize', new THREE.BufferAttribute(aSize, 1));
+    pMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uProgress: { value: 1 }, uColA: { value: new THREE.Color(colA) }, uColB: { value: new THREE.Color(colB) } },
+      vertexShader: `
+        attribute float aT, aSize; attribute vec3 aOff; varying float vT, vSpark; uniform float uTime, uProgress;
+        void main() {
+          vT = aT; float flow = fract(aT * 3.0 - uTime * 0.95);
+          vSpark = exp(-pow(flow - 0.5, 2.0) * 26.0) * step(aT, uProgress);
+          vec3 p = position; p.y += sin(uTime * 3.2 * aOff.z + aOff.x) * aOff.y * 0.45; p.z += cos(uTime * 2.8 * aOff.z + aOff.x) * aOff.y * 0.45;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_PointSize = clamp(aSize * (0.45 + 0.9 * vSpark) / max(-mv.z, 0.5), 1.5, 14.0) * step(aT, uProgress);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        varying float vT, vSpark; uniform vec3 uColA, uColB;
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
+          float g = exp(-d * d * 4.0); vec3 col = mix(uColA, uColB, vT) + vec3(0.75) * vSpark;
+          gl_FragColor = vec4(col * 1.4, g * (0.28 + 0.72 * vSpark));
+        }
+      `,
+    });
+    group.add(new THREE.Points(pGeo, pMat));
+  }
+  group.userData = {
+    update(t, progress = 1) {
+      for (const m of mats) { m.uniforms.uTime.value = t; m.uniforms.uProgress.value = progress; }
+      if (pMat) { pMat.uniforms.uTime.value = t; pMat.uniforms.uProgress.value = progress; }
+    },
+  };
+  return group;
+}
+
+function makeFloorRing(x, yBase, r = 0.92, colHex = 0x00f0ff) {
+  const g = new THREE.Group(); g.position.set(x, FLOOR_Y - yBase + 0.016, 0);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.022, r, 72),
+    new THREE.MeshBasicMaterial({ color: colHex, side: THREE.DoubleSide, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending }));
+  ring.rotation.x = -Math.PI / 2;
+  const inner = new THREE.Mesh(new THREE.RingGeometry(r * 0.58 - 0.01, r * 0.58, 64),
+    new THREE.MeshBasicMaterial({ color: 0x8b2cff, side: THREE.DoubleSide, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending }));
+  inner.rotation.x = -Math.PI / 2;
+  g.add(ring, inner);
+  return g;
+}
+
+function makeTriangleConstellation(pts, orbHex, rimHex, glowTex, lineHex) {
+  const g = new THREE.Group();
+  const orbs = pts.map(p => {
+    const o = makeGlassyOrb(0.145, orbHex, rimHex, glowTex);
+    o.position.copy(p); g.add(o); return o;
+  });
+  const linePts = [pts[0], pts[1], pts[2], pts[0]];
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(linePts),
+    new THREE.LineBasicMaterial({ color: lineHex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+  );
+  g.add(line);
+  g.userData = { orbs, pts };
+  return g;
+}
+
+/* ==========================================================================
+ * 5. ALL 6 SHADER-RICH 3D SCENES
+ * ========================================================================== */
+const sceneGroups = {};
+
+/* ---------- S1: SYMMETRY INSIDE A TRANSFORMER (16-head ring, h08 <-> h09) ---------- */
+const s1 = new THREE.Group(); s1.position.set(1.28, 0.16, 0);
+scene.add(s1); sceneGroups.s01_hook = s1;
+const s1CoreMat = makeWovenMaterial(0x8b2cff, 0x00e6ff, 24, 14);
+const s1Core = new THREE.Mesh(new THREE.SphereGeometry(0.68, 64, 48), s1CoreMat);
+s1Core.position.set(0, -0.15, -0.4);
+s1.add(s1Core, makeFloorRing(0, 0.16, 1.75, 0x00f0ff));
+const s1Heads = [];
+for (let h = 0; h < 16; h++) {
+  const a = (h / 16) * Math.PI * 2;
+  const is8 = h === 8, is9 = h === 9;
+  const col = is8 ? 0x00f0ff : is9 ? 0xff2bd6 : 0x3a4888;
+  const rim = is8 ? 0x2575ff : is9 ? 0x8b2cff : 0x2575ff;
+  const rad = (is8 || is9) ? 0.18 : 0.095;
+  const o = makeGlassyOrb(rad, col, rim, is9 ? glowMagentaTex : glowCyanTex);
+  o.position.set(Math.cos(a) * 1.68, Math.sin(a) * 0.95 + 0.12, Math.sin(a * 2) * 0.25);
+  s1.add(o); s1Heads.push(o);
+}
+const s1RingMesh = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.014, 12, 96),
+  new THREE.MeshBasicMaterial({ color: 0x2575ff, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending }));
+s1RingMesh.position.set(0, 0.12, 0); s1RingMesh.scale.y = 0.565;
+s1.add(s1RingMesh);
+const s1Path = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  s1Heads[8].position.clone(),
+  new THREE.Vector3(-0.95, 1.05, 0.55),
+  new THREE.Vector3(-0.35, 0.85, 0.65),
+  s1Heads[9].position.clone(),
+]), { strands: 5, amp: 0.055, freq: 16, colA: 0x00f0ff, colB: 0xff2bd6, radius: 0.022, particles: 160, seed: 111 });
+s1.add(s1Path);
+
+/* ---------- S2: THE VERIFIED 27-AXIOM STACK ---------- */
+const s2 = new THREE.Group(); s2.position.set(1.22, 0.12, 0);
+scene.add(s2); sceneGroups.s02_stack = s2;
+const s2Core = new THREE.Group(); s2Core.position.set(-1.95, 0.05, 0);
+s2Core.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.68, 0),
+  new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending })));
+s2Core.add(makeGlassyOrb(0.22, 0x00f0ff, 0x2575ff, glowCyanTex));
+const s2HoTT = new THREE.Group(); s2HoTT.position.set(0, 0.16, 0);
+const s2HoTTMat = makeWovenMaterial(0x8b2cff, 0x00f0ff, 24, 14);
+s2HoTT.add(new THREE.Mesh(new THREE.SphereGeometry(0.76, 64, 48), s2HoTTMat));
+const s2HoTTRing = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.020, 16, 72),
+  new THREE.MeshBasicMaterial({ color: 0xff2bd6, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending }));
+s2HoTTRing.rotation.x = 1.1; s2HoTT.add(s2HoTTRing);
+const s2Ana = new THREE.Group(); s2Ana.position.set(1.95, 0.05, 0);
+s2Ana.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.68, 1),
+  new THREE.MeshBasicMaterial({ color: 0x66c2ff, wireframe: true, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending })));
+s2Ana.add(makeGlassyOrb(0.22, 0x66c2ff, 0xff2bd6, glowMagentaTex));
+s2.add(s2Core, s2HoTT, s2Ana,
+  makeFloorRing(-1.95, 0.12, 0.82, 0x00f0ff),
+  makeFloorRing(0, 0.12, 0.94, 0xff2bd6),
+  makeFloorRing(1.95, 0.12, 0.82, 0x66c2ff));
+const s2Beam1 = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-1.30, 0.15, 0), new THREE.Vector3(-0.68, 0.78, 0.35), new THREE.Vector3(-0.68, 0.18, 0),
+]), { strands: 4, amp: 0.045, colA: 0x00f0ff, colB: 0x8b2cff, radius: 0.018, particles: 90, seed: 211 });
+const s2Beam2 = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0.68, 0.18, 0), new THREE.Vector3(1.30, 0.78, 0.35), new THREE.Vector3(1.30, 0.15, 0),
+]), { strands: 4, amp: 0.045, colA: 0xff2bd6, colB: 0x66c2ff, radius: 0.018, particles: 90, seed: 212 });
+s2.add(s2Beam1, s2Beam2);
+
+/* ---------- S3: STATIC WEIGHT FOLD & PHYSICAL SLICING ---------- */
+const s3 = new THREE.Group(); s3.position.set(1.28, 0.12, 0);
+scene.add(s3); sceneGroups.s03_fold = s3;
+const s3Dense = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.55, 0.24), makeWovenMaterial(0x00e6ff, 0x8b2cff, 18, 18));
+s3Dense.position.set(1.25, 0.12, 0);
+s3.add(s3Dense, makeFloorRing(1.25, 0.12, 0.95, 0x00f0ff), makeFloorRing(-1.15, 0.12, 1.15, 0xff2bd6));
+const s3Slabs = [];
+for (let k = 0; k < 16; k++) {
+  const drop = k >= 10; // 6 of 16 = 37.5% dropped
+  const mat = new THREE.MeshBasicMaterial({
+    color: drop ? 0xff2bd6 : 0x00f0ff,
+    transparent: true, opacity: drop ? 0.82 : 0.78, blending: THREE.AdditiveBlending,
+  });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.35, 0.14), mat);
+  m.position.set(-2.05 + k * 0.145, 0.12, 0);
+  s3.add(m); s3Slabs.push({ mesh: m, drop, baseX: -2.05 + k * 0.145 });
+}
+const s3FoldBeam = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-0.35, 0.55, 0.15), new THREE.Vector3(0.45, 1.05, 0.45), new THREE.Vector3(1.18, 0.35, 0.15),
+]), { strands: 5, amp: 0.06, colA: 0xff2bd6, colB: 0x00f0ff, radius: 0.020, particles: 140, seed: 311 });
+s3.add(s3FoldBeam);
+
+/* ---------- S4: CROSS-SCALE PYTHIA WINS (410M -> 1.4B -> 2.8B) ---------- */
+const s4 = new THREE.Group(); s4.position.set(1.26, 0.10, 0);
+scene.add(s4); sceneGroups.s04_scale = s4;
+const s4Towers = [
+  { x: -1.75, col: 0x66c2ff, hMax: 1.55, name: 'PYTHIA-410M', stat: '+25.4% TOK/S · -37.5% KV' },
+  { x: 0.00,  col: 0x00f0ff, hMax: 2.05, name: 'PYTHIA-1.4B', stat: '+30.0% TOK/S · -37.5% KV' },
+  { x: 1.75,  col: 0xff2bd6, hMax: 2.55, name: 'PYTHIA-2.8B', stat: '+33.1% TOK/S · 600 MB KV' },
+].map((cfg) => {
+  const g = new THREE.Group(); g.position.set(cfg.x, -1.15, 0);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.0, 0.72), makeWovenMaterial(cfg.col, 0x8b2cff, 16, 16));
+  bar.position.y = 0.5;
+  const wire = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.02, 0.76),
+    new THREE.MeshBasicMaterial({ color: cfg.col, wireframe: true, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending }));
+  wire.position.y = 0.5;
+  const kvRing = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.022, 14, 64),
+    new THREE.MeshBasicMaterial({ color: cfg.col, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending }));
+  kvRing.rotation.x = Math.PI / 2; kvRing.position.y = 0.08;
+  g.add(bar, wire, kvRing);
+  s4.add(g, makeFloorRing(cfg.x, 0.10, 0.78, cfg.col));
+  return { ...cfg, group: g, bar, wire, kvRing };
+});
+const s4Arc = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-1.75, 0.55, 0.3), new THREE.Vector3(0, 1.25, 0.45), new THREE.Vector3(1.75, 1.65, 0.3),
+]), { strands: 4, amp: 0.05, colA: 0x00f0ff, colB: 0xff2bd6, radius: 0.018, particles: 130, seed: 411 });
+s4.add(s4Arc);
+
+/* ---------- S5: 200-STEP KL RECOVERY & C23 B8 COMPOUND ---------- */
+const s5 = new THREE.Group(); s5.position.set(1.24, 0.12, 0);
+scene.add(s5); sceneGroups.s05_recover_compound = s5;
+const s5CoreMat = makeWovenMaterial(0x8b2cff, 0x00f0ff, 24, 14);
+const s5Core = new THREE.Mesh(new THREE.SphereGeometry(0.78, 64, 48), s5CoreMat);
+s5Core.position.set(-0.65, 0.08, 0);
+const s5Wave = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.026, 16, 84),
+  new THREE.MeshBasicMaterial({ color: 0xff2bd6, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending }));
+s5Wave.position.set(-0.65, 0.08, 0);
+s5.add(s5Core, s5Wave, makeFloorRing(-0.65, 0.12, 1.15, 0xff2bd6));
+const s5B8 = new THREE.Group(); s5B8.position.set(1.55, 0.12, 0);
+for (let i = 0; i < 8; i++) {
+  const a = (i / 8) * Math.PI * 2;
+  const o = makeGlassyOrb(0.11, i % 2 === 0 ? 0x00f0ff : 0xff2bd6, 0x8b2cff, i % 2 === 0 ? glowCyanTex : glowMagentaTex);
+  o.position.set(Math.cos(a) * 0.72, Math.sin(a) * 0.72, Math.sin(a * 2) * 0.18);
+  s5B8.add(o);
+}
+const s5B8Ring = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.022, 16, 72),
+  new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending }));
+s5B8.add(s5B8Ring);
+s5.add(s5B8, makeFloorRing(1.55, 0.12, 0.85, 0x00f0ff));
+const s5Link = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0.15, 0.12, 0), new THREE.Vector3(0.45, 0.72, 0.35), new THREE.Vector3(0.82, 0.12, 0),
+]), { strands: 4, amp: 0.045, colA: 0xff2bd6, colB: 0x00f0ff, radius: 0.018, particles: 100, seed: 511 });
+s5.add(s5Link);
+
+/* ---------- S6: HONEST BOUNDARIES & CLOSED LOOP ---------- */
+const s6 = new THREE.Group(); s6.position.set(1.22, 0.15, 0);
+scene.add(s6); sceneGroups.s06_positioning = s6;
+const s6CoreMat = makeWovenMaterial(0x8b2cff, 0x00f0ff, 26, 14);
+const s6Core = new THREE.Mesh(new THREE.SphereGeometry(0.92, 72, 48), s6CoreMat);
+s6.add(s6Core, makeFloorRing(0, 0.15, 1.55, 0x00f0ff));
+const s6Rings = [0x00f0ff, 0xff2bd6, 0x66c2ff].map((col, idx) => {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(1.28 + idx * 0.28, 0.020, 16, 96),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending }));
+  s6.add(m); return m;
+});
+
+/* ==========================================================================
+ * 6. 3D-TO-2D PROJECTED LABELS & HUD
+ * ========================================================================== */
+function project3D(worldPos, w, h) {
+  const v = worldPos.clone().project(camera);
+  return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+}
+function drawLabel(ctx, text, sub, x, y, alpha, glowColor = '#00f0ff', align = 'center', size = 28) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = clamp(alpha, 0, 1);
+  ctx.textAlign = align;
+  ctx.font = `800 ${size}px "Barlow Condensed", Impact, sans-serif`;
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = glowColor; ctx.shadowBlur = 16;
+  ctx.fillText(text, x, y);
+  if (sub) {
+    ctx.font = '600 13px "JetBrains Mono", monospace';
+    ctx.fillStyle = glowColor; ctx.shadowBlur = 10;
+    ctx.fillText(sub, x, y + 19);
+  }
+  ctx.restore();
+}
+
+const $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, s | 0); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
+const tex = (s, el) => { try { katex.render(s, el, { throwOnError: false }); } catch { el.textContent = s; } };
+
+$('ticks').innerHTML = SCENES.map(s => `<i style="left:${(s.t0 / DUR * 100).toFixed(2)}%"></i>`).join('');
+$('chap').innerHTML = SCENES.map((s, i) =>
+  `<button data-i="${i}"><span class="dot d-${s.status}"></span><span>${i + 1}. ${s.title}</span><em>${fmt(s.t0)}</em></button>`
+).join('');
+$('ledgerCols').innerHTML = SCENES.map(s =>
+  `<div class="card ${s.status === 'refuted' ? 'ref' : ''}"><h3>${s.eyebrow} · ${s.title}</h3><p>${s.ledgerText}</p><code>${s.lean}</code><br><code>${s.file}</code></div>`
+).join('');
+$('terms').innerHTML = SCENES.flatMap(s => s.terms).map(t =>
+  `<div><dt>${t.title}</dt><dd>${t.body}</dd></div>`
+).join('');
+
+const eqBoxes = {};
+for (const sc of SCENES) {
+  const box = document.createElement('div');
+  box.style.display = 'contents';
+  box.innerHTML =
+    sc.terms.map(t => `<div class="t"><b>${t.title}</b>${t.body}</div>`).join('') +
+    sc.eq.map(e => `<div class="e ${e.cls}"></div>`).join('');
+  [...box.querySelectorAll('.e')].forEach((d, idx) => tex(sc.eq[idx].tex, d));
+  eqBoxes[sc.id] = box;
+}
+
+let curIdx = -1, lastCap = '';
+function setSceneUI(idx) {
+  curIdx = idx; const sc = SCENES[idx];
+  $('ttlN').textContent = sc.eyebrow; $('ttlT').textContent = sc.title;
+  const chip = $('chip'); chip.className = 'ov ' + sc.status; chip.textContent = sc.statusLabel;
+  $('eq').replaceChildren(eqBoxes[sc.id]);
+  const leanEl = $('lean'); leanEl.className = 'ov ' + sc.status;
+  leanEl.innerHTML = `${sc.status === 'refuted' ? '✕ ' : sc.status === 'proved' ? '✓ ' : ''}${sc.lean}<span>${sc.file}</span>`;
+  document.querySelectorAll('#chap button').forEach((b, j) => b.classList.toggle('now', j === idx));
+}
+
+function resizeStage() {
+  const rect = $('stage').getBoundingClientRect();
+  const w = Math.max(1, Math.round(rect.width)), h = Math.max(1, Math.round(rect.height));
+  const dpr = renderer.getPixelRatio();
+  if (glCanvas.width !== Math.round(w * dpr) || glCanvas.height !== Math.round(h * dpr)) {
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    mirrorCam.aspect = w / h; mirrorCam.updateProjectionMatrix();
+    floorMat.uniforms.uRes.value.set(w * dpr, h * dpr);
+  }
+  if (hudCanvas.width !== Math.round(w * dpr) || hudCanvas.height !== Math.round(h * dpr)) {
+    hudCanvas.width = Math.round(w * dpr); hudCanvas.height = Math.round(h * dpr);
+  }
+}
+
+function renderWithReflection(lookTarget) {
+  mirrorCam.position.set(camera.position.x, 2 * FLOOR_Y - camera.position.y, camera.position.z);
+  mirrorCam.up.set(0, 1, 0);
+  mirrorCam.lookAt(lookTarget.x, 2 * FLOOR_Y - lookTarget.y, lookTarget.z);
+  mirrorCam.updateMatrixWorld();
+  floorMesh.visible = false;
+  renderer.setRenderTarget(reflRT); renderer.clear(); renderer.render(scene, mirrorCam);
+  renderer.setRenderTarget(null);
+  floorMesh.visible = true;
+  renderer.render(scene, camera);
+}
+
+function sceneIndexAt(t) {
+  let i = 0; while (i < SCENES.length - 1 && t >= SCENES[i + 1].t0) i++; return i;
+}
+
+const lookTarget = new THREE.Vector3();
+function paintAt(t) {
+  t = clamp(t, 0, DUR);
+  resizeStage();
+  const idx = sceneIndexAt(t);
+  if (idx !== curIdx) setSceneUI(idx);
+  const sc = SCENES[idx], u = t - sc.t0, p = clamp(u / Math.max(0.1, sc.t1 - sc.t0), 0, 1);
+
+  [...eqBoxes[sc.id].querySelectorAll('.e')].forEach((el, k) => el.classList.toggle('on', t >= sc.eq[k].at));
+  let activeTerm = -1; sc.terms.forEach((tm, k) => { if (t >= tm.at) activeTerm = k; });
+  [...eqBoxes[sc.id].querySelectorAll('.t')].forEach((el, k) => el.classList.toggle('on', k === activeTerm));
+
+  const hitCap = sc.captions.find(c => t >= c[0] - 0.04 && t <= c[1]);
+  const capText = hitCap ? hitCap[2] : '';
+  if (capText !== lastCap) { $('cap').textContent = capText; lastCap = capText; }
+  if (!seeking) $('seek').value = Math.round((t / DUR) * 1000);
+  $('time').textContent = `${fmt(t)} / ${fmt(DUR)}`;
+
+  bgMat.uniforms.uTime.value = t; floorMat.uniforms.uTime.value = t;
+  moteMat.uniforms.uTime.value = t; motePoints.rotation.y = t * 0.016;
+  for (const [k, g] of Object.entries(sceneGroups)) g.visible = (k === sc.id);
+
+  const dpr = renderer.getPixelRatio(), W = hudCanvas.width / dpr, H = hudCanvas.height / dpr;
+  hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0); hudCtx.clearRect(0, 0, W, H);
+
+  if (sc.id === 's01_hook') {
+    bgMat.uniforms.uAccentA.value.setHex(0x4a16a8); bgMat.uniforms.uAccentB.value.setHex(0x0d4ca8);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.88, 7.6);
+    lookTarget.set(0.55, 0.06, 0); camera.lookAt(lookTarget);
+    const tCka = sc.eq[0].at, tPath = sc.eq[1].at;
+    s1Core.rotation.y = u * 0.12; s1CoreMat.uniforms.uTime.value = u;
+    const pulse = 1.0 + 0.16 * Math.sin(u * 3.0);
+    s1Heads[8].scale.setScalar(pulse); s1Heads[9].scale.setScalar(pulse);
+    s1Path.userData.update(u, ease(sstep(tPath - 0.8, tPath + 2.0, t)));
+    renderWithReflection(lookTarget); s1.updateMatrixWorld(true);
+    const p8 = project3D(s1Heads[8].position.clone().applyMatrix4(s1.matrixWorld), W, H);
+    const p9 = project3D(s1Heads[9].position.clone().applyMatrix4(s1.matrixWorld), W, H);
+    const pTop = project3D(new THREE.Vector3(0, 1.58, 0.3).applyMatrix4(s1.matrixWorld), W, H);
+    drawLabel(hudCtx, 'HEAD h08', 'CANONICAL POSE', p8.x - 24, p8.y - 34, sstep(tCka - 1.2, tCka + 0.4, t), '#00f0ff', 'center', 23);
+    drawLabel(hudCtx, 'HEAD h09', 'CKA = 0.89', p9.x + 12, p9.y + 42, sstep(tCka - 1.2, tCka + 0.4, t), '#ff2bd6', 'center', 23);
+    drawLabel(hudCtx, 'ua(e) : f = g', 'PYTHIA-1.4B LAYER 16', pTop.x, pTop.y, sstep(tPath - 0.5, tPath + 1.0, t), '#00f0ff', 'center', 28);
+
+  } else if (sc.id === 's02_stack') {
+    bgMat.uniforms.uAccentA.value.setHex(0x46159c); bgMat.uniforms.uAccentB.value.setHex(0x0a4ea8);
+    camera.position.set(Math.sin(u * 0.05) * 0.4, 0.95, 8.2);
+    lookTarget.set(0.55, 0.02, 0); camera.lookAt(lookTarget);
+    const tH = sc.eq[0].at, tA = sc.eq[1].at, tC = sc.eq[2].at;
+    s2Core.rotation.y = u * 0.35; s2HoTT.rotation.y = -u * 0.22; s2Ana.rotation.y = u * 0.28;
+    s2HoTTMat.uniforms.uTime.value = u;
+    s2Beam1.userData.update(u, ease(sstep(tC - 1.4, tC + 1.2, t)));
+    s2Beam2.userData.update(u, ease(sstep(tA - 1.4, tA + 1.2, t)));
+    renderWithReflection(lookTarget); s2.updateMatrixWorld(true);
+    const p1 = project3D(new THREE.Vector3(-1.95, -1.18, 0.3).applyMatrix4(s2.matrixWorld), W, H);
+    const p2 = project3D(new THREE.Vector3(0, -1.18, 0.3).applyMatrix4(s2.matrixWorld), W, H);
+    const p3 = project3D(new THREE.Vector3(1.95, -1.18, 0.3).applyMatrix4(s2.matrixWorld), W, H);
+    drawLabel(hudCtx, 'PLATONICCORE', '9.0 KiB ZERO-LIBC C23', p1.x, p1.y, sstep(tC - 1.5, tC, t), '#00f0ff', 'center', 22);
+    drawLabel(hudCtx, 'PLATONICHOTT', '27-AXIOM SETMODEL', p2.x, p2.y, sstep(tH - 1.5, tH, t), '#ff2bd6', 'center', 22);
+    drawLabel(hudCtx, 'PLATONICANALYTIC', 'O(n) · GRAM · CKA ∈ [0,1]', p3.x, p3.y, sstep(tA - 1.5, tA, t), '#66c2ff', 'center', 22);
+
+  } else if (sc.id === 's03_fold') {
+    bgMat.uniforms.uAccentA.value.setHex(0x3a149e); bgMat.uniforms.uAccentB.value.setHex(0x0b58b8);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.92, 7.8);
+    lookTarget.set(0.55, 0.05, 0); camera.lookAt(lookTarget);
+    const tFold = sc.eq[1].at, tSlice = sc.eq[2].at;
+    const foldP = ease(sstep(tFold - 0.8, tFold + 2.2, t));
+    const sliceP = ease(sstep(tSlice - 0.6, tSlice + 2.2, t));
+    s3Dense.rotation.y = Math.sin(u * 0.3) * 0.14;
+    s3Slabs.forEach(({ mesh, drop, baseX }) => {
+      if (drop) {
+        mesh.scale.y = Math.max(0.001, 1.0 - sliceP);
+        mesh.position.x = lerp(baseX, baseX + 0.35, foldP);
+        mesh.material.opacity = lerp(0.82, 0.0, sliceP);
+      } else {
+        mesh.scale.y = 1.0; mesh.position.x = baseX; mesh.material.opacity = 0.82;
+      }
+    });
+    s3FoldBeam.userData.update(u, foldP);
+    renderWithReflection(lookTarget); s3.updateMatrixWorld(true);
+    const pQ = project3D(new THREE.Vector3(-1.05, -1.18, 0.3).applyMatrix4(s3.matrixWorld), W, H);
+    const pD = project3D(new THREE.Vector3(1.25, -1.18, 0.3).applyMatrix4(s3.matrixWorld), W, H);
+    const pTop = project3D(new THREE.Vector3(0.45, 1.48, 0.3).applyMatrix4(s3.matrixWorld), W, H);
+    drawLabel(hudCtx, 'QKV + KV CACHE', sliceP > 0.4 ? '-37.5% SLICED' : '16 HEADS', pQ.x, pQ.y, 1, sliceP > 0.4 ? '#ff2bd6' : '#00f0ff', 'center', 24);
+    drawLabel(hudCtx, 'W_dense', 'PROCRUSTES Q FOLDED', pD.x, pD.y, 1, '#00f0ff', 'center', 24);
+    drawLabel(hudCtx, 'W_i ← W_i + W_j (sQ)ᵀ', '0 B RUNTIME POSE', pTop.x, pTop.y, foldP, '#ff2bd6', 'center', 25);
+
+  } else if (sc.id === 's04_scale') {
+    bgMat.uniforms.uAccentA.value.setHex(0x4616a8); bgMat.uniforms.uAccentB.value.setHex(0x0066cc);
+    camera.position.set(Math.sin(u * 0.05) * 0.4, 0.96, 8.2);
+    lookTarget.set(0.55, 0.12, 0); camera.lookAt(lookTarget);
+    const tBar = sc.eq[0].at, tBest = sc.eq[1].at;
+    const grow = ease(sstep(tBar - 1.5, tBar + 2.6, t));
+    s4Towers.forEach((tw, idx) => {
+      const h = Math.max(0.08, tw.hMax * ease(clamp((grow - idx * 0.12) / 0.76, 0, 1)));
+      tw.bar.scale.y = h; tw.bar.position.y = h * 0.5;
+      tw.wire.scale.y = h; tw.wire.position.y = h * 0.5;
+      tw.kvRing.scale.setScalar(lerp(1.0, 0.625, grow));
+      tw.kvRing.rotation.z = u * 0.5;
+    });
+    s4Arc.userData.update(u, grow);
+    renderWithReflection(lookTarget); s4.updateMatrixWorld(true);
+    s4Towers.forEach((tw) => {
+      const pB = project3D(new THREE.Vector3(tw.x, -1.26, 0.3).applyMatrix4(s4.matrixWorld), W, H);
+      drawLabel(hudCtx, tw.name, tw.stat, pB.x, pB.y, sstep(0.08, 0.22, p), '#' + tw.col.toString(16).padStart(6, '0'), 'center', 21);
+    });
+    const pTop = project3D(new THREE.Vector3(1.15, 1.92, 0.2).applyMatrix4(s4.matrixWorld), W, H);
+    drawLabel(hudCtx, '2.8B @ 31.25%: +26.3% TOK/S · +0.64 PPL', '2.71× LOWER KL THAN PRUNING', pTop.x, pTop.y, sstep(tBest - 0.8, tBest + 0.8, t), '#ff2bd6', 'center', 22);
+
+  } else if (sc.id === 's05_recover_compound') {
+    bgMat.uniforms.uAccentA.value.setHex(0x4e14a8); bgMat.uniforms.uAccentB.value.setHex(0x006bd6);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.92, 7.8);
+    lookTarget.set(0.55, 0.05, 0); camera.lookAt(lookTarget);
+    const tRec = sc.eq[0].at, tB8 = sc.eq[1].at;
+    const recP = ease(sstep(tRec - 1.2, tRec + 2.4, t));
+    const b8P = ease(sstep(tB8 - 1.2, tB8 + 2.0, t));
+    s5Core.rotation.y = u * 0.24; s5CoreMat.uniforms.uTime.value = u;
+    s5Wave.rotation.set(0.9 + u * 0.45, u * 0.32, 0);
+    s5Wave.scale.setScalar(0.85 + 0.22 * recP);
+    s5B8.rotation.y = u * 0.42; s5B8Ring.rotation.z = -u * 0.35;
+    s5B8.scale.setScalar(Math.max(0.001, b8P));
+    s5Link.userData.update(u, b8P);
+    renderWithReflection(lookTarget); s5.updateMatrixWorld(true);
+    const pL = project3D(new THREE.Vector3(-0.65, -1.18, 0.3).applyMatrix4(s5.matrixWorld), W, H);
+    const pR = project3D(new THREE.Vector3(1.55, -1.18, 0.3).applyMatrix4(s5.matrixWorld), W, H);
+    drawLabel(hudCtx, '200-STEP KL RECOVERY', '2.8B WT2 PPL 57.8 → 25.9', pL.x, pL.y, sstep(0.06, 0.20, p), '#ff2bd6', 'center', 23);
+    drawLabel(hudCtx, 'C23 B₈ (64 B POSE)', '1.4B WT2 PPL 29.95 vs 70.72', pR.x, pR.y, b8P, '#00f0ff', 'center', 23);
+
+  } else {
+    bgMat.uniforms.uAccentA.value.setHex(0x521ab8); bgMat.uniforms.uAccentB.value.setHex(0x0072d8);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.95, lerp(7.4, 8.6, ease(p)));
+    lookTarget.set(0.55, 0.08, 0); camera.lookAt(lookTarget);
+    s6Core.rotation.y = u * 0.15; s6CoreMat.uniforms.uTime.value = u;
+    s6Rings.forEach((r, k) => { r.rotation.set(0.5 + u*(0.18+k*0.08), u*(0.24-k*0.06), k*0.7); });
+    renderWithReflection(lookTarget); s6.updateMatrixWorld(true);
+    const pC = project3D(new THREE.Vector3(0.15, -1.62, 0.3).applyMatrix4(s6.matrixWorld), W, H);
+    drawLabel(hudCtx, 'PLATONICHOTT  ·  0 SORRY', 'LEAN 4.36.0 → 9.0 KiB C23 → PYTHIA-2.8B (+33% TOK/S)', pC.x, pC.y, sstep(0.15, 0.35, p), '#00f0ff', 'center', 26);
+  }
+}
+
+/* ==========================================================================
+ * 7. INTERACTIVE AUDIO PLAYER + DETERMINISTIC HOOKS (__renderAt)
+ * ========================================================================== */
+const au = $('au');
+let seeking = false, rec = false;
+
+window.PublishingStage.mount({ canvas: null, duration: DUR, fps: 30, paint: ({ t }) => paintAt(t) });
+window.__renderAt = (t) => { rec = true; document.body.classList.add('rec'); paintAt(t); };
+
+function setPlayUI() {
+  const on = !au.paused;
+  $('play').textContent = on ? '❚❚ Pause' : '▶ Play';
+  $('big').style.display = on ? 'none' : 'grid';
+}
+async function toggle() { try { au.paused ? await au.play() : au.pause(); } catch (e) { console.warn(e); } }
+$('play').addEventListener('click', toggle);
+$('big').addEventListener('click', toggle);
+au.addEventListener('play', setPlayUI);
+au.addEventListener('pause', setPlayUI);
+au.addEventListener('ended', setPlayUI);
+$('seek').addEventListener('input', e => { seeking = true; au.currentTime = (e.target.value / 1000) * DUR; paintAt(au.currentTime); });
+$('seek').addEventListener('change', () => { seeking = false; });
+$('chap').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  au.currentTime = SCENES[+b.dataset.i].t0 + 0.05;
+  if (au.paused) toggle();
+});
+$('cc').addEventListener('click', () => {
+  const on = $('cc').getAttribute('aria-pressed') !== 'true';
+  $('cc').setAttribute('aria-pressed', on);
+  $('cap').classList.toggle('off', !on);
+});
+$('fs').addEventListener('click', () => {
+  document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen();
+});
+
+function frame() {
+  if (!rec) {
+    const t0 = au.currentTime || 0;
+    paintAt(au.paused && t0 < 0.05 ? SCENES[0].t1 - 4.0 : t0);
+    requestAnimationFrame(frame);
+  }
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlatonicHoTT v2 — From Univalent Paths to Faster Transformers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root {
+  color-scheme: dark;
+  --void: #03030a;
+  --panel: #090918;
+  --ink: #ffffff;
+  --mute: #9aa4c4;
+  --blue: #2575ff;
+  --cyan: #00f0ff;
+  --violet: #8b2cff;
+  --magenta: #ff2bd6;
+  --crimson: #ff2468;
+  --line: #1b1d38;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--void); color: var(--ink); font: 15px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: "Barlow Condensed", Impact, sans-serif; font-weight: 800; margin: 0; letter-spacing: .03em; text-transform: uppercase; }
+h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: .98; text-shadow: 0 0 28px rgba(0, 240, 255, .32); }
+h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.05; }
+.band { padding: clamp(20px, 3vw, 44px) max(4vw, 18px); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+header p { color: var(--mute); max-width: 78ch; margin: .65em 0 0; }
+
+/* ---------- 16:9 Stage ---------- */
+#stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: var(--void);
+  border-radius: 12px;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow: 0 36px 110px -24px #000, 0 0 0 1px rgba(0, 240, 255, .20);
+}
+#stage:fullscreen { border-radius: 0; aspect-ratio: auto; width: 100vw; height: 100vh; }
+#gl, #hud2d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hud2d { pointer-events: none; }
+
+/* ---------- High-Impact Neon HUD ---------- */
+.ov { position: absolute; pointer-events: none; transition: opacity .55s ease; }
+
+#scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(3,3,12,.84) 0%, rgba(3,3,12,.38) 34%, rgba(3,3,12,0) 56%),
+              linear-gradient(0deg, rgba(3,3,12,.86) 0%, rgba(3,3,12,0) 18%);
+}
+
+#ttl { left: 3.3cqw; top: 2.5cqw; max-width: 56cqw; }
+#ttl small {
+  display: block; font: 700 1.08cqw/1.15 "Barlow Condensed", sans-serif;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--cyan); text-shadow: 0 0 14px rgba(0, 240, 255, .7);
+  margin-bottom: .32cqw;
+}
+#ttl b {
+  display: block; font: 800 3.35cqw/.96 "Barlow Condensed", sans-serif;
+  text-transform: uppercase; letter-spacing: .025em;
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(139, 44, 255, .6), 0 2px 10px rgba(0, 0, 0, .92);
+}
+
+#chip {
+  right: 3.3cqw; top: 2.8cqw;
+  font: 700 1.06cqw/1 "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase;
+  padding: .62cqw 1.2cqw; border-radius: 4px;
+  border: 1px solid currentColor; background: rgba(6, 6, 18, .78);
+  box-shadow: 0 0 20px -4px currentColor;
+}
+#chip.intuition { color: var(--cyan); }
+#chip.proved { color: #66c2ff; }
+#chip.refuted { color: var(--crimson); }
+
+#eq {
+  left: 3.3cqw; top: 11.2cqw; bottom: 16.5cqw; width: 34cqw;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.0cqw;
+}
+#eq .e {
+  font-size: 1.38cqw; color: #ffffff;
+  background: linear-gradient(90deg, rgba(9, 10, 28, .92), rgba(9, 10, 28, .44) 86%, transparent);
+  border-left: 3px solid var(--cyan);
+  padding: .78cqw 1.12cqw; border-radius: 0 6px 6px 0;
+  text-shadow: 0 0 12px rgba(0, 240, 255, .38);
+  opacity: 0; transform: translateX(-1.1cqw);
+  transition: opacity .5s ease, transform .5s ease;
+}
+#eq .e.on { opacity: 1; transform: none; }
+#eq .e.m { border-left-color: var(--magenta); text-shadow: 0 0 12px rgba(255, 43, 214, .42); }
+#eq .e.r { border-left-color: var(--crimson); text-shadow: 0 0 12px rgba(255, 36, 104, .48); }
+
+#eq .t {
+  font: 400 1.04cqw/1.40 Inter, sans-serif; color: #dbe2ff;
+  background: rgba(8, 9, 26, .92); border: 1px solid rgba(0, 240, 255, .34);
+  box-shadow: 0 0 24px -10px rgba(0, 240, 255, .5);
+  border-radius: 6px; padding: .78cqw 1.08cqw;
+  opacity: 0; transform: translateY(.5cqw);
+  transition: opacity .45s ease, transform .45s ease;
+  display: none;
+}
+#eq .t.on { display: block; opacity: 1; transform: none; }
+body.rec #eq .t.on { display: none !important; }
+#eq .t b {
+  display: block; font: 700 1.20cqw/1.1 "Barlow Condensed", sans-serif;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--cyan); text-shadow: 0 0 10px rgba(0, 240, 255, .45);
+  margin-bottom: .22cqw;
+}
+
+#lean {
+  left: 3.3cqw; bottom: 8.8cqw; max-width: 48cqw;
+  font: 500 .92cqw/1.36 "JetBrains Mono", ui-monospace, monospace;
+  color: var(--cyan); text-shadow: 0 0 12px rgba(0, 240, 255, .42);
+}
+#lean span { display: block; color: var(--mute); font-family: Inter, sans-serif; font-weight: 400; font-size: .90cqw; margin-top: .14cqw; text-shadow: none; }
+#lean.refuted { color: var(--crimson); text-shadow: 0 0 12px rgba(255, 36, 104, .5); }
+
+#cap {
+  left: 50%; bottom: 2.0cqw; transform: translateX(-50%);
+  width: min(84cqw, 1280px); text-align: center;
+  font: 500 1.44cqw/1.34 Inter, sans-serif; color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0,0,0,.98), 0 0 14px rgba(37, 117, 255, .38);
+}
+#cap.off { opacity: 0; }
+
+#big {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(0,0,0,0) 28%, rgba(3,3,10,.62));
+  border: 0; cursor: pointer; color: #ffffff;
+}
+#big span {
+  display: grid; place-items: center; width: 9.5cqw; height: 9.5cqw; border-radius: 50%;
+  border: 2px solid var(--cyan); background: rgba(4, 6, 20, .82);
+  font-size: 3.2cqw; padding-left: .5cqw;
+  box-shadow: 0 0 42px rgba(0, 240, 255, .5), inset 0 0 18px rgba(139, 44, 255, .35);
+}
+
+.rec .ov, .rec #eq .e, .rec #eq .t { transition: none !important; }
+.rec #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; border-radius: 0; z-index: 99; box-shadow: none; }
+.rec #big, .rec header, .rec #bar, .rec #chap, .rec #ledger, .rec #gloss, .rec footer { display: none !important; }
+
+/* ---------- Player Controls ---------- */
+#bar { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+button {
+  font: 600 14px/1 Inter, sans-serif; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; min-height: 42px; padding: 0 14px; cursor: pointer;
+}
+button:hover { border-color: var(--cyan); box-shadow: 0 0 12px -4px var(--cyan); }
+button[aria-pressed="true"] { border-color: var(--cyan); background: #0f1630; color: var(--cyan); }
+#time { font: 500 13px "JetBrains Mono", monospace; color: var(--mute); min-width: 104px; }
+#scrub { flex: 1 1 220px; position: relative; height: 42px; display: flex; align-items: center; }
+#seek { width: 100%; accent-color: var(--cyan); height: 42px; margin: 0; }
+#ticks { position: absolute; left: 0; right: 0; top: 50%; height: 12px; transform: translateY(-50%); pointer-events: none; }
+#ticks i { position: absolute; width: 2px; height: 12px; background: var(--cyan); opacity: .7; }
+
+#chap { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
+#chap button { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 10px 14px; height: auto; }
+#chap button.now { border-color: var(--cyan); background: #0d132a; }
+#chap em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--mute); }
+.dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+.d-intuition { background: var(--cyan); color: var(--cyan); }
+.d-proved { background: var(--blue); color: var(--blue); }
+.d-refuted { background: var(--crimson); color: var(--crimson); }
+
+/* ---------- Proof Ledger & Glossary ---------- */
+#ledger { background: #060612; border-top: 1px solid var(--line); }
+#ledger .lede, #gloss .lede { color: var(--mute); max-width: 76ch; margin: .5em 0 1.4em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+.card h3 { font-size: 21px; color: var(--cyan); margin-bottom: 6px; }
+.card.ref h3 { color: var(--crimson); }
+.card p { margin: 0 0 10px; color: #cad2ee; font-size: 14px; }
+.card code { font: 400 12px "JetBrains Mono", monospace; color: var(--magenta); word-break: break-word; }
+
+#gloss { background: var(--void); border-top: 1px solid var(--line); }
+#terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px 28px; margin: 1em 0 0; }
+#terms div { border-top: 1px solid var(--line); padding-top: 10px; }
+#terms dt { font: 700 18px "Barlow Condensed", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--cyan); }
+#terms dd { margin: 4px 0 0; color: #d6dcf4; font-size: 14px; }
+footer { color: var(--mute); font-size: 13px; border-top: 1px solid var(--line); }
+footer code { color: var(--cyan); }
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>PlatonicHoTT · Alignment Is a Path</h1>
+  <p>A narrated 3D explainer of the Platonic Representation Hypothesis formalized end-to-end in Lean 4.36.0 (<code>witt3rd/platonic-hott</code>): from synthetic univalence and Structure Identity in <code>HoTTLean</code> (<code>SetModel.uHomSeq</code>), through real <code>O(n)</code> Gram-matrix identifiability and Linear CKA bounds in Mathlib, down to an 8.2 KiB freestanding zero-libc C23 library (<code>libplatonic_core</code>) achieving 32× memory and ~53× compute wins on packed 4-byte <code>B₈</code> transport—all <code>0 sorry</code>.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="hud2d"></canvas>
+    <div id="scrim"></div>
+    <div id="ttl" class="ov"><small id="ttlN">Scene 1 of 6</small><b id="ttlT">Alignment Is a Path</b></div>
+    <div id="chip" class="ov intuition">HoTT Intuition</div>
+    <div id="eq" class="ov"></div>
+    <div id="lean" class="ov"></div>
+    <div id="cap" class="ov" aria-live="polite"></div>
+    <button id="big" aria-label="Play the explainer"><span>▶</span></button>
+  </div>
+  <div id="bar">
+    <button id="play">▶ Play</button>
+    <span id="time">0:00 / 0:00</span>
+    <div id="scrub"><div id="ticks"></div><input id="seek" type="range" min="0" max="1000" value="0"></div>
+    <button id="cc" aria-pressed="true">Captions</button>
+    <button id="fs">Fullscreen</button>
+  </div>
+  <div id="chap"></div>
+  <audio id="au" src="narration.mp3" preload="auto"></audio>
+</div></main>
+
+<section id="ledger" class="band"><div class="wrap">
+  <h2>Proof Ledger · Three-Layer Zero-Sorry Stack</h2>
+  <p class="lede">Every theorem cited in the film is machine-checked in Lean 4.36.0 in <code>witt3rd/platonic-hott</code> with zero <code>sorry</code> and zero custom axioms, paired with the runnable C23 demo <code>examples/demo_prh.c</code>.</p>
+  <div class="cols" id="ledgerCols"></div>
+</div></section>
+
+<section id="gloss" class="band"><div class="wrap">
+  <h2>Glossary</h2>
+  <p class="lede">Plain-English guide to every HoTT, geometric, and bare-metal C23 concept visualized in the film.</p>
+  <dl id="terms"></dl>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <code>witt3rd/platonic-hott</code> · <code>docs/explainer/platonic-hott-v1/</code> · Runnable C23 demo: <code>examples/demo_prh.c</code> · Narration: ElevenLabs v4 Turbo (<code>Brian</code>) via <code>witt3rd/publishing</code> word-level cues · Three.js + custom GLSL shaders + planar wet-floor reflection.
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="vendor/stage.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+
+const { clamp, lerp, sstep, ease, easeOut, rng, makeCues } = window.PublishingStage;
+
+/* ==========================================================================
+ * 1. NARRATION METADATA (Injected by build_page.py from script.json)
+ * ========================================================================== */
+const NARRATION = {"voice":"elevenlabs/eleven-v4-turbo","sample_rate":24000,"duration":319.682,"scenes":[{"id":"s01_hook","text":"Inside a pretrained language model, dozens of attention heads compute the same underlying geometry from rotated coordinate frames. In Layer 16 of Pythia 1.4B, heads eight and nine have completely different raw coordinates\u2014yet their centered Linear CKA hits zero point eight nine. In Homotopy Type Theory, univalence turns that orthogonal symmetry into a genuine path: u a of e, connecting one head directly to another. And once alignment is a path, you no longer compute both heads: you compute the shape once, and transport the pose.","start":0.0,"speech":37.721,"duration":38.321,"words":[{"word":"Inside","start":0.06,"end":0.64},{"word":"a","start":0.64,"end":0.89},{"word":"pretrained","start":0.89,"end":1.24},{"word":"language","start":1.24,"end":1.62},{"word":"model,","start":1.62,"end":2.07},{"word":"dozens","start":2.44,"end":2.91},{"word":"of","start":2.91,"end":3.04},{"word":"attention","start":3.04,"end":3.49},{"word":"heads","start":3.49,"end":3.78},{"word":"compute","start":3.78,"end":4.17},{"word":"the","start":4.17,"end":4.42},{"word":"same","start":4.42,"end":4.76},{"word":"underlying","start":4.76,"end":5.83},{"word":"geometry","start":5.83,"end":6.5},{"word":"from","start":6.5,"end":6.83},{"word":"rotated","start":6.83,"end":7.27},{"word":"coordinate","start":7.27,"end":7.62},{"word":"frames.","start":7.62,"end":7.79},{"word":"In","start":8.41,"end":9.14},{"word":"Layer","start":9.14,"end":9.57},{"word":"16","start":9.61,"end":10.26},{"word":"of","start":10.26,"end":10.5},{"word":"Pythia","start":10.5,"end":10.79},{"word":"1.4B,","start":10.79,"end":11.17},{"word":"heads","start":11.59,"end":11.92},{"word":"eight","start":11.97,"end":12.19},{"word":"and","start":12.19,"end":12.8},{"word":"nine","start":12.8,"end":12.98},{"word":"have","start":12.98,"end":13.23},{"word":"completely","start":13.23,"end":13.83},{"word":"different","start":13.83,"end":14.65},{"word":"raw","start":14.65,"end":14.84},{"word":"coordinates\u2014yet","start":15.38,"end":16.6},{"word":"their","start":16.6,"end":16.8},{"word":"centered","start":16.8,"end":17.15},{"word":"Linear","start":17.15,"end":17.39},{"word":"CKA","start":17.43,"end":17.56},{"word":"hits","start":17.56,"end":17.68},{"word":"zero","start":17.73,"end":18.16},{"word":"point","start":18.16,"end":18.36},{"word":"eight","start":18.36,"end":18.56},{"word":"nine.","start":18.56,"end":18.95},{"word":"In","start":19.74,"end":19.93},{"word":"Homotopy","start":19.93,"end":20.4},{"word":"Type","start":20.4,"end":20.56},{"word":"Theory,","start":20.56,"end":21.28},{"word":"univalence","start":21.6,"end":22.41},{"word":"turns","start":22.41,"end":22.72},{"word":"that","start":22.72,"end":22.93},{"word":"orthogonal","start":22.93,"end":23.69},{"word":"symmetry","start":23.69,"end":24.23},{"word":"into","start":24.23,"end":24.45},{"word":"a","start":24.45,"end":24.67},{"word":"genuine","start":24.67,"end":25.16},{"word":"path:","start":25.16,"end":25.57},{"word":"u","start":26.08,"end":26.36},{"word":"a","start":26.36,"end":26.62},{"word":"of","start":26.62,"end":26.82},{"word":"e,","start":26.82,"end":27.17},{"word":"connecting","start":27.61,"end":28.27},{"word":"one","start":28.27,"end":28.42},{"word":"head","start":28.42,"end":28.68},{"word":"directly","start":28.68,"end":29.01},{"word":"to","start":29.01,"end":29.2},{"word":"another.","start":29.2,"end":29.74},{"word":"And","start":30.36,"end":30.56},{"word":"once","start":30.56,"end":30.77},{"word":"alignment","start":30.77,"end":31.33},{"word":"is","start":31.33,"end":31.46},{"word":"a","start":31.5,"end":31.87},{"word":"path,","start":31.87,"end":31.96},{"word":"you","start":32.19,"end":32.61},{"word":"no","start":32.61,"end":32.92},{"word":"longer","start":32.92,"end":33.33},{"word":"compute","start":33.33,"end":33.6},{"word":"both","start":33.6,"end":33.87},{"word":"heads:","start":33.87,"end":34.07},{"word":"you","start":34.57,"end":34.72},{"word":"compute","start":34.72,"end":35.09},{"word":"the","start":35.09,"end":35.3},{"word":"shape","start":35.3,"end":35.51},{"word":"once,","start":35.51,"end":36.07},{"word":"and","start":36.24,"end":36.47},{"word":"transport","start":36.47,"end":36.95},{"word":"the","start":36.95,"end":37.07},{"word":"pose.","start":37.07,"end":37.54}]},{"id":"s02_stack","text":"PlatonicHoTT builds this bridge end-to-end in Lean 4 with zero sorries and zero custom axioms. At the center sits PlatonicHoTT on HoTTLean and SetModel: twenty-seven jointly sound axioms uniting univalence, set quotients for ShapeSpace, Poly-backed W-types for hierarchical scene trees, and polynomial-view scene coherence. Beside it sits PlatonicAnalytic over real Euclidean space, proving Gram-matrix identifiability\u2014identical Gram matrices if and only if aligned by an orthogonal matrix Q in O of n\u2014plus exact zero-to-one bounds for Linear CKA. And at the bare-metal base sits PlatonicCore: an Init-only algebra dual-kernel checked by nano-lean that compiles to a nine-kilobyte freestanding C23 library with zero libc dependencies.","start":38.321,"speech":53.891,"duration":54.491,"words":[{"word":"PlatonicHoTT","start":38.381,"end":39.231},{"word":"builds","start":39.231,"end":39.601},{"word":"this","start":39.601,"end":39.801},{"word":"bridge","start":39.861,"end":40.171},{"word":"end-to-end","start":40.241,"end":40.611},{"word":"in","start":40.611,"end":40.831},{"word":"Lean","start":40.831,"end":41.041},{"word":"4","start":41.041,"end":41.611},{"word":"with","start":41.611,"end":42.021},{"word":"zero","start":42.261,"end":42.931},{"word":"sorries","start":42.931,"end":43.441},{"word":"and","start":43.511,"end":43.751},{"word":"zero","start":43.751,"end":44.311},{"word":"custom","start":44.311,"end":44.681},{"word":"axioms.","start":44.681,"end":45.001},{"word":"At","start":45.591,"end":45.721},{"word":"the","start":45.721,"end":45.961},{"word":"center","start":45.961,"end":46.571},{"word":"sits","start":46.571,"end":46.761},{"word":"PlatonicHoTT","start":46.761,"end":47.161},{"word":"on","start":47.161,"end":47.441},{"word":"HoTTLean","start":47.511,"end":47.951},{"word":"and","start":47.951,"end":48.401},{"word":"SetModel:","start":48.451,"end":49.191},{"word":"twenty-seven","start":49.761,"end":50.591},{"word":"jointly","start":50.591,"end":51.051},{"word":"sound","start":51.051,"end":51.321},{"word":"axioms","start":51.321,"end":51.631},{"word":"uniting","start":51.631,"end":51.991},{"word":"univalence,","start":52.041,"end":53.281},{"word":"set","start":53.631,"end":53.931},{"word":"quotients","start":53.981,"end":54.461},{"word":"for","start":54.461,"end":54.901},{"word":"ShapeSpace,","start":54.941,"end":55.291},{"word":"Poly-backed","start":55.731,"end":56.301},{"word":"W-types","start":56.301,"end":56.751},{"word":"for","start":56.751,"end":57.091},{"word":"hierarchical","start":57.091,"end":57.811},{"word":"scene","start":57.811,"end":58.301},{"word":"trees,","start":58.301,"end":58.661},{"word":"and","start":59.051,"end":59.211},{"word":"polynomial-view","start":59.211,"end":60.551},{"word":"scene","start":60.551,"end":60.701},{"word":"coherence.","start":60.701,"end":61.151},{"word":"Beside","start":61.761,"end":62.321},{"word":"it","start":62.321,"end":62.671},{"word":"sits","start":62.671,"end":62.831},{"word":"PlatonicAnalytic","start":62.831,"end":63.841},{"word":"over","start":63.891,"end":64.371},{"word":"real","start":64.371,"end":64.651},{"word":"Euclidean","start":64.651,"end":65.081},{"word":"space,","start":65.081,"end":65.461},{"word":"proving","start":65.861,"end":66.241},{"word":"Gram-matrix","start":66.241,"end":66.741},{"word":"identifiability\u2014identical","start":66.741,"end":68.011},{"word":"Gram","start":68.531,"end":68.731},{"word":"matrices","start":68.731,"end":70.161},{"word":"if","start":70.251,"end":70.561},{"word":"and","start":70.621,"end":70.811},{"word":"only","start":70.811,"end":71.461},{"word":"if","start":71.551,"end":71.691},{"word":"aligned","start":71.691,"end":71.971},{"word":"by","start":71.971,"end":72.231},{"word":"an","start":72.231,"end":72.411},{"word":"orthogonal","start":72.411,"end":73.311},{"word":"matrix","start":73.351,"end":73.761},{"word":"Q","start":73.761,"end":73.961},{"word":"in","start":73.961,"end":74.211},{"word":"O","start":74.211,"end":74.581},{"word":"of","start":74.851,"end":74.961},{"word":"n\u2014plus","start":75.061,"end":75.271},{"word":"exact","start":75.271,"end":75.801},{"word":"zero-to-one","start":75.801,"end":76.661},{"word":"bounds","start":76.661,"end":77.071},{"word":"for","start":77.071,"end":77.241},{"word":"Linear","start":77.241,"end":77.841},{"word":"CKA.","start":77.841,"end":78.281},{"word":"And","start":78.891,"end":79.121},{"word":"at","start":79.121,"end":79.861},{"word":"the","start":79.861,"end":80.241},{"word":"bare-metal","start":80.301,"end":80.621},{"word":"base","start":80.621,"end":80.791},{"word":"sits","start":80.791,"end":81.131},{"word":"PlatonicCore:","start":81.181,"end":81.581},{"word":"an","start":82.091,"end":82.541},{"word":"Init-only","start":82.541,"end":82.931},{"word":"algebra","start":82.931,"end":83.551},{"word":"dual-kernel","start":83.551,"end":83.981},{"word":"checked","start":83.981,"end":84.431},{"word":"by","start":84.431,"end":84.691},{"word":"nano-lean","start":84.761,"end":85.701},{"word":"that","start":85.951,"end":86.061},{"word":"compiles","start":86.061,"end":86.621},{"word":"to","start":86.621,"end":86.921},{"word":"a","start":86.921,"end":87.241},{"word":"nine-kilobyte","start":87.241,"end":88.101},{"word":"freestanding","start":88.101,"end":88.931},{"word":"C23","start":88.931,"end":89.151},{"word":"library","start":89.151,"end":89.921},{"word":"with","start":90.201,"end":90.471},{"word":"zero","start":90.471,"end":91.151},{"word":"libc","start":91.151,"end":91.391},{"word":"dependencies.","start":91.391,"end":91.961}]},{"id":"s03_fold","text":"How does a synthetic path speed up an off-the-shelf transformer? First, we rank every candidate head pair globally across all layers by the exact residual-stream perturbation induced by folding head j into a surviving representative head i. Unlike scale-invariant CKA, which piles drops into sensitive early layers, this output-weighted transport residual finds the true low-error orbits across the whole network. Next, we fold each orthogonal Procrustes map Q statically into the output projection matrix W dense\u2014and physically slice the redundant head out of query-key-value and out of the KV cache. Zero runtime pose overhead. Real matrix rows and real KV-cache slabs disappear.","start":92.811,"speech":46.838,"duration":47.438,"words":[{"word":"How","start":92.871,"end":93.211},{"word":"does","start":93.211,"end":93.621},{"word":"a","start":93.621,"end":93.941},{"word":"synthetic","start":93.981,"end":94.341},{"word":"path","start":94.341,"end":94.531},{"word":"speed","start":94.531,"end":94.791},{"word":"up","start":94.791,"end":94.981},{"word":"an","start":94.981,"end":95.201},{"word":"off-the-shelf","start":95.201,"end":95.571},{"word":"transformer?","start":95.571,"end":96.241},{"word":"First,","start":96.801,"end":97.391},{"word":"we","start":97.501,"end":97.671},{"word":"rank","start":97.671,"end":97.971},{"word":"every","start":98.041,"end":98.361},{"word":"candidate","start":98.401,"end":98.841},{"word":"head","start":98.841,"end":99.141},{"word":"pair","start":99.141,"end":99.411},{"word":"globally","start":99.411,"end":100.041},{"word":"across","start":100.041,"end":100.501},{"word":"all","start":100.591,"end":100.831},{"word":"layers","start":100.831,"end":101.121},{"word":"by","start":101.121,"end":101.341},{"word":"the","start":101.591,"end":101.771},{"word":"exact","start":101.771,"end":102.321},{"word":"residual-stream","start":102.321,"end":103.061},{"word":"perturbation","start":103.061,"end":104.101},{"word":"induced","start":104.361,"end":104.781},{"word":"by","start":104.821,"end":105.021},{"word":"folding","start":105.021,"end":105.361},{"word":"head","start":105.361,"end":105.561},{"word":"j","start":105.561,"end":106.051},{"word":"into","start":106.051,"end":106.451},{"word":"a","start":106.451,"end":106.611},{"word":"surviving","start":106.611,"end":107.131},{"word":"representative","start":107.131,"end":107.641},{"word":"head","start":107.641,"end":107.911},{"word":"i.","start":107.961,"end":108.301},{"word":"Unlike","start":108.971,"end":109.501},{"word":"scale-invariant","start":109.501,"end":110.461},{"word":"CKA,","start":110.461,"end":111.101},{"word":"which","start":111.351,"end":111.521},{"word":"piles","start":111.521,"end":111.931},{"word":"drops","start":111.931,"end":112.221},{"word":"into","start":112.221,"end":112.621},{"word":"sensitive","start":112.621,"end":113.041},{"word":"early","start":113.041,"end":113.521},{"word":"layers,","start":113.521,"end":113.751},{"word":"this","start":114.261,"end":114.501},{"word":"output-weighted","start":114.571,"end":115.351},{"word":"transport","start":115.351,"end":115.771},{"word":"residual","start":115.771,"end":116.311},{"word":"finds","start":116.311,"end":116.621},{"word":"the","start":116.621,"end":116.921},{"word":"true","start":116.921,"end":117.061},{"word":"low-error","start":117.061,"end":118.071},{"word":"orbits","start":118.071,"end":118.591},{"word":"across","start":118.591,"end":118.881},{"word":"the","start":118.881,"end":119.111},{"word":"whole","start":119.111,"end":119.461},{"word":"network.","start":119.461,"end":119.671},{"word":"Next,","start":120.321,"end":120.741},{"word":"we","start":120.741,"end":121.071},{"word":"fold","start":121.071,"end":121.341},{"word":"each","start":121.401,"end":121.711},{"word":"orthogonal","start":121.711,"end":122.421},{"word":"Procrustes","start":122.421,"end":123.301},{"word":"map","start":123.341,"end":123.801},{"word":"Q","start":123.851,"end":124.041},{"word":"statically","start":124.041,"end":125.001},{"word":"into","start":125.001,"end":125.211},{"word":"the","start":125.261,"end":125.411},{"word":"output","start":125.451,"end":125.761},{"word":"projection","start":125.761,"end":126.461},{"word":"matrix","start":126.461,"end":127.171},{"word":"W","start":127.171,"end":127.371},{"word":"dense\u2014and","start":127.601,"end":127.761},{"word":"physically","start":127.821,"end":128.401},{"word":"slice","start":128.401,"end":128.731},{"word":"the","start":128.731,"end":129.041},{"word":"redundant","start":129.041,"end":129.701},{"word":"head","start":129.701,"end":130.061},{"word":"out","start":130.061,"end":130.331},{"word":"of","start":130.371,"end":130.711},{"word":"query-key-value","start":130.711,"end":131.361},{"word":"and","start":131.661,"end":131.831},{"word":"out","start":131.831,"end":132.211},{"word":"of","start":132.211,"end":132.421},{"word":"the","start":132.421,"end":132.611},{"word":"KV","start":132.611,"end":132.841},{"word":"cache.","start":132.841,"end":133.031},{"word":"Zero","start":133.551,"end":134.361},{"word":"runtime","start":134.361,"end":134.671},{"word":"pose","start":134.671,"end":134.881},{"word":"overhead.","start":134.881,"end":135.391},{"word":"Real","start":135.901,"end":136.371},{"word":"matrix","start":136.371,"end":137.111},{"word":"rows","start":137.111,"end":137.601},{"word":"and","start":137.601,"end":137.981},{"word":"real","start":137.981,"end":138.371},{"word":"KV-cache","start":138.371,"end":138.761},{"word":"slabs","start":138.761,"end":139.111},{"word":"disappear.","start":139.111,"end":139.441}]},{"id":"s04_scale","text":"We ran this identical zero-training rewrite across three Pythia scales on an NVIDIA GB10: 410 million, 1.4 billion, and 2.8 billion parameters. At 37.5 percent of attention heads and KV cache removed, batch-16 decode throughput climbs monotonically with scale: plus 25.4 percent on 410M, plus 30.0 percent on 1.4B, and plus 33.1 percent on 2.8B\u2014saving 600 megabytes of physical KV cache. On Pythia 2.8B at 31.25 percent removed\u2014320 of 1,024 heads gone with zero training\u2014decode jumps 26.3 percent at only plus zero point six four perplexity and two point seven times lower KL divergence than matched head pruning. Across all fifteen cross-scale operating points, orthogonal transport beats naive pruning every single time.","start":140.249,"speech":63.086,"duration":63.686,"words":[{"word":"We","start":140.349,"end":140.939},{"word":"ran","start":140.939,"end":141.189},{"word":"this","start":141.189,"end":141.459},{"word":"identical","start":141.459,"end":142.119},{"word":"zero-training","start":142.119,"end":142.919},{"word":"rewrite","start":142.989,"end":143.469},{"word":"across","start":143.469,"end":143.769},{"word":"three","start":143.829,"end":144.009},{"word":"Pythia","start":144.009,"end":144.299},{"word":"scales","start":144.299,"end":144.739},{"word":"on","start":144.829,"end":145.289},{"word":"an","start":145.289,"end":145.679},{"word":"NVIDIA","start":145.679,"end":146.119},{"word":"GB10:","start":146.119,"end":146.439},{"word":"410","start":146.969,"end":147.499},{"word":"million,","start":147.499,"end":148.199},{"word":"1.4","start":148.519,"end":148.999},{"word":"billion,","start":148.999,"end":149.739},{"word":"and","start":150.049,"end":150.239},{"word":"2.8","start":150.239,"end":150.779},{"word":"billion","start":150.829,"end":151.019},{"word":"parameters.","start":151.019,"end":151.979},{"word":"At","start":152.519,"end":152.709},{"word":"37.5","start":152.749,"end":153.389},{"word":"percent","start":153.389,"end":153.979},{"word":"of","start":154.019,"end":154.469},{"word":"attention","start":154.469,"end":155.109},{"word":"heads","start":155.109,"end":155.319},{"word":"and","start":155.319,"end":155.519},{"word":"KV","start":155.519,"end":155.689},{"word":"cache","start":155.689,"end":155.999},{"word":"removed,","start":155.999,"end":156.569},{"word":"batch-16","start":157.069,"end":157.679},{"word":"decode","start":157.679,"end":158.219},{"word":"throughput","start":158.219,"end":158.749},{"word":"climbs","start":158.749,"end":158.969},{"word":"monotonically","start":159.009,"end":159.789},{"word":"with","start":159.789,"end":160.509},{"word":"scale:","start":160.509,"end":160.849},{"word":"plus","start":161.459,"end":161.699},{"word":"25.4","start":161.699,"end":162.909},{"word":"percent","start":162.909,"end":163.369},{"word":"on","start":163.429,"end":164.099},{"word":"410M,","start":164.099,"end":164.689},{"word":"plus","start":165.209,"end":165.509},{"word":"30.0","start":165.549,"end":166.479},{"word":"percent","start":166.479,"end":166.939},{"word":"on","start":167.009,"end":167.469},{"word":"1.4B,","start":167.469,"end":168.379},{"word":"and","start":168.789,"end":169.239},{"word":"plus","start":169.239,"end":169.809},{"word":"33.1","start":169.849,"end":170.849},{"word":"percent","start":170.969,"end":171.329},{"word":"on","start":171.329,"end":171.579},{"word":"2.8B\u2014saving","start":171.579,"end":172.159},{"word":"600","start":172.569,"end":173.389},{"word":"megabytes","start":173.389,"end":174.219},{"word":"of","start":174.219,"end":174.449},{"word":"physical","start":174.449,"end":175.269},{"word":"KV","start":175.269,"end":175.529},{"word":"cache.","start":175.529,"end":175.729},{"word":"On","start":176.329,"end":176.509},{"word":"Pythia","start":176.509,"end":176.949},{"word":"2.8B","start":176.999,"end":177.219},{"word":"at","start":177.219,"end":177.639},{"word":"31.25","start":177.639,"end":178.149},{"word":"percent","start":178.199,"end":178.429},{"word":"removed\u2014320","start":178.429,"end":178.949},{"word":"of","start":178.949,"end":179.189},{"word":"1,024","start":179.189,"end":179.689},{"word":"heads","start":179.689,"end":180.019},{"word":"gone","start":180.019,"end":180.519},{"word":"with","start":180.999,"end":181.629},{"word":"zero","start":181.629,"end":182.139},{"word":"training\u2014decode","start":182.139,"end":183.099},{"word":"jumps","start":183.099,"end":183.339},{"word":"26.3","start":183.339,"end":184.999},{"word":"percent","start":185.389,"end":186.059},{"word":"at","start":186.059,"end":186.419},{"word":"only","start":186.459,"end":187.099},{"word":"plus","start":187.099,"end":187.599},{"word":"zero","start":187.599,"end":188.059},{"word":"point","start":188.359,"end":188.889},{"word":"six","start":188.889,"end":189.179},{"word":"four","start":189.179,"end":189.599},{"word":"perplexity","start":189.599,"end":190.209},{"word":"and","start":190.209,"end":190.419},{"word":"two","start":190.419,"end":190.579},{"word":"point","start":190.579,"end":190.779},{"word":"seven","start":190.779,"end":191.489},{"word":"times","start":191.549,"end":191.999},{"word":"lower","start":191.999,"end":192.989},{"word":"KL","start":192.989,"end":193.399},{"word":"divergence","start":193.439,"end":194.129},{"word":"than","start":194.129,"end":194.399},{"word":"matched","start":194.599,"end":195.089},{"word":"head","start":195.089,"end":195.329},{"word":"pruning.","start":195.329,"end":195.709},{"word":"Across","start":196.279,"end":196.699},{"word":"all","start":196.749,"end":197.019},{"word":"fifteen","start":197.019,"end":197.279},{"word":"cross-scale","start":197.319,"end":197.989},{"word":"operating","start":197.989,"end":198.769},{"word":"points,","start":198.769,"end":199.139},{"word":"orthogonal","start":199.479,"end":200.139},{"word":"transport","start":200.139,"end":200.509},{"word":"beats","start":200.549,"end":200.819},{"word":"naive","start":200.819,"end":201.099},{"word":"pruning","start":201.099,"end":201.569},{"word":"every","start":201.619,"end":202.039},{"word":"single","start":202.139,"end":202.829},{"word":"time.","start":202.829,"end":203.159}]},{"id":"s05_recover_compound","text":"To push past the zero-shot frontier, we freeze the smaller skeleton and run just 200 steps of teacher-student KL distillation on the surviving attention weights\u2014zero added parameters, under three minutes on a single GPU. On Pythia 2.8B with 37.5 percent of heads removed, WikiText-2 perplexity drops from 57.8 down to 25.9\u2014within 1.84 points of the unmodified 24.1 baseline\u2014while keeping the full 31.6 percent speedup and 37.5 percent KV reduction. Then we layer our freestanding nine-kilobyte C23 B8 kernel directly onto a 128-dimensional residual slice of the recovered 1.4B model. Sixty-four bytes of packed pose tags\u2014512 times smaller than a dense orthogonal matrix, verified bit-exact against GPU decode\u2014compose cleanly with zero quality cliff, holding WikiText-2 perplexity at 29.95 where pruning the same slice collapses to 70.72.","start":203.935,"speech":70.348,"duration":70.948,"words":[{"word":"To","start":204.025,"end":204.155},{"word":"push","start":204.155,"end":204.455},{"word":"past","start":204.455,"end":204.815},{"word":"the","start":204.815,"end":205.005},{"word":"zero-shot","start":205.005,"end":205.575},{"word":"frontier,","start":205.575,"end":206.245},{"word":"we","start":206.685,"end":206.945},{"word":"freeze","start":206.945,"end":207.255},{"word":"the","start":207.255,"end":207.465},{"word":"smaller","start":207.465,"end":207.885},{"word":"skeleton","start":207.885,"end":208.465},{"word":"and","start":208.545,"end":208.735},{"word":"run","start":208.735,"end":208.965},{"word":"just","start":208.965,"end":209.175},{"word":"200","start":209.245,"end":209.925},{"word":"steps","start":209.925,"end":210.135},{"word":"of","start":210.135,"end":210.365},{"word":"teacher-student","start":210.435,"end":210.885},{"word":"KL","start":210.885,"end":211.235},{"word":"distillation","start":211.275,"end":211.885},{"word":"on","start":211.885,"end":212.265},{"word":"the","start":212.265,"end":212.475},{"word":"surviving","start":212.785,"end":213.195},{"word":"attention","start":213.195,"end":213.625},{"word":"weights\u2014zero","start":213.625,"end":214.175},{"word":"added","start":214.175,"end":214.345},{"word":"parameters,","start":214.775,"end":216.175},{"word":"under","start":216.605,"end":216.905},{"word":"three","start":216.905,"end":217.005},{"word":"minutes","start":217.005,"end":217.615},{"word":"on","start":217.615,"end":217.855},{"word":"a","start":217.855,"end":218.065},{"word":"single","start":218.065,"end":218.395},{"word":"GPU.","start":218.395,"end":218.795},{"word":"On","start":219.405,"end":219.575},{"word":"Pythia","start":219.575,"end":220.035},{"word":"2.8B","start":220.035,"end":220.265},{"word":"with","start":220.265,"end":221.145},{"word":"37.5","start":221.205,"end":222.105},{"word":"percent","start":222.105,"end":222.595},{"word":"of","start":222.595,"end":222.975},{"word":"heads","start":222.975,"end":223.195},{"word":"removed,","start":223.195,"end":223.755},{"word":"WikiText-2","start":224.255,"end":225.135},{"word":"perplexity","start":225.135,"end":226.215},{"word":"drops","start":226.215,"end":226.435},{"word":"from","start":226.435,"end":226.635},{"word":"57.8","start":226.635,"end":227.615},{"word":"down","start":227.955,"end":228.285},{"word":"to","start":228.285,"end":228.855},{"word":"25.9\u2014within","start":228.855,"end":229.465},{"word":"1.84","start":229.805,"end":230.905},{"word":"points","start":230.905,"end":231.165},{"word":"of","start":231.165,"end":231.425},{"word":"the","start":231.465,"end":231.895},{"word":"unmodified","start":231.935,"end":232.735},{"word":"24.1","start":232.735,"end":233.575},{"word":"baseline\u2014while","start":233.575,"end":234.595},{"word":"keeping","start":234.935,"end":235.085},{"word":"the","start":235.155,"end":235.345},{"word":"full","start":235.345,"end":235.545},{"word":"31.6","start":235.545,"end":236.775},{"word":"percent","start":236.775,"end":237.305},{"word":"speedup","start":237.305,"end":237.795},{"word":"and","start":237.845,"end":238.175},{"word":"37.5","start":238.625,"end":239.475},{"word":"percent","start":239.475,"end":239.975},{"word":"KV","start":239.975,"end":240.395},{"word":"reduction.","start":240.435,"end":241.335},{"word":"Then","start":241.905,"end":242.645},{"word":"we","start":242.645,"end":242.875},{"word":"layer","start":242.875,"end":243.195},{"word":"our","start":243.195,"end":243.965},{"word":"freestanding","start":243.965,"end":244.485},{"word":"nine-kilobyte","start":244.485,"end":245.695},{"word":"C23","start":245.695,"end":245.905},{"word":"B8","start":245.945,"end":246.435},{"word":"kernel","start":246.705,"end":247.075},{"word":"directly","start":247.075,"end":247.865},{"word":"onto","start":247.865,"end":248.395},{"word":"a","start":248.395,"end":248.915},{"word":"128-dimensional","start":248.915,"end":249.495},{"word":"residual","start":249.495,"end":249.945},{"word":"slice","start":249.945,"end":250.155},{"word":"of","start":250.155,"end":250.575},{"word":"the","start":250.875,"end":251.255},{"word":"recovered","start":251.255,"end":251.915},{"word":"1.4B","start":251.915,"end":252.155},{"word":"model.","start":252.155,"end":252.935},{"word":"Sixty-four","start":253.415,"end":254.145},{"word":"bytes","start":254.145,"end":254.595},{"word":"of","start":254.645,"end":254.975},{"word":"packed","start":254.975,"end":255.275},{"word":"pose","start":255.275,"end":255.565},{"word":"tags\u2014512","start":255.565,"end":255.735},{"word":"times","start":256.085,"end":256.765},{"word":"smaller","start":256.765,"end":257.095},{"word":"than","start":257.095,"end":257.535},{"word":"a","start":257.535,"end":258.205},{"word":"dense","start":258.205,"end":258.475},{"word":"orthogonal","start":258.475,"end":259.425},{"word":"matrix,","start":259.425,"end":259.595},{"word":"verified","start":260.075,"end":260.805},{"word":"bit-exact","start":260.805,"end":261.405},{"word":"against","start":261.405,"end":261.815},{"word":"GPU","start":261.815,"end":262.025},{"word":"decode\u2014compose","start":262.025,"end":263.225},{"word":"cleanly","start":263.335,"end":263.845},{"word":"with","start":263.845,"end":263.955},{"word":"zero","start":263.955,"end":264.895},{"word":"quality","start":264.895,"end":265.365},{"word":"cliff,","start":265.365,"end":265.655},{"word":"holding","start":266.165,"end":266.855},{"word":"WikiText-2","start":266.855,"end":267.435},{"word":"perplexity","start":267.435,"end":268.195},{"word":"at","start":268.375,"end":268.515},{"word":"29.95","start":268.515,"end":270.215},{"word":"where","start":270.565,"end":270.745},{"word":"pruning","start":270.745,"end":271.685},{"word":"the","start":271.685,"end":271.995},{"word":"same","start":271.995,"end":272.315},{"word":"slice","start":272.315,"end":272.555},{"word":"collapses","start":272.555,"end":273.195},{"word":"to","start":273.195,"end":273.395},{"word":"70.72.","start":273.395,"end":274.085}]},{"id":"s06_positioning","text":"Let us stay clear about what is and is not claimed. This does not make quadratic attention linear, and after 200-step KL distillation, folded and pruned versions of the same transport-selected skeleton converge to similar recovered perplexity\u2014while zero-shot orthogonal folding stays decisively ahead whenever no post-hoc training is run. What is new is the complete verified pipeline: machine-checked univalence, ShapeSpace quotients, Gram identifiability, and a freestanding zero-libc C23 library turning directly into measured, cross-scale decode speedups and physical KV-cache savings on standard pretrained transformers.","start":274.882,"speech":44.199,"duration":44.799,"words":[{"word":"Let","start":274.952,"end":275.122},{"word":"us","start":275.122,"end":275.362},{"word":"stay","start":275.362,"end":275.552},{"word":"clear","start":275.552,"end":275.702},{"word":"about","start":275.702,"end":276.192},{"word":"what","start":276.192,"end":276.422},{"word":"is","start":276.482,"end":276.982},{"word":"and","start":277.072,"end":277.342},{"word":"is","start":277.342,"end":277.662},{"word":"not","start":277.702,"end":277.972},{"word":"claimed.","start":277.972,"end":278.142},{"word":"This","start":278.682,"end":278.862},{"word":"does","start":278.862,"end":279.052},{"word":"not","start":279.052,"end":279.412},{"word":"make","start":279.412,"end":279.682},{"word":"quadratic","start":279.682,"end":280.192},{"word":"attention","start":280.192,"end":280.572},{"word":"linear,","start":280.572,"end":281.142},{"word":"and","start":281.572,"end":281.832},{"word":"after","start":281.832,"end":282.012},{"word":"200-step","start":282.012,"end":282.652},{"word":"KL","start":282.652,"end":282.852},{"word":"distillation,","start":282.902,"end":284.122},{"word":"folded","start":284.472,"end":284.972},{"word":"and","start":284.972,"end":285.192},{"word":"pruned","start":285.192,"end":285.562},{"word":"versions","start":285.562,"end":286.022},{"word":"of","start":286.022,"end":286.352},{"word":"the","start":286.352,"end":286.642},{"word":"same","start":286.642,"end":287.042},{"word":"transport-selected","start":287.042,"end":287.582},{"word":"skeleton","start":287.582,"end":287.862},{"word":"converge","start":287.862,"end":288.172},{"word":"to","start":288.172,"end":288.422},{"word":"similar","start":288.692,"end":289.242},{"word":"recovered","start":289.242,"end":290.062},{"word":"perplexity\u2014while","start":290.062,"end":291.512},{"word":"zero-shot","start":291.562,"end":292.612},{"word":"orthogonal","start":292.612,"end":293.352},{"word":"folding","start":293.352,"end":293.862},{"word":"stays","start":293.862,"end":294.002},{"word":"decisively","start":294.002,"end":294.862},{"word":"ahead","start":294.862,"end":295.502},{"word":"whenever","start":295.732,"end":296.402},{"word":"no","start":296.402,"end":296.662},{"word":"post-hoc","start":296.662,"end":296.912},{"word":"training","start":296.912,"end":297.372},{"word":"is","start":297.372,"end":297.612},{"word":"run.","start":297.612,"end":297.732},{"word":"What","start":298.312,"end":298.692},{"word":"is","start":298.692,"end":299.122},{"word":"new","start":299.122,"end":299.302},{"word":"is","start":299.302,"end":299.432},{"word":"the","start":299.432,"end":299.642},{"word":"complete","start":299.642,"end":299.962},{"word":"verified","start":299.962,"end":300.542},{"word":"pipeline:","start":300.542,"end":301.112},{"word":"machine-checked","start":301.692,"end":302.392},{"word":"univalence,","start":302.392,"end":303.232},{"word":"ShapeSpace","start":303.572,"end":304.242},{"word":"quotients,","start":304.242,"end":304.862},{"word":"Gram","start":305.232,"end":305.542},{"word":"identifiability,","start":305.542,"end":306.642},{"word":"and","start":307.032,"end":307.332},{"word":"a","start":307.332,"end":307.632},{"word":"freestanding","start":307.632,"end":308.482},{"word":"zero-libc","start":308.482,"end":309.112},{"word":"C23","start":309.112,"end":309.452},{"word":"library","start":309.452,"end":310.172},{"word":"turning","start":310.172,"end":310.512},{"word":"directly","start":310.792,"end":311.492},{"word":"into","start":311.492,"end":311.842},{"word":"measured,","start":311.842,"end":312.502},{"word":"cross-scale","start":312.782,"end":313.202},{"word":"decode","start":313.202,"end":313.692},{"word":"speedups","start":313.692,"end":314.062},{"word":"and","start":314.062,"end":314.532},{"word":"physical","start":314.722,"end":315.542},{"word":"KV-cache","start":315.582,"end":316.022},{"word":"savings","start":316.022,"end":316.892},{"word":"on","start":316.942,"end":317.222},{"word":"standard","start":317.222,"end":317.602},{"word":"pretrained","start":317.602,"end":318.152},{"word":"transformers.","start":318.152,"end":318.862}]}],"tts_model":"elevenlabs/eleven-v4-turbo","tts_voice":"Brian"};
+const { cue: rawCue, scene: getSceneMeta } = makeCues(NARRATION);
+const DUR = Number(NARRATION.duration || 320);
+
+function cueAt(phrase, sceneId, fallbackFrac = 0.5) {
+  const sc = getSceneMeta(sceneId);
+  try {
+    return rawCue(phrase, sceneId);
+  } catch (e) {
+    console.warn(`[cue fallback] "${phrase}" in ${sceneId}:`, e.message);
+    return lerp(sc.start, sc.start + sc.duration, fallbackFrac);
+  }
+}
+
+function buildCaptions(scMeta) {
+  const words = scMeta.words || [];
+  if (!words.length) return [];
+  const caps = [];
+  let cur = [], t0 = words[0].start;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!cur.length) t0 = w.start;
+    cur.push(w.word);
+    const endsSentence = /[.!?]$/.test(w.word);
+    const tooLong = cur.length >= 16;
+    if (endsSentence || tooLong || i === words.length - 1) {
+      caps.push([t0, w.end + 0.18, cur.join(' ')]);
+      cur = [];
+    }
+  }
+  return caps;
+}
+
+/* ==========================================================================
+ * 2. SCENE METADATA, WORD-CUED EQUATIONS, LEDGER & GLOSSARY
+ * ========================================================================== */
+const SCENE_DEFS = [
+  {
+    id: 's01_hook', eyebrow: 'Scene 1 of 6', title: 'Symmetry Inside a Transformer',
+    status: 'intuition', statusLabel: 'Pythia-1.4B L16',
+    lean: 'ua_of_equiv_sec  ·  transportProbe_ua_beta',
+    file: 'PlatonicHoTT/Theory.lean · experiments/pythia_1_4b/instrument.py',
+    ledgerText: 'Attention heads h08 and h09 in Layer 16 of Pythia-1.4B share centered Linear CKA = 0.89 across rotated frames; univalence turns that orthogonal equivalence into an executable path ua(e) : f = g.',
+    eq: [
+      { tex: '\\mathrm{CKA}(h_{08}, h_{09}) = 0.8872 \\quad (\\text{Pythia-1.4B L16})', phrase: 'zero point eight', fb: 0.24, cls: '' },
+      { tex: 'e : P \\simeq P \\;\\xmapsto{\\;\\mathsf{ua}\\;}\\; \\mathsf{ua}(e) : f = g', phrase: 'genuine path', fb: 0.56, cls: 'm' },
+      { tex: '\\text{Compute shape once} \\;\\longrightarrow\\; \\text{transport pose}', phrase: 'transport the pose', fb: 0.82, cls: '' },
+    ],
+    terms: [
+      { phrase: 'zero point eight', fb: 0.24, title: 'Head-Orbit Symmetry', body: 'Heads h08 and h09 in Layer 16 of Pythia-1.4B have distinct coordinates yet 0.89 centered Linear CKA (4.1x above layer mean).' },
+      { phrase: 'genuine path', fb: 0.56, title: 'Univalent Transport', body: 'Univalence identifies orthogonal equivalence with equality, licensing transport instead of recomputation.' },
+    ],
+  },
+  {
+    id: 's02_stack', eyebrow: 'Scene 2 of 6', title: 'The Verified 27-Axiom Stack',
+    status: 'proved', statusLabel: '0 Sorry · Dual-Kernel',
+    lean: 'hott0WSetModelInterp_wf_all  ·  gram_identifiability  ·  dotFinI64_signedPerm_invariant',
+    file: 'PlatonicHoTT/ · PlatonicAnalytic/ · PlatonicCore/ (9.0 KiB zero-libc C23)',
+    ledgerText: 'Three machine-checked Lean 4.36.0 libraries with zero sorry and zero custom axioms: 27-axiom SetModel (HoTTLean + Poly), Mathlib O(n) Gram identifiability + CKA bounds, and 9.0 KiB freestanding C23.',
+    eq: [
+      { tex: '\\mathtt{PlatonicHoTT}:\\; 27\\text{ axioms}\\;(\\mathsf{Trunc},\\mathsf{SetQuot},W,\\mathsf{PolyView})', phrase: 'jointly sound', fb: 0.24, cls: 'm' },
+      { tex: 'G_f = G_g \\iff \\exists Q \\in O(n),\\; g = Q \\circ f \\quad (0 \\le \\mathrm{CKA} \\le 1)', phrase: 'Gram matrices', fb: 0.56, cls: '' },
+      { tex: '\\mathtt{PlatonicCore} \\xrightarrow{\\mathtt{nl\\text{-}fast}} \\mathtt{libplatonic\\_core.so}\\;(9.0\\text{ KiB})', phrase: 'freestanding', fb: 0.82, cls: '' },
+    ],
+    terms: [
+      { phrase: 'jointly sound', fb: 0.24, title: '27-Axiom SetModel', body: 'Jointly sound interpretation of HoTT0, S1, Trunc, SetQuot (ShapeSpace), and Poly-backed W-types in SetModel.uHomSeq.' },
+      { phrase: 'freestanding', fb: 0.82, title: 'Freestanding Zero-Libc C23', body: 'PlatonicCore imports Init only, dual-kernel verified by nano-lean (nl-fast), compiling to a 9.0 KiB shared library with nm -D -u empty.' },
+    ],
+  },
+  {
+    id: 's03_fold', eyebrow: 'Scene 3 of 6', title: 'Static Weight Fold & Physical Slicing',
+    status: 'proved', statusLabel: 'Zero Runtime Pose',
+    lean: 'linearProbe_transport_eq  ·  global_cka_fold.py (--rank residual)',
+    file: 'PlatonicAnalytic/Orthogonal.lean · experiments/pythia_1_4b/global_cka_fold.py',
+    ledgerText: 'Global output-weighted transport-residual ranking selects low-error head orbits across all layers, folds Procrustes Q statically into W_dense/b_dense, and physically slices redundant QKV rows and KV cache.',
+    eq: [
+      { tex: '\\mathrm{err}(l,i,j) = \\frac{\\|(h_j - \\mathrm{transport}(h_i, Q))\\,W_j^\\top\\|_F}{\\|\\mathrm{attn\\_out}_l\\|_F}', phrase: 'perturbation', fb: 0.22, cls: '' },
+      { tex: 'W_{\\text{dense},i} \\leftarrow W_{\\text{dense},i} + W_{\\text{dense},j}(sQ)^\\top', phrase: 'statically into', fb: 0.62, cls: 'm' },
+      { tex: '\\text{Slice } QKV \\text{ rows} \\;\\Longrightarrow\\; -37.5\\%\\text{ KV} \\;\\cdot\\; 0\\text{ B runtime pose}', phrase: 'physically slice', fb: 0.82, cls: '' },
+    ],
+    terms: [
+      { phrase: 'perturbation', fb: 0.22, title: 'Output-Weighted Residual', body: 'Measures exact residual-stream perturbation after W_dense, avoiding the early-layer pile-up of scale-invariant CKA.' },
+      { phrase: 'statically into', fb: 0.62, title: 'Static Procrustes Fold', body: 'Absorbs orthogonal transport Q directly into W_dense and b_dense so dropped heads vanish from both GEMMs and KV cache.' },
+    ],
+  },
+  {
+    id: 's04_scale', eyebrow: 'Scene 4 of 6', title: 'Cross-Scale Pythia Wins (410M → 2.8B)',
+    status: 'proved', statusLabel: '15/15 Beat Pruning',
+    lean: 'Pythia-410M / 1.4B / 2.8B  ·  NVIDIA GB10 (bf16, b16 decode)',
+    file: 'experiments/pythia_1_4b/scale_pythia_{410m,2_8b}_report.json',
+    ledgerText: 'Zero-shot static folding yields monotonically increasing decode speedups (+25.4% -> +30.0% -> +33.1% tok/s at 37.5% drop) and beats head pruning at all 15/15 cross-scale operating points.',
+    eq: [
+      { tex: '37.5\\%\\text{ drop}:\\; +25.4\\%\\;(410\\text{M}) \\to +30.0\\%\\;(1.4\\text{B}) \\to +33.1\\%\\;(2.8\\text{B})', phrase: 'decode throughput', fb: 0.26, cls: '' },
+      { tex: '2.8\\text{B @ }31.25\\%:\\; +26.3\\%\\text{ tok/s} \\;\\cdot\\; +0.64\\text{ PPL} \\;\\cdot\\; 2.71\\times\\text{ lower KL}', phrase: 'perplexity', fb: 0.56, cls: 'm' },
+      { tex: '15 / 15\\text{ cross-scale points beat head pruning}', phrase: 'fifteen', fb: 0.84, cls: '' },
+    ],
+    terms: [
+      { phrase: 'decode throughput', fb: 0.26, title: 'Monotonic Scale Win', body: 'Larger models are more KV-bandwidth bound, so physical head removal speeds up 2.8B (+33.1%, 600 MB KV saved) more than 410M (+25.4%).' },
+      { phrase: 'perplexity', fb: 0.56, title: 'Zero-Shot 2.8B Frontier', body: 'Dropping 320 of 1,024 heads on Pythia-2.8B with zero training keeps PPL within +0.64 of baseline at 2.71x lower KL than pruning.' },
+    ],
+  },
+  {
+    id: 's05_recover_compound', eyebrow: 'Scene 5 of 6', title: '200-Step KL Recovery & C23 B₈ Compound',
+    status: 'proved', statusLabel: 'Recovered + C23 B₈',
+    lean: 'recover_kl.py (200 steps)  ·  compound_b8.py (64 B pose, 0.00e+00 diff)',
+    file: 'experiments/pythia_1_4b/recover_kl_2_8b_report.json · compound_b8_report.json',
+    ledgerText: '200-step KL recovery restores Pythia-2.8B @ 37.5% to WT2 PPL 25.9 (+1.84 of baseline) while keeping +31.6% tok/s and -37.5% KV; 64-byte C23 B8 slice transport composes cleanly on recovered 1.4B.',
+    eq: [
+      { tex: '2.8\\text{B @ }37.5\\%:\\; \\text{WT2 PPL } 57.8 \\to 25.9\\;(+1.84) \\;\\cdot\\; 4.5\\times\\text{ lower KL}', phrase: 'perplexity drops', fb: 0.28, cls: 'm' },
+      { tex: 'B_8\\text{ C23}:\\; 64\\text{ B}\\;(512\\times\\text{ smaller}) \\;\\cdot\\; \\max|\\Delta| = 0.00\\times 10^0', phrase: 'packed pose', fb: 0.62, cls: '' },
+      { tex: '\\text{Compound } 1.4\\text{B}:\\; \\text{WT2 PPL } 29.95\\;(\\text{vs. } 70.72\\text{ pruned})', phrase: 'pruning the same', fb: 0.84, cls: '' },
+    ],
+    terms: [
+      { phrase: 'perplexity drops', fb: 0.28, title: '200-Step KL Recovery', body: 'Freezes MLPs/embeddings and distills only surviving attention weights (~204k WikiText-2 tokens, zero added params).' },
+      { phrase: 'packed pose', fb: 0.62, title: 'Compound C23 B₈ Quotient', body: '16 packed 4-byte B8 poses (64 B vs 32 KiB O(128)) transport L20->L21 slice 10 on the recovered 37.5% skeleton with zero quality cliff.' },
+    ],
+  },
+  {
+    id: 's06_positioning', eyebrow: 'Scene 6 of 6', title: 'Honest Boundaries & Closed Loop',
+    status: 'proved', statusLabel: 'Verified End-to-End',
+    lean: 'Lean 4.36.0 → HoTT SetModel → O(n) → 9.0 KiB C23 → Pythia 2.8B',
+    file: 'docs/PYTHIA-HEAD-QUOTIENT.md · experiments/pythia_1_4b/README.md',
+    ledgerText: 'Explicit scope: constant-factor / KV-bandwidth win (not linear attention); zero-shot fold beats pruning, 200-step KL closes the tail. Complete verified formal-to-empirical pipeline.',
+    eq: [
+      { tex: '\\text{Not claimed: } O(N^2)\\text{ attention} \\not\\to O(N)', phrase: 'quadratic attention', fb: 0.18, cls: 'r' },
+      { tex: '\\text{Zero-shot fold} > \\text{pruning} \\;\\cdot\\; 200\\text{-step KL closes tail}', phrase: 'converge', fb: 0.48, cls: '' },
+      { tex: '\\mathtt{HoTT} \\to \\mathtt{SetModel} \\to O(n) \\to \\mathtt{C23} \\to +33\\%\\text{ tok/s},\\;-37.5\\%\\text{ KV}', phrase: 'complete verified', fb: 0.78, cls: 'm' },
+    ],
+    terms: [
+      { phrase: 'quadratic attention', fb: 0.18, title: 'Explicit Non-Claims', body: 'Reduces effective head width and KV bandwidth by constant factors; does not change quadratic sequence-length scaling.' },
+      { phrase: 'complete verified', fb: 0.78, title: 'End-to-End Closed Loop', body: 'First demonstration routing a machine-checked HoTT + SetModel + zero-libc C23 stack directly into cross-scale Pythia decode speedups.' },
+    ],
+  },
+];
+
+const SCENES = SCENE_DEFS.map(def => {
+  const m = getSceneMeta(def.id);
+  return {
+    ...def,
+    t0: m.start,
+    t1: m.start + m.duration,
+    captions: buildCaptions(m),
+    eq: def.eq.map(e => ({ ...e, at: cueAt(e.phrase, def.id, e.fb) })),
+    terms: def.terms.map(tm => ({ ...tm, at: cueAt(tm.phrase, def.id, tm.fb) })),
+  };
+});
+
+/* ==========================================================================
+ * 3. WEBGL2 / THREE.JS LATENT-SPACE CHAMBER + PLANAR WET FLOOR REFLECTION
+ * ========================================================================== */
+const glCanvas = document.getElementById('gl');
+const hudCanvas = document.getElementById('hud2d');
+const hudCtx = hudCanvas.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: glCanvas,
+  antialias: true,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 120);
+const mirrorCam = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 120);
+
+const FLOOR_Y = -1.62;
+const reflRT = new THREE.WebGLRenderTarget(1280, 720, {
+  minFilter: THREE.LinearFilter,
+  magFilter: THREE.LinearFilter,
+  format: THREE.RGBAFormat,
+});
+
+const violetRim = new THREE.DirectionalLight(0x9438ff, 3.0);
+violetRim.position.set(-6.5, 4.4, -3.5);
+scene.add(violetRim);
+const cyanKey = new THREE.DirectionalLight(0x16c2ff, 2.7);
+cyanKey.position.set(6.0, 3.8, 4.2);
+scene.add(cyanKey);
+const magentaUnder = new THREE.PointLight(0xff2bd6, 3.8, 16, 1.5);
+magentaUnder.position.set(1.2, -0.8, 2.2);
+scene.add(magentaUnder);
+scene.add(new THREE.AmbientLight(0x0d0b24, 0.85));
+
+const bgMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: {
+    uTime: { value: 0 },
+    uAccentA: { value: new THREE.Color(0x4a16a8) },
+    uAccentB: { value: new THREE.Color(0x0d4ca8) },
+  },
+  vertexShader: `
+    varying vec3 vDir;
+    void main() {
+      vDir = normalize(position);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vDir;
+    uniform float uTime;
+    uniform vec3 uAccentA, uAccentB;
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+    void main() {
+      vec3 d = normalize(vDir);
+      vec3 voidCol = vec3(0.009, 0.009, 0.026);
+      vec3 cA = normalize(vec3(-0.20, 0.14, -0.97));
+      vec3 cB = normalize(vec3(0.38, -0.02, -0.92));
+      float gA = pow(max(dot(d, cA), 0.0), 3.2);
+      float gB = pow(max(dot(d, cB), 0.0), 3.8);
+      float horiz = exp(-pow((d.y + 0.06) * 5.0, 2.0));
+      float aurora = pow(0.5 + 0.5 * sin(d.x * 5.0 + d.y * 3.0 + uTime * 0.25), 3.0) * horiz * 0.16;
+      vec3 col = voidCol + uAccentA * (gA * 0.44 + aurora) + uAccentB * gB * 0.50 + uAccentA * horiz * 0.18;
+      float grain = (hash(gl_FragCoord.xy + floor(uTime * 10.0) * 0.13) - 0.5) * 0.01;
+      gl_FragColor = vec4(col + grain, 1.0);
+    }
+  `,
+});
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(52, 32, 24), bgMat));
+
+const floorMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: true,
+  uniforms: {
+    uRefl: { value: reflRT.texture },
+    uTime: { value: 0 },
+    uRes: { value: new THREE.Vector2(1920, 1080) },
+  },
+  vertexShader: `
+    varying vec3 vWorld;
+    void main() {
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vWorld = wp.xyz;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vWorld;
+    uniform sampler2D uRefl;
+    uniform float uTime;
+    uniform vec2 uRes;
+    float ripple(vec2 p) {
+      return sin(p.x * 7.2 + uTime * 0.7) * cos(p.y * 6.4 - uTime * 0.5) * 0.0024
+           + sin(p.x * 18.0 - p.y * 13.5 + uTime * 0.4) * 0.0009;
+    }
+    void main() {
+      vec2 screenUV = gl_FragCoord.xy / uRes;
+      float r = ripple(vWorld.xz);
+      vec2 reflUV = vec2(screenUV.x + r, 1.0 - screenUV.y + r * 1.3);
+      vec3 refl = texture2D(uRefl, clamp(reflUV, 0.002, 0.998)).rgb;
+      float dist = length(vWorld.xz - vec2(1.1, 0.0));
+      float fade = exp(-dist * dist * 0.024);
+      float edgeAlpha = smoothstep(15.0, 3.8, dist);
+      vec3 V = normalize(cameraPosition - vWorld);
+      float fres = mix(0.56, 0.96, pow(1.0 - max(V.y, 0.0), 2.0));
+      vec2 gp = abs(fract(vWorld.xz * 0.72 - 0.5) - 0.5) / fwidth(vWorld.xz * 0.72);
+      float grid = (1.0 - smoothstep(0.0, 1.3, min(gp.x, gp.y))) * 0.14 * fade;
+      vec3 floorBase = vec3(0.011, 0.011, 0.030);
+      vec3 col = floorBase + refl * fres * 0.90 * fade + vec3(0.06, 0.38, 0.88) * grid;
+      gl_FragColor = vec4(col, edgeAlpha * 0.96);
+    }
+  `,
+});
+const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(46, 46), floorMat);
+floorMesh.rotation.x = -Math.PI / 2;
+floorMesh.position.y = FLOOR_Y;
+scene.add(floorMesh);
+
+const moteN = 220;
+const moteGeo = new THREE.BufferGeometry();
+const motePos = new Float32Array(moteN * 3);
+const moteCol = new Float32Array(moteN * 3);
+const motePhase = new Float32Array(moteN);
+const rM = rng(4242);
+for (let i = 0; i < moteN; i++) {
+  motePos[i * 3 + 0] = (rM() - 0.36) * 15;
+  motePos[i * 3 + 1] = FLOOR_Y + 0.18 + rM() * 6.0;
+  motePos[i * 3 + 2] = (rM() - 0.5) * 10 - 1.0;
+  const pick = rM();
+  const c = new THREE.Color().setHex(pick < 0.45 ? 0x00f0ff : pick < 0.8 ? 0xb84cff : 0xff2bd6);
+  moteCol[i * 3 + 0] = c.r; moteCol[i * 3 + 1] = c.g; moteCol[i * 3 + 2] = c.b;
+  motePhase[i] = rM() * Math.PI * 2;
+}
+moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+moteGeo.setAttribute('color', new THREE.BufferAttribute(moteCol, 3));
+moteGeo.setAttribute('aPhase', new THREE.BufferAttribute(motePhase, 1));
+const moteMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { uTime: { value: 0 } },
+  vertexShader: `
+    attribute vec3 color; attribute float aPhase;
+    varying vec3 vCol; varying float vTwinkle; uniform float uTime;
+    void main() {
+      vCol = color; vTwinkle = 0.45 + 0.55 * sin(uTime * 1.6 + aPhase);
+      vec3 p = position; p.y += sin(uTime * 0.45 + aPhase) * 0.12;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_PointSize = clamp(24.0 / max(-mv.z, 0.5), 2.0, 9.0) * (0.7 + 0.4 * vTwinkle);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vCol; varying float vTwinkle;
+    void main() {
+      float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
+      float g = exp(-d * d * 4.5);
+      gl_FragColor = vec4(vCol * g * 1.3, g * 0.65 * vTwinkle);
+    }
+  `,
+});
+const motePoints = new THREE.Points(moteGeo, moteMat);
+scene.add(motePoints);
+
+/* ==========================================================================
+ * 4. PROCEDURAL SHADER LIBRARY
+ * ========================================================================== */
+function makeWovenTexture() {
+  const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+  const ctx = c.getContext('2d'), img = ctx.createImageData(S, S), d = img.data, cell = 8;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    const fx = (x % cell) / cell, fy = (y % cell) / cell;
+    const strand = ((gx + gy) % 2 === 0)
+      ? Math.sin(fx * Math.PI) * (0.45 + 0.55 * Math.sin(fy * Math.PI))
+      : Math.sin(fy * Math.PI) * (0.45 + 0.55 * Math.sin(fx * Math.PI));
+    const v = Math.floor(clamp(strand, 0, 1) * 255), idx = (y * S + x) * 4;
+    d[idx] = d[idx + 1] = d[idx + 2] = v; d[idx + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+const weaveTex = makeWovenTexture();
+
+function makeWovenMaterial(rimLeft = 0x9e2eff, rimRight = 0x00e6ff, scaleU = 26, scaleV = 14) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uWeave: { value: weaveTex }, uRimL: { value: new THREE.Color(rimLeft) },
+      uRimR: { value: new THREE.Color(rimRight) }, uScale: { value: new THREE.Vector2(scaleU, scaleV) },
+      uTime: { value: 0 },
+    },
+    vertexShader: `
+      varying vec3 vN, vV, vPosL; varying vec2 vUv;
+      void main() {
+        vUv = uv; vPosL = position;
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vN = normalize(mat3(modelMatrix) * normal);
+        vV = normalize(cameraPosition - wp.xyz);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vN, vV, vPosL; varying vec2 vUv;
+      uniform sampler2D uWeave; uniform vec3 uRimL, uRimR; uniform vec2 uScale; uniform float uTime;
+      void main() {
+        vec3 N = normalize(vN), V = normalize(vV);
+        vec2 wuv = vUv * uScale;
+        float h = texture2D(uWeave, wuv).r;
+        float hx = texture2D(uWeave, wuv + vec2(0.015, 0.0)).r - h;
+        float hy = texture2D(uWeave, wuv + vec2(0.0, 0.015)).r - h;
+        vec3 Nw = normalize(N + vec3(hx, hy, 0.0) * 1.45);
+        float d1 = max(dot(Nw, normalize(vec3(-0.75, 0.45, 0.55))), 0.0);
+        float d2 = max(dot(Nw, normalize(vec3(0.82, 0.32, 0.58))), 0.0);
+        vec3 col = mix(vec3(0.022, 0.022, 0.062), vec3(0.11, 0.09, 0.24), h) * 0.65
+          + uRimL * d1 * (0.24 + 0.48 * h) + uRimR * d2 * (0.24 + 0.48 * h);
+        float fres = pow(1.0 - max(dot(N, V), 0.0), 2.6);
+        vec3 rimCol = mix(uRimL, uRimR, smoothstep(-1.1, 1.1, vPosL.x));
+        float pulse = 0.08 * smoothstep(0.96, 1.0, abs(sin(vPosL.y * 8.5 + uTime * 0.6)));
+        col += rimCol * (fres * 1.25 + pulse);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+}
+
+function makeGlowTex(innerRgba, outerRgba) {
+  const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
+  const ctx = c.getContext('2d'), g = ctx.createRadialGradient(S/2, S/2, 0, S/2, S/2, S/2);
+  g.addColorStop(0.0, '#ffffff'); g.addColorStop(0.18, innerRgba);
+  g.addColorStop(0.50, outerRgba); g.addColorStop(1.0, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+  return new THREE.CanvasTexture(c);
+}
+const glowCyanTex = makeGlowTex('rgba(0,240,255,0.92)', 'rgba(37,117,255,0.24)');
+const glowMagentaTex = makeGlowTex('rgba(255,70,225,0.92)', 'rgba(139,44,255,0.24)');
+const glowCrimsonTex = makeGlowTex('rgba(255,55,115,0.95)', 'rgba(255,20,80,0.28)');
+
+function makeGlassyOrb(radius = 0.16, coreHex = 0x00f0ff, rimHex = 0x8b2cff, glowTex = glowCyanTex) {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(radius * 0.70, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffffff })));
+  g.add(new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 28, 28),
+    new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uCore: { value: new THREE.Color(coreHex) }, uRim: { value: new THREE.Color(rimHex) } },
+      vertexShader: `varying vec3 vN, vV; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix)*normal); vV = normalize(cameraPosition - wp.xyz); gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `varying vec3 vN, vV; uniform vec3 uCore, uRim; void main() { float ndv = max(dot(normalize(vN), normalize(vV)), 0.0); float fres = pow(1.0 - ndv, 2.2); vec3 col = mix(uCore*0.9, uRim*1.45, fres) + vec3(1.0)*pow(ndv, 5.0)*0.6; gl_FragColor = vec4(col, mix(0.50, 0.96, fres)); }`,
+    })
+  ));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.90 }));
+  halo.scale.setScalar(radius * 6.0);
+  g.add(halo);
+  return g;
+}
+
+function makeWaveformBundle(baseCurve, {
+  strands = 5, amp = 0.06, freq = 14.0, colA = 0x00f0ff, colB = 0x2575ff, radius = 0.018,
+  particles = 120, particleSpread = 0.13, seed = 101,
+} = {}) {
+  const group = new THREE.Group(), mats = [], N = 100;
+  for (let k = 0; k < strands; k++) {
+    const phase = (k / strands) * Math.PI * 2, isCore = k === 0;
+    const r = isCore ? radius * 1.45 : radius * (0.55 + 0.35 * (k % 2));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 }, uProgress: { value: 1 },
+        uColA: { value: new THREE.Color(isCore ? 0xffffff : colA) },
+        uColB: { value: new THREE.Color(colB) },
+        uAmp: { value: isCore ? amp * 0.25 : amp * (0.65 + 0.45 * (k / strands)) },
+        uFreq: { value: freq + k * 3.2 }, uPhase: { value: phase }, uOpacity: { value: isCore ? 0.96 : 0.68 },
+      },
+      vertexShader: `
+        varying vec2 vUv; uniform float uTime, uAmp, uFreq, uPhase;
+        void main() {
+          vUv = uv; float env = sin(uv.x * 3.14159265);
+          float w1 = sin(uv.x * uFreq - uTime * 4.0 + uPhase);
+          float w2 = cos(uv.x * uFreq * 1.7 + uTime * 2.6 - uPhase);
+          vec3 p = position;
+          p.y += (w1 * 0.7 + w2 * 0.3) * uAmp * env;
+          p.z += (w2 * 0.6 - w1 * 0.4) * uAmp * env;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv; uniform float uTime, uProgress, uOpacity; uniform vec3 uColA, uColB;
+        void main() {
+          if (vUv.x > uProgress) discard;
+          float head = exp(-pow((vUv.x - uProgress) * 16.0, 2.0));
+          float pulse = exp(-pow(fract(vUv.x * 2.0 - uTime * 0.62) - 0.5, 2.0) * 30.0);
+          vec3 col = mix(uColA, uColB, vUv.x) + vec3(0.85, 0.96, 1.0) * (pulse * 0.60 + head * 0.95);
+          float a = uOpacity * (0.62 + 0.38 * pulse + 0.5 * head) * smoothstep(0.0, 0.04, uProgress);
+          gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));
+        }
+      `,
+    });
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(baseCurve, N, r, 8, false), mat));
+    mats.push(mat);
+  }
+  let pMat = null;
+  if (particles > 0) {
+    const rr = rng(seed), pGeo = new THREE.BufferGeometry();
+    const pos = new Float32Array(particles * 3), aT = new Float32Array(particles), aOff = new Float32Array(particles * 3), aSize = new Float32Array(particles);
+    for (let i = 0; i < particles; i++) {
+      const s = rr(), pt = baseCurve.getPoint(s), ang = rr() * Math.PI * 2;
+      const rad = (0.15 + 0.85 * rr()) * particleSpread * Math.sin(s * Math.PI);
+      pos[i*3] = pt.x + Math.cos(ang)*rad*0.6; pos[i*3+1] = pt.y + Math.sin(ang)*rad; pos[i*3+2] = pt.z + Math.cos(ang+1.2)*rad;
+      aT[i] = s; aOff[i*3] = ang; aOff[i*3+1] = rad; aOff[i*3+2] = 0.6 + rr()*1.1; aSize[i] = 10 + rr()*16;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pGeo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
+    pGeo.setAttribute('aOff', new THREE.BufferAttribute(aOff, 3));
+    pGeo.setAttribute('aSize', new THREE.BufferAttribute(aSize, 1));
+    pMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uProgress: { value: 1 }, uColA: { value: new THREE.Color(colA) }, uColB: { value: new THREE.Color(colB) } },
+      vertexShader: `
+        attribute float aT, aSize; attribute vec3 aOff; varying float vT, vSpark; uniform float uTime, uProgress;
+        void main() {
+          vT = aT; float flow = fract(aT * 3.0 - uTime * 0.95);
+          vSpark = exp(-pow(flow - 0.5, 2.0) * 26.0) * step(aT, uProgress);
+          vec3 p = position; p.y += sin(uTime * 3.2 * aOff.z + aOff.x) * aOff.y * 0.45; p.z += cos(uTime * 2.8 * aOff.z + aOff.x) * aOff.y * 0.45;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_PointSize = clamp(aSize * (0.45 + 0.9 * vSpark) / max(-mv.z, 0.5), 1.5, 14.0) * step(aT, uProgress);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        varying float vT, vSpark; uniform vec3 uColA, uColB;
+        void main() {
+          float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
+          float g = exp(-d * d * 4.0); vec3 col = mix(uColA, uColB, vT) + vec3(0.75) * vSpark;
+          gl_FragColor = vec4(col * 1.4, g * (0.28 + 0.72 * vSpark));
+        }
+      `,
+    });
+    group.add(new THREE.Points(pGeo, pMat));
+  }
+  group.userData = {
+    update(t, progress = 1) {
+      for (const m of mats) { m.uniforms.uTime.value = t; m.uniforms.uProgress.value = progress; }
+      if (pMat) { pMat.uniforms.uTime.value = t; pMat.uniforms.uProgress.value = progress; }
+    },
+  };
+  return group;
+}
+
+function makeFloorRing(x, yBase, r = 0.92, colHex = 0x00f0ff) {
+  const g = new THREE.Group(); g.position.set(x, FLOOR_Y - yBase + 0.016, 0);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.022, r, 72),
+    new THREE.MeshBasicMaterial({ color: colHex, side: THREE.DoubleSide, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending }));
+  ring.rotation.x = -Math.PI / 2;
+  const inner = new THREE.Mesh(new THREE.RingGeometry(r * 0.58 - 0.01, r * 0.58, 64),
+    new THREE.MeshBasicMaterial({ color: 0x8b2cff, side: THREE.DoubleSide, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending }));
+  inner.rotation.x = -Math.PI / 2;
+  g.add(ring, inner);
+  return g;
+}
+
+function makeTriangleConstellation(pts, orbHex, rimHex, glowTex, lineHex) {
+  const g = new THREE.Group();
+  const orbs = pts.map(p => {
+    const o = makeGlassyOrb(0.145, orbHex, rimHex, glowTex);
+    o.position.copy(p); g.add(o); return o;
+  });
+  const linePts = [pts[0], pts[1], pts[2], pts[0]];
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(linePts),
+    new THREE.LineBasicMaterial({ color: lineHex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+  );
+  g.add(line);
+  g.userData = { orbs, pts };
+  return g;
+}
+
+/* ==========================================================================
+ * 5. ALL 6 SHADER-RICH 3D SCENES
+ * ========================================================================== */
+const sceneGroups = {};
+
+/* ---------- S1: SYMMETRY INSIDE A TRANSFORMER (16-head ring, h08 <-> h09) ---------- */
+const s1 = new THREE.Group(); s1.position.set(1.28, 0.16, 0);
+scene.add(s1); sceneGroups.s01_hook = s1;
+const s1CoreMat = makeWovenMaterial(0x8b2cff, 0x00e6ff, 24, 14);
+const s1Core = new THREE.Mesh(new THREE.SphereGeometry(0.68, 64, 48), s1CoreMat);
+s1Core.position.set(0, -0.15, -0.4);
+s1.add(s1Core, makeFloorRing(0, 0.16, 1.75, 0x00f0ff));
+const s1Heads = [];
+for (let h = 0; h < 16; h++) {
+  const a = (h / 16) * Math.PI * 2;
+  const is8 = h === 8, is9 = h === 9;
+  const col = is8 ? 0x00f0ff : is9 ? 0xff2bd6 : 0x3a4888;
+  const rim = is8 ? 0x2575ff : is9 ? 0x8b2cff : 0x2575ff;
+  const rad = (is8 || is9) ? 0.18 : 0.095;
+  const o = makeGlassyOrb(rad, col, rim, is9 ? glowMagentaTex : glowCyanTex);
+  o.position.set(Math.cos(a) * 1.68, Math.sin(a) * 0.95 + 0.12, Math.sin(a * 2) * 0.25);
+  s1.add(o); s1Heads.push(o);
+}
+const s1RingMesh = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.014, 12, 96),
+  new THREE.MeshBasicMaterial({ color: 0x2575ff, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending }));
+s1RingMesh.position.set(0, 0.12, 0); s1RingMesh.scale.y = 0.565;
+s1.add(s1RingMesh);
+const s1Path = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  s1Heads[8].position.clone(),
+  new THREE.Vector3(-0.95, 1.05, 0.55),
+  new THREE.Vector3(-0.35, 0.85, 0.65),
+  s1Heads[9].position.clone(),
+]), { strands: 5, amp: 0.055, freq: 16, colA: 0x00f0ff, colB: 0xff2bd6, radius: 0.022, particles: 160, seed: 111 });
+s1.add(s1Path);
+
+/* ---------- S2: THE VERIFIED 27-AXIOM STACK ---------- */
+const s2 = new THREE.Group(); s2.position.set(1.22, 0.12, 0);
+scene.add(s2); sceneGroups.s02_stack = s2;
+const s2Core = new THREE.Group(); s2Core.position.set(-1.95, 0.05, 0);
+s2Core.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.68, 0),
+  new THREE.MeshBasicMaterial({ color: 0x00f0ff, wireframe: true, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending })));
+s2Core.add(makeGlassyOrb(0.22, 0x00f0ff, 0x2575ff, glowCyanTex));
+const s2HoTT = new THREE.Group(); s2HoTT.position.set(0, 0.16, 0);
+const s2HoTTMat = makeWovenMaterial(0x8b2cff, 0x00f0ff, 24, 14);
+s2HoTT.add(new THREE.Mesh(new THREE.SphereGeometry(0.76, 64, 48), s2HoTTMat));
+const s2HoTTRing = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.020, 16, 72),
+  new THREE.MeshBasicMaterial({ color: 0xff2bd6, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending }));
+s2HoTTRing.rotation.x = 1.1; s2HoTT.add(s2HoTTRing);
+const s2Ana = new THREE.Group(); s2Ana.position.set(1.95, 0.05, 0);
+s2Ana.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.68, 1),
+  new THREE.MeshBasicMaterial({ color: 0x66c2ff, wireframe: true, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending })));
+s2Ana.add(makeGlassyOrb(0.22, 0x66c2ff, 0xff2bd6, glowMagentaTex));
+s2.add(s2Core, s2HoTT, s2Ana,
+  makeFloorRing(-1.95, 0.12, 0.82, 0x00f0ff),
+  makeFloorRing(0, 0.12, 0.94, 0xff2bd6),
+  makeFloorRing(1.95, 0.12, 0.82, 0x66c2ff));
+const s2Beam1 = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-1.30, 0.15, 0), new THREE.Vector3(-0.68, 0.78, 0.35), new THREE.Vector3(-0.68, 0.18, 0),
+]), { strands: 4, amp: 0.045, colA: 0x00f0ff, colB: 0x8b2cff, radius: 0.018, particles: 90, seed: 211 });
+const s2Beam2 = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0.68, 0.18, 0), new THREE.Vector3(1.30, 0.78, 0.35), new THREE.Vector3(1.30, 0.15, 0),
+]), { strands: 4, amp: 0.045, colA: 0xff2bd6, colB: 0x66c2ff, radius: 0.018, particles: 90, seed: 212 });
+s2.add(s2Beam1, s2Beam2);
+
+/* ---------- S3: STATIC WEIGHT FOLD & PHYSICAL SLICING ---------- */
+const s3 = new THREE.Group(); s3.position.set(1.28, 0.12, 0);
+scene.add(s3); sceneGroups.s03_fold = s3;
+const s3Dense = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.55, 0.24), makeWovenMaterial(0x00e6ff, 0x8b2cff, 18, 18));
+s3Dense.position.set(1.25, 0.12, 0);
+s3.add(s3Dense, makeFloorRing(1.25, 0.12, 0.95, 0x00f0ff), makeFloorRing(-1.15, 0.12, 1.15, 0xff2bd6));
+const s3Slabs = [];
+for (let k = 0; k < 16; k++) {
+  const drop = k >= 10; // 6 of 16 = 37.5% dropped
+  const mat = new THREE.MeshBasicMaterial({
+    color: drop ? 0xff2bd6 : 0x00f0ff,
+    transparent: true, opacity: drop ? 0.82 : 0.78, blending: THREE.AdditiveBlending,
+  });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.35, 0.14), mat);
+  m.position.set(-2.05 + k * 0.145, 0.12, 0);
+  s3.add(m); s3Slabs.push({ mesh: m, drop, baseX: -2.05 + k * 0.145 });
+}
+const s3FoldBeam = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-0.35, 0.55, 0.15), new THREE.Vector3(0.45, 1.05, 0.45), new THREE.Vector3(1.18, 0.35, 0.15),
+]), { strands: 5, amp: 0.06, colA: 0xff2bd6, colB: 0x00f0ff, radius: 0.020, particles: 140, seed: 311 });
+s3.add(s3FoldBeam);
+
+/* ---------- S4: CROSS-SCALE PYTHIA WINS (410M -> 1.4B -> 2.8B) ---------- */
+const s4 = new THREE.Group(); s4.position.set(1.26, 0.10, 0);
+scene.add(s4); sceneGroups.s04_scale = s4;
+const s4Towers = [
+  { x: -1.75, col: 0x66c2ff, hMax: 1.55, name: 'PYTHIA-410M', stat: '+25.4% TOK/S · -37.5% KV' },
+  { x: 0.00,  col: 0x00f0ff, hMax: 2.05, name: 'PYTHIA-1.4B', stat: '+30.0% TOK/S · -37.5% KV' },
+  { x: 1.75,  col: 0xff2bd6, hMax: 2.55, name: 'PYTHIA-2.8B', stat: '+33.1% TOK/S · 600 MB KV' },
+].map((cfg) => {
+  const g = new THREE.Group(); g.position.set(cfg.x, -1.15, 0);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.0, 0.72), makeWovenMaterial(cfg.col, 0x8b2cff, 16, 16));
+  bar.position.y = 0.5;
+  const wire = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.02, 0.76),
+    new THREE.MeshBasicMaterial({ color: cfg.col, wireframe: true, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending }));
+  wire.position.y = 0.5;
+  const kvRing = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.022, 14, 64),
+    new THREE.MeshBasicMaterial({ color: cfg.col, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending }));
+  kvRing.rotation.x = Math.PI / 2; kvRing.position.y = 0.08;
+  g.add(bar, wire, kvRing);
+  s4.add(g, makeFloorRing(cfg.x, 0.10, 0.78, cfg.col));
+  return { ...cfg, group: g, bar, wire, kvRing };
+});
+const s4Arc = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-1.75, 0.55, 0.3), new THREE.Vector3(0, 1.25, 0.45), new THREE.Vector3(1.75, 1.65, 0.3),
+]), { strands: 4, amp: 0.05, colA: 0x00f0ff, colB: 0xff2bd6, radius: 0.018, particles: 130, seed: 411 });
+s4.add(s4Arc);
+
+/* ---------- S5: 200-STEP KL RECOVERY & C23 B8 COMPOUND ---------- */
+const s5 = new THREE.Group(); s5.position.set(1.24, 0.12, 0);
+scene.add(s5); sceneGroups.s05_recover_compound = s5;
+const s5CoreMat = makeWovenMaterial(0x8b2cff, 0x00f0ff, 24, 14);
+const s5Core = new THREE.Mesh(new THREE.SphereGeometry(0.78, 64, 48), s5CoreMat);
+s5Core.position.set(-0.65, 0.08, 0);
+const s5Wave = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.026, 16, 84),
+  new THREE.MeshBasicMaterial({ color: 0xff2bd6, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending }));
+s5Wave.position.set(-0.65, 0.08, 0);
+s5.add(s5Core, s5Wave, makeFloorRing(-0.65, 0.12, 1.15, 0xff2bd6));
+const s5B8 = new THREE.Group(); s5B8.position.set(1.55, 0.12, 0);
+for (let i = 0; i < 8; i++) {
+  const a = (i / 8) * Math.PI * 2;
+  const o = makeGlassyOrb(0.11, i % 2 === 0 ? 0x00f0ff : 0xff2bd6, 0x8b2cff, i % 2 === 0 ? glowCyanTex : glowMagentaTex);
+  o.position.set(Math.cos(a) * 0.72, Math.sin(a) * 0.72, Math.sin(a * 2) * 0.18);
+  s5B8.add(o);
+}
+const s5B8Ring = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.022, 16, 72),
+  new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending }));
+s5B8.add(s5B8Ring);
+s5.add(s5B8, makeFloorRing(1.55, 0.12, 0.85, 0x00f0ff));
+const s5Link = makeWaveformBundle(new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0.15, 0.12, 0), new THREE.Vector3(0.45, 0.72, 0.35), new THREE.Vector3(0.82, 0.12, 0),
+]), { strands: 4, amp: 0.045, colA: 0xff2bd6, colB: 0x00f0ff, radius: 0.018, particles: 100, seed: 511 });
+s5.add(s5Link);
+
+/* ---------- S6: HONEST BOUNDARIES & CLOSED LOOP ---------- */
+const s6 = new THREE.Group(); s6.position.set(1.22, 0.15, 0);
+scene.add(s6); sceneGroups.s06_positioning = s6;
+const s6CoreMat = makeWovenMaterial(0x8b2cff, 0x00f0ff, 26, 14);
+const s6Core = new THREE.Mesh(new THREE.SphereGeometry(0.92, 72, 48), s6CoreMat);
+s6.add(s6Core, makeFloorRing(0, 0.15, 1.55, 0x00f0ff));
+const s6Rings = [0x00f0ff, 0xff2bd6, 0x66c2ff].map((col, idx) => {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(1.28 + idx * 0.28, 0.020, 16, 96),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending }));
+  s6.add(m); return m;
+});
+
+/* ==========================================================================
+ * 6. 3D-TO-2D PROJECTED LABELS & HUD
+ * ========================================================================== */
+function project3D(worldPos, w, h) {
+  const v = worldPos.clone().project(camera);
+  return { x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h };
+}
+function drawLabel(ctx, text, sub, x, y, alpha, glowColor = '#00f0ff', align = 'center', size = 28) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = clamp(alpha, 0, 1);
+  ctx.textAlign = align;
+  ctx.font = `800 ${size}px "Barlow Condensed", Impact, sans-serif`;
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = glowColor; ctx.shadowBlur = 16;
+  ctx.fillText(text, x, y);
+  if (sub) {
+    ctx.font = '600 13px "JetBrains Mono", monospace';
+    ctx.fillStyle = glowColor; ctx.shadowBlur = 10;
+    ctx.fillText(sub, x, y + 19);
+  }
+  ctx.restore();
+}
+
+const $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, s | 0); return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
+const tex = (s, el) => { try { katex.render(s, el, { throwOnError: false }); } catch { el.textContent = s; } };
+
+$('ticks').innerHTML = SCENES.map(s => `<i style="left:${(s.t0 / DUR * 100).toFixed(2)}%"></i>`).join('');
+$('chap').innerHTML = SCENES.map((s, i) =>
+  `<button data-i="${i}"><span class="dot d-${s.status}"></span><span>${i + 1}. ${s.title}</span><em>${fmt(s.t0)}</em></button>`
+).join('');
+$('ledgerCols').innerHTML = SCENES.map(s =>
+  `<div class="card ${s.status === 'refuted' ? 'ref' : ''}"><h3>${s.eyebrow} · ${s.title}</h3><p>${s.ledgerText}</p><code>${s.lean}</code><br><code>${s.file}</code></div>`
+).join('');
+$('terms').innerHTML = SCENES.flatMap(s => s.terms).map(t =>
+  `<div><dt>${t.title}</dt><dd>${t.body}</dd></div>`
+).join('');
+
+const eqBoxes = {};
+for (const sc of SCENES) {
+  const box = document.createElement('div');
+  box.style.display = 'contents';
+  box.innerHTML =
+    sc.terms.map(t => `<div class="t"><b>${t.title}</b>${t.body}</div>`).join('') +
+    sc.eq.map(e => `<div class="e ${e.cls}"></div>`).join('');
+  [...box.querySelectorAll('.e')].forEach((d, idx) => tex(sc.eq[idx].tex, d));
+  eqBoxes[sc.id] = box;
+}
+
+let curIdx = -1, lastCap = '';
+function setSceneUI(idx) {
+  curIdx = idx; const sc = SCENES[idx];
+  $('ttlN').textContent = sc.eyebrow; $('ttlT').textContent = sc.title;
+  const chip = $('chip'); chip.className = 'ov ' + sc.status; chip.textContent = sc.statusLabel;
+  $('eq').replaceChildren(eqBoxes[sc.id]);
+  const leanEl = $('lean'); leanEl.className = 'ov ' + sc.status;
+  leanEl.innerHTML = `${sc.status === 'refuted' ? '✕ ' : sc.status === 'proved' ? '✓ ' : ''}${sc.lean}<span>${sc.file}</span>`;
+  document.querySelectorAll('#chap button').forEach((b, j) => b.classList.toggle('now', j === idx));
+}
+
+function resizeStage() {
+  const rect = $('stage').getBoundingClientRect();
+  const w = Math.max(1, Math.round(rect.width)), h = Math.max(1, Math.round(rect.height));
+  const dpr = renderer.getPixelRatio();
+  if (glCanvas.width !== Math.round(w * dpr) || glCanvas.height !== Math.round(h * dpr)) {
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    mirrorCam.aspect = w / h; mirrorCam.updateProjectionMatrix();
+    floorMat.uniforms.uRes.value.set(w * dpr, h * dpr);
+  }
+  if (hudCanvas.width !== Math.round(w * dpr) || hudCanvas.height !== Math.round(h * dpr)) {
+    hudCanvas.width = Math.round(w * dpr); hudCanvas.height = Math.round(h * dpr);
+  }
+}
+
+function renderWithReflection(lookTarget) {
+  mirrorCam.position.set(camera.position.x, 2 * FLOOR_Y - camera.position.y, camera.position.z);
+  mirrorCam.up.set(0, 1, 0);
+  mirrorCam.lookAt(lookTarget.x, 2 * FLOOR_Y - lookTarget.y, lookTarget.z);
+  mirrorCam.updateMatrixWorld();
+  floorMesh.visible = false;
+  renderer.setRenderTarget(reflRT); renderer.clear(); renderer.render(scene, mirrorCam);
+  renderer.setRenderTarget(null);
+  floorMesh.visible = true;
+  renderer.render(scene, camera);
+}
+
+function sceneIndexAt(t) {
+  let i = 0; while (i < SCENES.length - 1 && t >= SCENES[i + 1].t0) i++; return i;
+}
+
+const lookTarget = new THREE.Vector3();
+function paintAt(t) {
+  t = clamp(t, 0, DUR);
+  resizeStage();
+  const idx = sceneIndexAt(t);
+  if (idx !== curIdx) setSceneUI(idx);
+  const sc = SCENES[idx], u = t - sc.t0, p = clamp(u / Math.max(0.1, sc.t1 - sc.t0), 0, 1);
+
+  [...eqBoxes[sc.id].querySelectorAll('.e')].forEach((el, k) => el.classList.toggle('on', t >= sc.eq[k].at));
+  let activeTerm = -1; sc.terms.forEach((tm, k) => { if (t >= tm.at) activeTerm = k; });
+  [...eqBoxes[sc.id].querySelectorAll('.t')].forEach((el, k) => el.classList.toggle('on', k === activeTerm));
+
+  const hitCap = sc.captions.find(c => t >= c[0] - 0.04 && t <= c[1]);
+  const capText = hitCap ? hitCap[2] : '';
+  if (capText !== lastCap) { $('cap').textContent = capText; lastCap = capText; }
+  if (!seeking) $('seek').value = Math.round((t / DUR) * 1000);
+  $('time').textContent = `${fmt(t)} / ${fmt(DUR)}`;
+
+  bgMat.uniforms.uTime.value = t; floorMat.uniforms.uTime.value = t;
+  moteMat.uniforms.uTime.value = t; motePoints.rotation.y = t * 0.016;
+  for (const [k, g] of Object.entries(sceneGroups)) g.visible = (k === sc.id);
+
+  const dpr = renderer.getPixelRatio(), W = hudCanvas.width / dpr, H = hudCanvas.height / dpr;
+  hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0); hudCtx.clearRect(0, 0, W, H);
+
+  if (sc.id === 's01_hook') {
+    bgMat.uniforms.uAccentA.value.setHex(0x4a16a8); bgMat.uniforms.uAccentB.value.setHex(0x0d4ca8);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.88, 7.6);
+    lookTarget.set(0.55, 0.06, 0); camera.lookAt(lookTarget);
+    const tCka = sc.eq[0].at, tPath = sc.eq[1].at;
+    s1Core.rotation.y = u * 0.12; s1CoreMat.uniforms.uTime.value = u;
+    const pulse = 1.0 + 0.16 * Math.sin(u * 3.0);
+    s1Heads[8].scale.setScalar(pulse); s1Heads[9].scale.setScalar(pulse);
+    s1Path.userData.update(u, ease(sstep(tPath - 0.8, tPath + 2.0, t)));
+    renderWithReflection(lookTarget); s1.updateMatrixWorld(true);
+    const p8 = project3D(s1Heads[8].position.clone().applyMatrix4(s1.matrixWorld), W, H);
+    const p9 = project3D(s1Heads[9].position.clone().applyMatrix4(s1.matrixWorld), W, H);
+    const pTop = project3D(new THREE.Vector3(0, 1.58, 0.3).applyMatrix4(s1.matrixWorld), W, H);
+    drawLabel(hudCtx, 'HEAD h08', 'CANONICAL POSE', p8.x - 24, p8.y - 34, sstep(tCka - 1.2, tCka + 0.4, t), '#00f0ff', 'center', 23);
+    drawLabel(hudCtx, 'HEAD h09', 'CKA = 0.89', p9.x + 12, p9.y + 42, sstep(tCka - 1.2, tCka + 0.4, t), '#ff2bd6', 'center', 23);
+    drawLabel(hudCtx, 'ua(e) : f = g', 'PYTHIA-1.4B LAYER 16', pTop.x, pTop.y, sstep(tPath - 0.5, tPath + 1.0, t), '#00f0ff', 'center', 28);
+
+  } else if (sc.id === 's02_stack') {
+    bgMat.uniforms.uAccentA.value.setHex(0x46159c); bgMat.uniforms.uAccentB.value.setHex(0x0a4ea8);
+    camera.position.set(Math.sin(u * 0.05) * 0.4, 0.95, 8.2);
+    lookTarget.set(0.55, 0.02, 0); camera.lookAt(lookTarget);
+    const tH = sc.eq[0].at, tA = sc.eq[1].at, tC = sc.eq[2].at;
+    s2Core.rotation.y = u * 0.35; s2HoTT.rotation.y = -u * 0.22; s2Ana.rotation.y = u * 0.28;
+    s2HoTTMat.uniforms.uTime.value = u;
+    s2Beam1.userData.update(u, ease(sstep(tC - 1.4, tC + 1.2, t)));
+    s2Beam2.userData.update(u, ease(sstep(tA - 1.4, tA + 1.2, t)));
+    renderWithReflection(lookTarget); s2.updateMatrixWorld(true);
+    const p1 = project3D(new THREE.Vector3(-1.95, -1.18, 0.3).applyMatrix4(s2.matrixWorld), W, H);
+    const p2 = project3D(new THREE.Vector3(0, -1.18, 0.3).applyMatrix4(s2.matrixWorld), W, H);
+    const p3 = project3D(new THREE.Vector3(1.95, -1.18, 0.3).applyMatrix4(s2.matrixWorld), W, H);
+    drawLabel(hudCtx, 'PLATONICCORE', '9.0 KiB ZERO-LIBC C23', p1.x, p1.y, sstep(tC - 1.5, tC, t), '#00f0ff', 'center', 22);
+    drawLabel(hudCtx, 'PLATONICHOTT', '27-AXIOM SETMODEL', p2.x, p2.y, sstep(tH - 1.5, tH, t), '#ff2bd6', 'center', 22);
+    drawLabel(hudCtx, 'PLATONICANALYTIC', 'O(n) · GRAM · CKA ∈ [0,1]', p3.x, p3.y, sstep(tA - 1.5, tA, t), '#66c2ff', 'center', 22);
+
+  } else if (sc.id === 's03_fold') {
+    bgMat.uniforms.uAccentA.value.setHex(0x3a149e); bgMat.uniforms.uAccentB.value.setHex(0x0b58b8);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.92, 7.8);
+    lookTarget.set(0.55, 0.05, 0); camera.lookAt(lookTarget);
+    const tFold = sc.eq[1].at, tSlice = sc.eq[2].at;
+    const foldP = ease(sstep(tFold - 0.8, tFold + 2.2, t));
+    const sliceP = ease(sstep(tSlice - 0.6, tSlice + 2.2, t));
+    s3Dense.rotation.y = Math.sin(u * 0.3) * 0.14;
+    s3Slabs.forEach(({ mesh, drop, baseX }) => {
+      if (drop) {
+        mesh.scale.y = Math.max(0.001, 1.0 - sliceP);
+        mesh.position.x = lerp(baseX, baseX + 0.35, foldP);
+        mesh.material.opacity = lerp(0.82, 0.0, sliceP);
+      } else {
+        mesh.scale.y = 1.0; mesh.position.x = baseX; mesh.material.opacity = 0.82;
+      }
+    });
+    s3FoldBeam.userData.update(u, foldP);
+    renderWithReflection(lookTarget); s3.updateMatrixWorld(true);
+    const pQ = project3D(new THREE.Vector3(-1.05, -1.18, 0.3).applyMatrix4(s3.matrixWorld), W, H);
+    const pD = project3D(new THREE.Vector3(1.25, -1.18, 0.3).applyMatrix4(s3.matrixWorld), W, H);
+    const pTop = project3D(new THREE.Vector3(0.45, 1.48, 0.3).applyMatrix4(s3.matrixWorld), W, H);
+    drawLabel(hudCtx, 'QKV + KV CACHE', sliceP > 0.4 ? '-37.5% SLICED' : '16 HEADS', pQ.x, pQ.y, 1, sliceP > 0.4 ? '#ff2bd6' : '#00f0ff', 'center', 24);
+    drawLabel(hudCtx, 'W_dense', 'PROCRUSTES Q FOLDED', pD.x, pD.y, 1, '#00f0ff', 'center', 24);
+    drawLabel(hudCtx, 'W_i ← W_i + W_j (sQ)ᵀ', '0 B RUNTIME POSE', pTop.x, pTop.y, foldP, '#ff2bd6', 'center', 25);
+
+  } else if (sc.id === 's04_scale') {
+    bgMat.uniforms.uAccentA.value.setHex(0x4616a8); bgMat.uniforms.uAccentB.value.setHex(0x0066cc);
+    camera.position.set(Math.sin(u * 0.05) * 0.4, 0.96, 8.2);
+    lookTarget.set(0.55, 0.12, 0); camera.lookAt(lookTarget);
+    const tBar = sc.eq[0].at, tBest = sc.eq[1].at;
+    const grow = ease(sstep(tBar - 1.5, tBar + 2.6, t));
+    s4Towers.forEach((tw, idx) => {
+      const h = Math.max(0.08, tw.hMax * ease(clamp((grow - idx * 0.12) / 0.76, 0, 1)));
+      tw.bar.scale.y = h; tw.bar.position.y = h * 0.5;
+      tw.wire.scale.y = h; tw.wire.position.y = h * 0.5;
+      tw.kvRing.scale.setScalar(lerp(1.0, 0.625, grow));
+      tw.kvRing.rotation.z = u * 0.5;
+    });
+    s4Arc.userData.update(u, grow);
+    renderWithReflection(lookTarget); s4.updateMatrixWorld(true);
+    s4Towers.forEach((tw) => {
+      const pB = project3D(new THREE.Vector3(tw.x, -1.26, 0.3).applyMatrix4(s4.matrixWorld), W, H);
+      drawLabel(hudCtx, tw.name, tw.stat, pB.x, pB.y, sstep(0.08, 0.22, p), '#' + tw.col.toString(16).padStart(6, '0'), 'center', 21);
+    });
+    const pTop = project3D(new THREE.Vector3(1.15, 1.92, 0.2).applyMatrix4(s4.matrixWorld), W, H);
+    drawLabel(hudCtx, '2.8B @ 31.25%: +26.3% TOK/S · +0.64 PPL', '2.71× LOWER KL THAN PRUNING', pTop.x, pTop.y, sstep(tBest - 0.8, tBest + 0.8, t), '#ff2bd6', 'center', 22);
+
+  } else if (sc.id === 's05_recover_compound') {
+    bgMat.uniforms.uAccentA.value.setHex(0x4e14a8); bgMat.uniforms.uAccentB.value.setHex(0x006bd6);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.92, 7.8);
+    lookTarget.set(0.55, 0.05, 0); camera.lookAt(lookTarget);
+    const tRec = sc.eq[0].at, tB8 = sc.eq[1].at;
+    const recP = ease(sstep(tRec - 1.2, tRec + 2.4, t));
+    const b8P = ease(sstep(tB8 - 1.2, tB8 + 2.0, t));
+    s5Core.rotation.y = u * 0.24; s5CoreMat.uniforms.uTime.value = u;
+    s5Wave.rotation.set(0.9 + u * 0.45, u * 0.32, 0);
+    s5Wave.scale.setScalar(0.85 + 0.22 * recP);
+    s5B8.rotation.y = u * 0.42; s5B8Ring.rotation.z = -u * 0.35;
+    s5B8.scale.setScalar(Math.max(0.001, b8P));
+    s5Link.userData.update(u, b8P);
+    renderWithReflection(lookTarget); s5.updateMatrixWorld(true);
+    const pL = project3D(new THREE.Vector3(-0.65, -1.18, 0.3).applyMatrix4(s5.matrixWorld), W, H);
+    const pR = project3D(new THREE.Vector3(1.55, -1.18, 0.3).applyMatrix4(s5.matrixWorld), W, H);
+    drawLabel(hudCtx, '200-STEP KL RECOVERY', '2.8B WT2 PPL 57.8 → 25.9', pL.x, pL.y, sstep(0.06, 0.20, p), '#ff2bd6', 'center', 23);
+    drawLabel(hudCtx, 'C23 B₈ (64 B POSE)', '1.4B WT2 PPL 29.95 vs 70.72', pR.x, pR.y, b8P, '#00f0ff', 'center', 23);
+
+  } else {
+    bgMat.uniforms.uAccentA.value.setHex(0x521ab8); bgMat.uniforms.uAccentB.value.setHex(0x0072d8);
+    camera.position.set(Math.sin(u * 0.05) * 0.45, 0.95, lerp(7.4, 8.6, ease(p)));
+    lookTarget.set(0.55, 0.08, 0); camera.lookAt(lookTarget);
+    s6Core.rotation.y = u * 0.15; s6CoreMat.uniforms.uTime.value = u;
+    s6Rings.forEach((r, k) => { r.rotation.set(0.5 + u*(0.18+k*0.08), u*(0.24-k*0.06), k*0.7); });
+    renderWithReflection(lookTarget); s6.updateMatrixWorld(true);
+    const pC = project3D(new THREE.Vector3(0.15, -1.62, 0.3).applyMatrix4(s6.matrixWorld), W, H);
+    drawLabel(hudCtx, 'PLATONICHOTT  ·  0 SORRY', 'LEAN 4.36.0 → 9.0 KiB C23 → PYTHIA-2.8B (+33% TOK/S)', pC.x, pC.y, sstep(0.15, 0.35, p), '#00f0ff', 'center', 26);
+  }
+}
+
+/* ==========================================================================
+ * 7. INTERACTIVE AUDIO PLAYER + DETERMINISTIC HOOKS (__renderAt)
+ * ========================================================================== */
+const au = $('au');
+let seeking = false, rec = false;
+
+window.PublishingStage.mount({ canvas: null, duration: DUR, fps: 30, paint: ({ t }) => paintAt(t) });
+window.__renderAt = (t) => { rec = true; document.body.classList.add('rec'); paintAt(t); };
+
+function setPlayUI() {
+  const on = !au.paused;
+  $('play').textContent = on ? '❚❚ Pause' : '▶ Play';
+  $('big').style.display = on ? 'none' : 'grid';
+}
+async function toggle() { try { au.paused ? await au.play() : au.pause(); } catch (e) { console.warn(e); } }
+$('play').addEventListener('click', toggle);
+$('big').addEventListener('click', toggle);
+au.addEventListener('play', setPlayUI);
+au.addEventListener('pause', setPlayUI);
+au.addEventListener('ended', setPlayUI);
+$('seek').addEventListener('input', e => { seeking = true; au.currentTime = (e.target.value / 1000) * DUR; paintAt(au.currentTime); });
+$('seek').addEventListener('change', () => { seeking = false; });
+$('chap').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  au.currentTime = SCENES[+b.dataset.i].t0 + 0.05;
+  if (au.paused) toggle();
+});
+$('cc').addEventListener('click', () => {
+  const on = $('cc').getAttribute('aria-pressed') !== 'true';
+  $('cc').setAttribute('aria-pressed', on);
+  $('cap').classList.toggle('off', !on);
+});
+$('fs').addEventListener('click', () => {
+  document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen();
+});
+
+function frame() {
+  if (!rec) {
+    const t0 = au.currentTime || 0;
+    paintAt(au.paused && t0 < 0.05 ? SCENES[0].t1 - 4.0 : t0);
+    requestAnimationFrame(frame);
+  }
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

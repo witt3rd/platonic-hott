@@ -1,0 +1,3123 @@
+{
+  "voice": "elevenlabs/eleven-v4-turbo",
+  "sample_rate": 24000,
+  "duration": 319.682,
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "text": "Inside a pretrained language model, dozens of attention heads compute the same underlying geometry from rotated coordinate frames. In Layer 16 of Pythia 1.4B, heads eight and nine have completely different raw coordinates\u2014yet their centered Linear CKA hits zero point eight nine. In Homotopy Type Theory, univalence turns that orthogonal symmetry into a genuine path: u a of e, connecting one head directly to another. And once alignment is a path, you no longer compute both heads: you compute the shape once, and transport the pose.",
+      "start": 0.0,
+      "speech": 37.721,
+      "duration": 38.321,
+      "words": [
+        {
+          "word": "Inside",
+          "start": 0.06,
+          "end": 0.64
+        },
+        {
+          "word": "a",
+          "start": 0.64,
+          "end": 0.89
+        },
+        {
+          "word": "pretrained",
+          "start": 0.89,
+          "end": 1.24
+        },
+        {
+          "word": "language",
+          "start": 1.24,
+          "end": 1.62
+        },
+        {
+          "word": "model,",
+          "start": 1.62,
+          "end": 2.07
+        },
+        {
+          "word": "dozens",
+          "start": 2.44,
+          "end": 2.91
+        },
+        {
+          "word": "of",
+          "start": 2.91,
+          "end": 3.04
+        },
+        {
+          "word": "attention",
+          "start": 3.04,
+          "end": 3.49
+        },
+        {
+          "word": "heads",
+          "start": 3.49,
+          "end": 3.78
+        },
+        {
+          "word": "compute",
+          "start": 3.78,
+          "end": 4.17
+        },
+        {
+          "word": "the",
+          "start": 4.17,
+          "end": 4.42
+        },
+        {
+          "word": "same",
+          "start": 4.42,
+          "end": 4.76
+        },
+        {
+          "word": "underlying",
+          "start": 4.76,
+          "end": 5.83
+        },
+        {
+          "word": "geometry",
+          "start": 5.83,
+          "end": 6.5
+        },
+        {
+          "word": "from",
+          "start": 6.5,
+          "end": 6.83
+        },
+        {
+          "word": "rotated",
+          "start": 6.83,
+          "end": 7.27
+        },
+        {
+          "word": "coordinate",
+          "start": 7.27,
+          "end": 7.62
+        },
+        {
+          "word": "frames.",
+          "start": 7.62,
+          "end": 7.79
+        },
+        {
+          "word": "In",
+          "start": 8.41,
+          "end": 9.14
+        },
+        {
+          "word": "Layer",
+          "start": 9.14,
+          "end": 9.57
+        },
+        {
+          "word": "16",
+          "start": 9.61,
+          "end": 10.26
+        },
+        {
+          "word": "of",
+          "start": 10.26,
+          "end": 10.5
+        },
+        {
+          "word": "Pythia",
+          "start": 10.5,
+          "end": 10.79
+        },
+        {
+          "word": "1.4B,",
+          "start": 10.79,
+          "end": 11.17
+        },
+        {
+          "word": "heads",
+          "start": 11.59,
+          "end": 11.92
+        },
+        {
+          "word": "eight",
+          "start": 11.97,
+          "end": 12.19
+        },
+        {
+          "word": "and",
+          "start": 12.19,
+          "end": 12.8
+        },
+        {
+          "word": "nine",
+          "start": 12.8,
+          "end": 12.98
+        },
+        {
+          "word": "have",
+          "start": 12.98,
+          "end": 13.23
+        },
+        {
+          "word": "completely",
+          "start": 13.23,
+          "end": 13.83
+        },
+        {
+          "word": "different",
+          "start": 13.83,
+          "end": 14.65
+        },
+        {
+          "word": "raw",
+          "start": 14.65,
+          "end": 14.84
+        },
+        {
+          "word": "coordinates\u2014yet",
+          "start": 15.38,
+          "end": 16.6
+        },
+        {
+          "word": "their",
+          "start": 16.6,
+          "end": 16.8
+        },
+        {
+          "word": "centered",
+          "start": 16.8,
+          "end": 17.15
+        },
+        {
+          "word": "Linear",
+          "start": 17.15,
+          "end": 17.39
+        },
+        {
+          "word": "CKA",
+          "start": 17.43,
+          "end": 17.56
+        },
+        {
+          "word": "hits",
+          "start": 17.56,
+          "end": 17.68
+        },
+        {
+          "word": "zero",
+          "start": 17.73,
+          "end": 18.16
+        },
+        {
+          "word": "point",
+          "start": 18.16,
+          "end": 18.36
+        },
+        {
+          "word": "eight",
+          "start": 18.36,
+          "end": 18.56
+        },
+        {
+          "word": "nine.",
+          "start": 18.56,
+          "end": 18.95
+        },
+        {
+          "word": "In",
+          "start": 19.74,
+          "end": 19.93
+        },
+        {
+          "word": "Homotopy",
+          "start": 19.93,
+          "end": 20.4
+        },
+        {
+          "word": "Type",
+          "start": 20.4,
+          "end": 20.56
+        },
+        {
+          "word": "Theory,",
+          "start": 20.56,
+          "end": 21.28
+        },
+        {
+          "word": "univalence",
+          "start": 21.6,
+          "end": 22.41
+        },
+        {
+          "word": "turns",
+          "start": 22.41,
+          "end": 22.72
+        },
+        {
+          "word": "that",
+          "start": 22.72,
+          "end": 22.93
+        },
+        {
+          "word": "orthogonal",
+          "start": 22.93,
+          "end": 23.69
+        },
+        {
+          "word": "symmetry",
+          "start": 23.69,
+          "end": 24.23
+        },
+        {
+          "word": "into",
+          "start": 24.23,
+          "end": 24.45
+        },
+        {
+          "word": "a",
+          "start": 24.45,
+          "end": 24.67
+        },
+        {
+          "word": "genuine",
+          "start": 24.67,
+          "end": 25.16
+        },
+        {
+          "word": "path:",
+          "start": 25.16,
+          "end": 25.57
+        },
+        {
+          "word": "u",
+          "start": 26.08,
+          "end": 26.36
+        },
+        {
+          "word": "a",
+          "start": 26.36,
+          "end": 26.62
+        },
+        {
+          "word": "of",
+          "start": 26.62,
+          "end": 26.82
+        },
+        {
+          "word": "e,",
+          "start": 26.82,
+          "end": 27.17
+        },
+        {
+          "word": "connecting",
+          "start": 27.61,
+          "end": 28.27
+        },
+        {
+          "word": "one",
+          "start": 28.27,
+          "end": 28.42
+        },
+        {
+          "word": "head",
+          "start": 28.42,
+          "end": 28.68
+        },
+        {
+          "word": "directly",
+          "start": 28.68,
+          "end": 29.01
+        },
+        {
+          "word": "to",
+          "start": 29.01,
+          "end": 29.2
+        },
+        {
+          "word": "another.",
+          "start": 29.2,
+          "end": 29.74
+        },
+        {
+          "word": "And",
+          "start": 30.36,
+          "end": 30.56
+        },
+        {
+          "word": "once",
+          "start": 30.56,
+          "end": 30.77
+        },
+        {
+          "word": "alignment",
+          "start": 30.77,
+          "end": 31.33
+        },
+        {
+          "word": "is",
+          "start": 31.33,
+          "end": 31.46
+        },
+        {
+          "word": "a",
+          "start": 31.5,
+          "end": 31.87
+        },
+        {
+          "word": "path,",
+          "start": 31.87,
+          "end": 31.96
+        },
+        {
+          "word": "you",
+          "start": 32.19,
+          "end": 32.61
+        },
+        {
+          "word": "no",
+          "start": 32.61,
+          "end": 32.92
+        },
+        {
+          "word": "longer",
+          "start": 32.92,
+          "end": 33.33
+        },
+        {
+          "word": "compute",
+          "start": 33.33,
+          "end": 33.6
+        },
+        {
+          "word": "both",
+          "start": 33.6,
+          "end": 33.87
+        },
+        {
+          "word": "heads:",
+          "start": 33.87,
+          "end": 34.07
+        },
+        {
+          "word": "you",
+          "start": 34.57,
+          "end": 34.72
+        },
+        {
+          "word": "compute",
+          "start": 34.72,
+          "end": 35.09
+        },
+        {
+          "word": "the",
+          "start": 35.09,
+          "end": 35.3
+        },
+        {
+          "word": "shape",
+          "start": 35.3,
+          "end": 35.51
+        },
+        {
+          "word": "once,",
+          "start": 35.51,
+          "end": 36.07
+        },
+        {
+          "word": "and",
+          "start": 36.24,
+          "end": 36.47
+        },
+        {
+          "word": "transport",
+          "start": 36.47,
+          "end": 36.95
+        },
+        {
+          "word": "the",
+          "start": 36.95,
+          "end": 37.07
+        },
+        {
+          "word": "pose.",
+          "start": 37.07,
+          "end": 37.54
+        }
+      ]
+    },
+    {
+      "id": "s02_stack",
+      "text": "PlatonicHoTT builds this bridge end-to-end in Lean 4 with zero sorries and zero custom axioms. At the center sits PlatonicHoTT on HoTTLean and SetModel: twenty-seven jointly sound axioms uniting univalence, set quotients for ShapeSpace, Poly-backed W-types for hierarchical scene trees, and polynomial-view scene coherence. Beside it sits PlatonicAnalytic over real Euclidean space, proving Gram-matrix identifiability\u2014identical Gram matrices if and only if aligned by an orthogonal matrix Q in O of n\u2014plus exact zero-to-one bounds for Linear CKA. And at the bare-metal base sits PlatonicCore: an Init-only algebra dual-kernel checked by nano-lean that compiles to a nine-kilobyte freestanding C23 library with zero libc dependencies.",
+      "start": 38.321,
+      "speech": 53.891,
+      "duration": 54.491,
+      "words": [
+        {
+          "word": "PlatonicHoTT",
+          "start": 38.381,
+          "end": 39.231
+        },
+        {
+          "word": "builds",
+          "start": 39.231,
+          "end": 39.601
+        },
+        {
+          "word": "this",
+          "start": 39.601,
+          "end": 39.801
+        },
+        {
+          "word": "bridge",
+          "start": 39.861,
+          "end": 40.171
+        },
+        {
+          "word": "end-to-end",
+          "start": 40.241,
+          "end": 40.611
+        },
+        {
+          "word": "in",
+          "start": 40.611,
+          "end": 40.831
+        },
+        {
+          "word": "Lean",
+          "start": 40.831,
+          "end": 41.041
+        },
+        {
+          "word": "4",
+          "start": 41.041,
+          "end": 41.611
+        },
+        {
+          "word": "with",
+          "start": 41.611,
+          "end": 42.021
+        },
+        {
+          "word": "zero",
+          "start": 42.261,
+          "end": 42.931
+        },
+        {
+          "word": "sorries",
+          "start": 42.931,
+          "end": 43.441
+        },
+        {
+          "word": "and",
+          "start": 43.511,
+          "end": 43.751
+        },
+        {
+          "word": "zero",
+          "start": 43.751,
+          "end": 44.311
+        },
+        {
+          "word": "custom",
+          "start": 44.311,
+          "end": 44.681
+        },
+        {
+          "word": "axioms.",
+          "start": 44.681,
+          "end": 45.001
+        },
+        {
+          "word": "At",
+          "start": 45.591,
+          "end": 45.721
+        },
+        {
+          "word": "the",
+          "start": 45.721,
+          "end": 45.961
+        },
+        {
+          "word": "center",
+          "start": 45.961,
+          "end": 46.571
+        },
+        {
+          "word": "sits",
+          "start": 46.571,
+          "end": 46.761
+        },
+        {
+          "word": "PlatonicHoTT",
+          "start": 46.761,
+          "end": 47.161
+        },
+        {
+          "word": "on",
+          "start": 47.161,
+          "end": 47.441
+        },
+        {
+          "word": "HoTTLean",
+          "start": 47.511,
+          "end": 47.951
+        },
+        {
+          "word": "and",
+          "start": 47.951,
+          "end": 48.401
+        },
+        {
+          "word": "SetModel:",
+          "start": 48.451,
+          "end": 49.191
+        },
+        {
+          "word": "twenty-seven",
+          "start": 49.761,
+          "end": 50.591
+        },
+        {
+          "word": "jointly",
+          "start": 50.591,
+          "end": 51.051
+        },
+        {
+          "word": "sound",
+          "start": 51.051,
+          "end": 51.321
+        },
+        {
+          "word": "axioms",
+          "start": 51.321,
+          "end": 51.631
+        },
+        {
+          "word": "uniting",
+          "start": 51.631,
+          "end": 51.991
+        },
+        {
+          "word": "univalence,",
+          "start": 52.041,
+          "end": 53.281
+        },
+        {
+          "word": "set",
+          "start": 53.631,
+          "end": 53.931
+        },
+        {
+          "word": "quotients",
+          "start": 53.981,
+          "end": 54.461
+        },
+        {
+          "word": "for",
+          "start": 54.461,
+          "end": 54.901
+        },
+        {
+          "word": "ShapeSpace,",
+          "start": 54.941,
+          "end": 55.291
+        },
+        {
+          "word": "Poly-backed",
+          "start": 55.731,
+          "end": 56.301
+        },
+        {
+          "word": "W-types",
+          "start": 56.301,
+          "end": 56.751
+        },
+        {
+          "word": "for",
+          "start": 56.751,
+          "end": 57.091
+        },
+        {
+          "word": "hierarchical",
+          "start": 57.091,
+          "end": 57.811
+        },
+        {
+          "word": "scene",
+          "start": 57.811,
+          "end": 58.301
+        },
+        {
+          "word": "trees,",
+          "start": 58.301,
+          "end": 58.661
+        },
+        {
+          "word": "and",
+          "start": 59.051,
+          "end": 59.211
+        },
+        {
+          "word": "polynomial-view",
+          "start": 59.211,
+          "end": 60.551
+        },
+        {
+          "word": "scene",
+          "start": 60.551,
+          "end": 60.701
+        },
+        {
+          "word": "coherence.",
+          "start": 60.701,
+          "end": 61.151
+        },
+        {
+          "word": "Beside",
+          "start": 61.761,
+          "end": 62.321
+        },
+        {
+          "word": "it",
+          "start": 62.321,
+          "end": 62.671
+        },
+        {
+          "word": "sits",
+          "start": 62.671,
+          "end": 62.831
+        },
+        {
+          "word": "PlatonicAnalytic",
+          "start": 62.831,
+          "end": 63.841
+        },
+        {
+          "word": "over",
+          "start": 63.891,
+          "end": 64.371
+        },
+        {
+          "word": "real",
+          "start": 64.371,
+          "end": 64.651
+        },
+        {
+          "word": "Euclidean",
+          "start": 64.651,
+          "end": 65.081
+        },
+        {
+          "word": "space,",
+          "start": 65.081,
+          "end": 65.461
+        },
+        {
+          "word": "proving",
+          "start": 65.861,
+          "end": 66.241
+        },
+        {
+          "word": "Gram-matrix",
+          "start": 66.241,
+          "end": 66.741
+        },
+        {
+          "word": "identifiability\u2014identical",
+          "start": 66.741,
+          "end": 68.011
+        },
+        {
+          "word": "Gram",
+          "start": 68.531,
+          "end": 68.731
+        },
+        {
+          "word": "matrices",
+          "start": 68.731,
+          "end": 70.161
+        },
+        {
+          "word": "if",
+          "start": 70.251,
+          "end": 70.561
+        },
+        {
+          "word": "and",
+          "start": 70.621,
+          "end": 70.811
+        },
+        {
+          "word": "only",
+          "start": 70.811,
+          "end": 71.461
+        },
+        {
+          "word": "if",
+          "start": 71.551,
+          "end": 71.691
+        },
+        {
+          "word": "aligned",
+          "start": 71.691,
+          "end": 71.971
+        },
+        {
+          "word": "by",
+          "start": 71.971,
+          "end": 72.231
+        },
+        {
+          "word": "an",
+          "start": 72.231,
+          "end": 72.411
+        },
+        {
+          "word": "orthogonal",
+          "start": 72.411,
+          "end": 73.311
+        },
+        {
+          "word": "matrix",
+          "start": 73.351,
+          "end": 73.761
+        },
+        {
+          "word": "Q",
+          "start": 73.761,
+          "end": 73.961
+        },
+        {
+          "word": "in",
+          "start": 73.961,
+          "end": 74.211
+        },
+        {
+          "word": "O",
+          "start": 74.211,
+          "end": 74.581
+        },
+        {
+          "word": "of",
+          "start": 74.851,
+          "end": 74.961
+        },
+        {
+          "word": "n\u2014plus",
+          "start": 75.061,
+          "end": 75.271
+        },
+        {
+          "word": "exact",
+          "start": 75.271,
+          "end": 75.801
+        },
+        {
+          "word": "zero-to-one",
+          "start": 75.801,
+          "end": 76.661
+        },
+        {
+          "word": "bounds",
+          "start": 76.661,
+          "end": 77.071
+        },
+        {
+          "word": "for",
+          "start": 77.071,
+          "end": 77.241
+        },
+        {
+          "word": "Linear",
+          "start": 77.241,
+          "end": 77.841
+        },
+        {
+          "word": "CKA.",
+          "start": 77.841,
+          "end": 78.281
+        },
+        {
+          "word": "And",
+          "start": 78.891,
+          "end": 79.121
+        },
+        {
+          "word": "at",
+          "start": 79.121,
+          "end": 79.861
+        },
+        {
+          "word": "the",
+          "start": 79.861,
+          "end": 80.241
+        },
+        {
+          "word": "bare-metal",
+          "start": 80.301,
+          "end": 80.621
+        },
+        {
+          "word": "base",
+          "start": 80.621,
+          "end": 80.791
+        },
+        {
+          "word": "sits",
+          "start": 80.791,
+          "end": 81.131
+        },
+        {
+          "word": "PlatonicCore:",
+          "start": 81.181,
+          "end": 81.581
+        },
+        {
+          "word": "an",
+          "start": 82.091,
+          "end": 82.541
+        },
+        {
+          "word": "Init-only",
+          "start": 82.541,
+          "end": 82.931
+        },
+        {
+          "word": "algebra",
+          "start": 82.931,
+          "end": 83.551
+        },
+        {
+          "word": "dual-kernel",
+          "start": 83.551,
+          "end": 83.981
+        },
+        {
+          "word": "checked",
+          "start": 83.981,
+          "end": 84.431
+        },
+        {
+          "word": "by",
+          "start": 84.431,
+          "end": 84.691
+        },
+        {
+          "word": "nano-lean",
+          "start": 84.761,
+          "end": 85.701
+        },
+        {
+          "word": "that",
+          "start": 85.951,
+          "end": 86.061
+        },
+        {
+          "word": "compiles",
+          "start": 86.061,
+          "end": 86.621
+        },
+        {
+          "word": "to",
+          "start": 86.621,
+          "end": 86.921
+        },
+        {
+          "word": "a",
+          "start": 86.921,
+          "end": 87.241
+        },
+        {
+          "word": "nine-kilobyte",
+          "start": 87.241,
+          "end": 88.101
+        },
+        {
+          "word": "freestanding",
+          "start": 88.101,
+          "end": 88.931
+        },
+        {
+          "word": "C23",
+          "start": 88.931,
+          "end": 89.151
+        },
+        {
+          "word": "library",
+          "start": 89.151,
+          "end": 89.921
+        },
+        {
+          "word": "with",
+          "start": 90.201,
+          "end": 90.471
+        },
+        {
+          "word": "zero",
+          "start": 90.471,
+          "end": 91.151
+        },
+        {
+          "word": "libc",
+          "start": 91.151,
+          "end": 91.391
+        },
+        {
+          "word": "dependencies.",
+          "start": 91.391,
+          "end": 91.961
+        }
+      ]
+    },
+    {
+      "id": "s03_fold",
+      "text": "How does a synthetic path speed up an off-the-shelf transformer? First, we rank every candidate head pair globally across all layers by the exact residual-stream perturbation induced by folding head j into a surviving representative head i. Unlike scale-invariant CKA, which piles drops into sensitive early layers, this output-weighted transport residual finds the true low-error orbits across the whole network. Next, we fold each orthogonal Procrustes map Q statically into the output projection matrix W dense\u2014and physically slice the redundant head out of query-key-value and out of the KV cache. Zero runtime pose overhead. Real matrix rows and real KV-cache slabs disappear.",
+      "start": 92.811,
+      "speech": 46.838,
+      "duration": 47.438,
+      "words": [
+        {
+          "word": "How",
+          "start": 92.871,
+          "end": 93.211
+        },
+        {
+          "word": "does",
+          "start": 93.211,
+          "end": 93.621
+        },
+        {
+          "word": "a",
+          "start": 93.621,
+          "end": 93.941
+        },
+        {
+          "word": "synthetic",
+          "start": 93.981,
+          "end": 94.341
+        },
+        {
+          "word": "path",
+          "start": 94.341,
+          "end": 94.531
+        },
+        {
+          "word": "speed",
+          "start": 94.531,
+          "end": 94.791
+        },
+        {
+          "word": "up",
+          "start": 94.791,
+          "end": 94.981
+        },
+        {
+          "word": "an",
+          "start": 94.981,
+          "end": 95.201
+        },
+        {
+          "word": "off-the-shelf",
+          "start": 95.201,
+          "end": 95.571
+        },
+        {
+          "word": "transformer?",
+          "start": 95.571,
+          "end": 96.241
+        },
+        {
+          "word": "First,",
+          "start": 96.801,
+          "end": 97.391
+        },
+        {
+          "word": "we",
+          "start": 97.501,
+          "end": 97.671
+        },
+        {
+          "word": "rank",
+          "start": 97.671,
+          "end": 97.971
+        },
+        {
+          "word": "every",
+          "start": 98.041,
+          "end": 98.361
+        },
+        {
+          "word": "candidate",
+          "start": 98.401,
+          "end": 98.841
+        },
+        {
+          "word": "head",
+          "start": 98.841,
+          "end": 99.141
+        },
+        {
+          "word": "pair",
+          "start": 99.141,
+          "end": 99.411
+        },
+        {
+          "word": "globally",
+          "start": 99.411,
+          "end": 100.041
+        },
+        {
+          "word": "across",
+          "start": 100.041,
+          "end": 100.501
+        },
+        {
+          "word": "all",
+          "start": 100.591,
+          "end": 100.831
+        },
+        {
+          "word": "layers",
+          "start": 100.831,
+          "end": 101.121
+        },
+        {
+          "word": "by",
+          "start": 101.121,
+          "end": 101.341
+        },
+        {
+          "word": "the",
+          "start": 101.591,
+          "end": 101.771
+        },
+        {
+          "word": "exact",
+          "start": 101.771,
+          "end": 102.321
+        },
+        {
+          "word": "residual-stream",
+          "start": 102.321,
+          "end": 103.061
+        },
+        {
+          "word": "perturbation",
+          "start": 103.061,
+          "end": 104.101
+        },
+        {
+          "word": "induced",
+          "start": 104.361,
+          "end": 104.781
+        },
+        {
+          "word": "by",
+          "start": 104.821,
+          "end": 105.021
+        },
+        {
+          "word": "folding",
+          "start": 105.021,
+          "end": 105.361
+        },
+        {
+          "word": "head",
+          "start": 105.361,
+          "end": 105.561
+        },
+        {
+          "word": "j",
+          "start": 105.561,
+          "end": 106.051
+        },
+        {
+          "word": "into",
+          "start": 106.051,
+          "end": 106.451
+        },
+        {
+          "word": "a",
+          "start": 106.451,
+          "end": 106.611
+        },
+        {
+          "word": "surviving",
+          "start": 106.611,
+          "end": 107.131
+        },
+        {
+          "word": "representative",
+          "start": 107.131,
+          "end": 107.641
+        },
+        {
+          "word": "head",
+          "start": 107.641,
+          "end": 107.911
+        },
+        {
+          "word": "i.",
+          "start": 107.961,
+          "end": 108.301
+        },
+        {
+          "word": "Unlike",
+          "start": 108.971,
+          "end": 109.501
+        },
+        {
+          "word": "scale-invariant",
+          "start": 109.501,
+          "end": 110.461
+        },
+        {
+          "word": "CKA,",
+          "start": 110.461,
+          "end": 111.101
+        },
+        {
+          "word": "which",
+          "start": 111.351,
+          "end": 111.521
+        },
+        {
+          "word": "piles",
+          "start": 111.521,
+          "end": 111.931
+        },
+        {
+          "word": "drops",
+          "start": 111.931,
+          "end": 112.221
+        },
+        {
+          "word": "into",
+          "start": 112.221,
+          "end": 112.621
+        },
+        {
+          "word": "sensitive",
+          "start": 112.621,
+          "end": 113.041
+        },
+        {
+          "word": "early",
+          "start": 113.041,
+          "end": 113.521
+        },
+        {
+          "word": "layers,",
+          "start": 113.521,
+          "end": 113.751
+        },
+        {
+          "word": "this",
+          "start": 114.261,
+          "end": 114.501
+        },
+        {
+          "word": "output-weighted",
+          "start": 114.571,
+          "end": 115.351
+        },
+        {
+          "word": "transport",
+          "start": 115.351,
+          "end": 115.771
+        },
+        {
+          "word": "residual",
+          "start": 115.771,
+          "end": 116.311
+        },
+        {
+          "word": "finds",
+          "start": 116.311,
+          "end": 116.621
+        },
+        {
+          "word": "the",
+          "start": 116.621,
+          "end": 116.921
+        },
+        {
+          "word": "true",
+          "start": 116.921,
+          "end": 117.061
+        },
+        {
+          "word": "low-error",
+          "start": 117.061,
+          "end": 118.071
+        },
+        {
+          "word": "orbits",
+          "start": 118.071,
+          "end": 118.591
+        },
+        {
+          "word": "across",
+          "start": 118.591,
+          "end": 118.881
+        },
+        {
+          "word": "the",
+          "start": 118.881,
+          "end": 119.111
+        },
+        {
+          "word": "whole",
+          "start": 119.111,
+          "end": 119.461
+        },
+        {
+          "word": "network.",
+          "start": 119.461,
+          "end": 119.671
+        },
+        {
+          "word": "Next,",
+          "start": 120.321,
+          "end": 120.741
+        },
+        {
+          "word": "we",
+          "start": 120.741,
+          "end": 121.071
+        },
+        {
+          "word": "fold",
+          "start": 121.071,
+          "end": 121.341
+        },
+        {
+          "word": "each",
+          "start": 121.401,
+          "end": 121.711
+        },
+        {
+          "word": "orthogonal",
+          "start": 121.711,
+          "end": 122.421
+        },
+        {
+          "word": "Procrustes",
+          "start": 122.421,
+          "end": 123.301
+        },
+        {
+          "word": "map",
+          "start": 123.341,
+          "end": 123.801
+        },
+        {
+          "word": "Q",
+          "start": 123.851,
+          "end": 124.041
+        },
+        {
+          "word": "statically",
+          "start": 124.041,
+          "end": 125.001
+        },
+        {
+          "word": "into",
+          "start": 125.001,
+          "end": 125.211
+        },
+        {
+          "word": "the",
+          "start": 125.261,
+          "end": 125.411
+        },
+        {
+          "word": "output",
+          "start": 125.451,
+          "end": 125.761
+        },
+        {
+          "word": "projection",
+          "start": 125.761,
+          "end": 126.461
+        },
+        {
+          "word": "matrix",
+          "start": 126.461,
+          "end": 127.171
+        },
+        {
+          "word": "W",
+          "start": 127.171,
+          "end": 127.371
+        },
+        {
+          "word": "dense\u2014and",
+          "start": 127.601,
+          "end": 127.761
+        },
+        {
+          "word": "physically",
+          "start": 127.821,
+          "end": 128.401
+        },
+        {
+          "word": "slice",
+          "start": 128.401,
+          "end": 128.731
+        },
+        {
+          "word": "the",
+          "start": 128.731,
+          "end": 129.041
+        },
+        {
+          "word": "redundant",
+          "start": 129.041,
+          "end": 129.701
+        },
+        {
+          "word": "head",
+          "start": 129.701,
+          "end": 130.061
+        },
+        {
+          "word": "out",
+          "start": 130.061,
+          "end": 130.331
+        },
+        {
+          "word": "of",
+          "start": 130.371,
+          "end": 130.711
+        },
+        {
+          "word": "query-key-value",
+          "start": 130.711,
+          "end": 131.361
+        },
+        {
+          "word": "and",
+          "start": 131.661,
+          "end": 131.831
+        },
+        {
+          "word": "out",
+          "start": 131.831,
+          "end": 132.211
+        },
+        {
+          "word": "of",
+          "start": 132.211,
+          "end": 132.421
+        },
+        {
+          "word": "the",
+          "start": 132.421,
+          "end": 132.611
+        },
+        {
+          "word": "KV",
+          "start": 132.611,
+          "end": 132.841
+        },
+        {
+          "word": "cache.",
+          "start": 132.841,
+          "end": 133.031
+        },
+        {
+          "word": "Zero",
+          "start": 133.551,
+          "end": 134.361
+        },
+        {
+          "word": "runtime",
+          "start": 134.361,
+          "end": 134.671
+        },
+        {
+          "word": "pose",
+          "start": 134.671,
+          "end": 134.881
+        },
+        {
+          "word": "overhead.",
+          "start": 134.881,
+          "end": 135.391
+        },
+        {
+          "word": "Real",
+          "start": 135.901,
+          "end": 136.371
+        },
+        {
+          "word": "matrix",
+          "start": 136.371,
+          "end": 137.111
+        },
+        {
+          "word": "rows",
+          "start": 137.111,
+          "end": 137.601
+        },
+        {
+          "word": "and",
+          "start": 137.601,
+          "end": 137.981
+        },
+        {
+          "word": "real",
+          "start": 137.981,
+          "end": 138.371
+        },
+        {
+          "word": "KV-cache",
+          "start": 138.371,
+          "end": 138.761
+        },
+        {
+          "word": "slabs",
+          "start": 138.761,
+          "end": 139.111
+        },
+        {
+          "word": "disappear.",
+          "start": 139.111,
+          "end": 139.441
+        }
+      ]
+    },
+    {
+      "id": "s04_scale",
+      "text": "We ran this identical zero-training rewrite across three Pythia scales on an NVIDIA GB10: 410 million, 1.4 billion, and 2.8 billion parameters. At 37.5 percent of attention heads and KV cache removed, batch-16 decode throughput climbs monotonically with scale: plus 25.4 percent on 410M, plus 30.0 percent on 1.4B, and plus 33.1 percent on 2.8B\u2014saving 600 megabytes of physical KV cache. On Pythia 2.8B at 31.25 percent removed\u2014320 of 1,024 heads gone with zero training\u2014decode jumps 26.3 percent at only plus zero point six four perplexity and two point seven times lower KL divergence than matched head pruning. Across all fifteen cross-scale operating points, orthogonal transport beats naive pruning every single time.",
+      "start": 140.249,
+      "speech": 63.086,
+      "duration": 63.686,
+      "words": [
+        {
+          "word": "We",
+          "start": 140.349,
+          "end": 140.939
+        },
+        {
+          "word": "ran",
+          "start": 140.939,
+          "end": 141.189
+        },
+        {
+          "word": "this",
+          "start": 141.189,
+          "end": 141.459
+        },
+        {
+          "word": "identical",
+          "start": 141.459,
+          "end": 142.119
+        },
+        {
+          "word": "zero-training",
+          "start": 142.119,
+          "end": 142.919
+        },
+        {
+          "word": "rewrite",
+          "start": 142.989,
+          "end": 143.469
+        },
+        {
+          "word": "across",
+          "start": 143.469,
+          "end": 143.769
+        },
+        {
+          "word": "three",
+          "start": 143.829,
+          "end": 144.009
+        },
+        {
+          "word": "Pythia",
+          "start": 144.009,
+          "end": 144.299
+        },
+        {
+          "word": "scales",
+          "start": 144.299,
+          "end": 144.739
+        },
+        {
+          "word": "on",
+          "start": 144.829,
+          "end": 145.289
+        },
+        {
+          "word": "an",
+          "start": 145.289,
+          "end": 145.679
+        },
+        {
+          "word": "NVIDIA",
+          "start": 145.679,
+          "end": 146.119
+        },
+        {
+          "word": "GB10:",
+          "start": 146.119,
+          "end": 146.439
+        },
+        {
+          "word": "410",
+          "start": 146.969,
+          "end": 147.499
+        },
+        {
+          "word": "million,",
+          "start": 147.499,
+          "end": 148.199
+        },
+        {
+          "word": "1.4",
+          "start": 148.519,
+          "end": 148.999
+        },
+        {
+          "word": "billion,",
+          "start": 148.999,
+          "end": 149.739
+        },
+        {
+          "word": "and",
+          "start": 150.049,
+          "end": 150.239
+        },
+        {
+          "word": "2.8",
+          "start": 150.239,
+          "end": 150.779
+        },
+        {
+          "word": "billion",
+          "start": 150.829,
+          "end": 151.019
+        },
+        {
+          "word": "parameters.",
+          "start": 151.019,
+          "end": 151.979
+        },
+        {
+          "word": "At",
+          "start": 152.519,
+          "end": 152.709
+        },
+        {
+          "word": "37.5",
+          "start": 152.749,
+          "end": 153.389
+        },
+        {
+          "word": "percent",
+          "start": 153.389,
+          "end": 153.979
+        },
+        {
+          "word": "of",
+          "start": 154.019,
+          "end": 154.469
+        },
+        {
+          "word": "attention",
+          "start": 154.469,
+          "end": 155.109
+        },
+        {
+          "word": "heads",
+          "start": 155.109,
+          "end": 155.319
+        },
+        {
+          "word": "and",
+          "start": 155.319,
+          "end": 155.519
+        },
+        {
+          "word": "KV",
+          "start": 155.519,
+          "end": 155.689
+        },
+        {
+          "word": "cache",
+          "start": 155.689,
+          "end": 155.999
+        },
+        {
+          "word": "removed,",
+          "start": 155.999,
+          "end": 156.569
+        },
+        {
+          "word": "batch-16",
+          "start": 157.069,
+          "end": 157.679
+        },
+        {
+          "word": "decode",
+          "start": 157.679,
+          "end": 158.219
+        },
+        {
+          "word": "throughput",
+          "start": 158.219,
+          "end": 158.749
+        },
+        {
+          "word": "climbs",
+          "start": 158.749,
+          "end": 158.969
+        },
+        {
+          "word": "monotonically",
+          "start": 159.009,
+          "end": 159.789
+        },
+        {
+          "word": "with",
+          "start": 159.789,
+          "end": 160.509
+        },
+        {
+          "word": "scale:",
+          "start": 160.509,
+          "end": 160.849
+        },
+        {
+          "word": "plus",
+          "start": 161.459,
+          "end": 161.699
+        },
+        {
+          "word": "25.4",
+          "start": 161.699,
+          "end": 162.909
+        },
+        {
+          "word": "percent",
+          "start": 162.909,
+          "end": 163.369
+        },
+        {
+          "word": "on",
+          "start": 163.429,
+          "end": 164.099
+        },
+        {
+          "word": "410M,",
+          "start": 164.099,
+          "end": 164.689
+        },
+        {
+          "word": "plus",
+          "start": 165.209,
+          "end": 165.509
+        },
+        {
+          "word": "30.0",
+          "start": 165.549,
+          "end": 166.479
+        },
+        {
+          "word": "percent",
+          "start": 166.479,
+          "end": 166.939
+        },
+        {
+          "word": "on",
+          "start": 167.009,
+          "end": 167.469
+        },
+        {
+          "word": "1.4B,",
+          "start": 167.469,
+          "end": 168.379
+        },
+        {
+          "word": "and",
+          "start": 168.789,
+          "end": 169.239
+        },
+        {
+          "word": "plus",
+          "start": 169.239,
+          "end": 169.809
+        },
+        {
+          "word": "33.1",
+          "start": 169.849,
+          "end": 170.849
+        },
+        {
+          "word": "percent",
+          "start": 170.969,
+          "end": 171.329
+        },
+        {
+          "word": "on",
+          "start": 171.329,
+          "end": 171.579
+        },
+        {
+          "word": "2.8B\u2014saving",
+          "start": 171.579,
+          "end": 172.159
+        },
+        {
+          "word": "600",
+          "start": 172.569,
+          "end": 173.389
+        },
+        {
+          "word": "megabytes",
+          "start": 173.389,
+          "end": 174.219
+        },
+        {
+          "word": "of",
+          "start": 174.219,
+          "end": 174.449
+        },
+        {
+          "word": "physical",
+          "start": 174.449,
+          "end": 175.269
+        },
+        {
+          "word": "KV",
+          "start": 175.269,
+          "end": 175.529
+        },
+        {
+          "word": "cache.",
+          "start": 175.529,
+          "end": 175.729
+        },
+        {
+          "word": "On",
+          "start": 176.329,
+          "end": 176.509
+        },
+        {
+          "word": "Pythia",
+          "start": 176.509,
+          "end": 176.949
+        },
+        {
+          "word": "2.8B",
+          "start": 176.999,
+          "end": 177.219
+        },
+        {
+          "word": "at",
+          "start": 177.219,
+          "end": 177.639
+        },
+        {
+          "word": "31.25",
+          "start": 177.639,
+          "end": 178.149
+        },
+        {
+          "word": "percent",
+          "start": 178.199,
+          "end": 178.429
+        },
+        {
+          "word": "removed\u2014320",
+          "start": 178.429,
+          "end": 178.949
+        },
+        {
+          "word": "of",
+          "start": 178.949,
+          "end": 179.189
+        },
+        {
+          "word": "1,024",
+          "start": 179.189,
+          "end": 179.689
+        },
+        {
+          "word": "heads",
+          "start": 179.689,
+          "end": 180.019
+        },
+        {
+          "word": "gone",
+          "start": 180.019,
+          "end": 180.519
+        },
+        {
+          "word": "with",
+          "start": 180.999,
+          "end": 181.629
+        },
+        {
+          "word": "zero",
+          "start": 181.629,
+          "end": 182.139
+        },
+        {
+          "word": "training\u2014decode",
+          "start": 182.139,
+          "end": 183.099
+        },
+        {
+          "word": "jumps",
+          "start": 183.099,
+          "end": 183.339
+        },
+        {
+          "word": "26.3",
+          "start": 183.339,
+          "end": 184.999
+        },
+        {
+          "word": "percent",
+          "start": 185.389,
+          "end": 186.059
+        },
+        {
+          "word": "at",
+          "start": 186.059,
+          "end": 186.419
+        },
+        {
+          "word": "only",
+          "start": 186.459,
+          "end": 187.099
+        },
+        {
+          "word": "plus",
+          "start": 187.099,
+          "end": 187.599
+        },
+        {
+          "word": "zero",
+          "start": 187.599,
+          "end": 188.059
+        },
+        {
+          "word": "point",
+          "start": 188.359,
+          "end": 188.889
+        },
+        {
+          "word": "six",
+          "start": 188.889,
+          "end": 189.179
+        },
+        {
+          "word": "four",
+          "start": 189.179,
+          "end": 189.599
+        },
+        {
+          "word": "perplexity",
+          "start": 189.599,
+          "end": 190.209
+        },
+        {
+          "word": "and",
+          "start": 190.209,
+          "end": 190.419
+        },
+        {
+          "word": "two",
+          "start": 190.419,
+          "end": 190.579
+        },
+        {
+          "word": "point",
+          "start": 190.579,
+          "end": 190.779
+        },
+        {
+          "word": "seven",
+          "start": 190.779,
+          "end": 191.489
+        },
+        {
+          "word": "times",
+          "start": 191.549,
+          "end": 191.999
+        },
+        {
+          "word": "lower",
+          "start": 191.999,
+          "end": 192.989
+        },
+        {
+          "word": "KL",
+          "start": 192.989,
+          "end": 193.399
+        },
+        {
+          "word": "divergence",
+          "start": 193.439,
+          "end": 194.129
+        },
+        {
+          "word": "than",
+          "start": 194.129,
+          "end": 194.399
+        },
+        {
+          "word": "matched",
+          "start": 194.599,
+          "end": 195.089
+        },
+        {
+          "word": "head",
+          "start": 195.089,
+          "end": 195.329
+        },
+        {
+          "word": "pruning.",
+          "start": 195.329,
+          "end": 195.709
+        },
+        {
+          "word": "Across",
+          "start": 196.279,
+          "end": 196.699
+        },
+        {
+          "word": "all",
+          "start": 196.749,
+          "end": 197.019
+        },
+        {
+          "word": "fifteen",
+          "start": 197.019,
+          "end": 197.279
+        },
+        {
+          "word": "cross-scale",
+          "start": 197.319,
+          "end": 197.989
+        },
+        {
+          "word": "operating",
+          "start": 197.989,
+          "end": 198.769
+        },
+        {
+          "word": "points,",
+          "start": 198.769,
+          "end": 199.139
+        },
+        {
+          "word": "orthogonal",
+          "start": 199.479,
+          "end": 200.139
+        },
+        {
+          "word": "transport",
+          "start": 200.139,
+          "end": 200.509
+        },
+        {
+          "word": "beats",
+          "start": 200.549,
+          "end": 200.819
+        },
+        {
+          "word": "naive",
+          "start": 200.819,
+          "end": 201.099
+        },
+        {
+          "word": "pruning",
+          "start": 201.099,
+          "end": 201.569
+        },
+        {
+          "word": "every",
+          "start": 201.619,
+          "end": 202.039
+        },
+        {
+          "word": "single",
+          "start": 202.139,
+          "end": 202.829
+        },
+        {
+          "word": "time.",
+          "start": 202.829,
+          "end": 203.159
+        }
+      ]
+    },
+    {
+      "id": "s05_recover_compound",
+      "text": "To push past the zero-shot frontier, we freeze the smaller skeleton and run just 200 steps of teacher-student KL distillation on the surviving attention weights\u2014zero added parameters, under three minutes on a single GPU. On Pythia 2.8B with 37.5 percent of heads removed, WikiText-2 perplexity drops from 57.8 down to 25.9\u2014within 1.84 points of the unmodified 24.1 baseline\u2014while keeping the full 31.6 percent speedup and 37.5 percent KV reduction. Then we layer our freestanding nine-kilobyte C23 B8 kernel directly onto a 128-dimensional residual slice of the recovered 1.4B model. Sixty-four bytes of packed pose tags\u2014512 times smaller than a dense orthogonal matrix, verified bit-exact against GPU decode\u2014compose cleanly with zero quality cliff, holding WikiText-2 perplexity at 29.95 where pruning the same slice collapses to 70.72.",
+      "start": 203.935,
+      "speech": 70.348,
+      "duration": 70.948,
+      "words": [
+        {
+          "word": "To",
+          "start": 204.025,
+          "end": 204.155
+        },
+        {
+          "word": "push",
+          "start": 204.155,
+          "end": 204.455
+        },
+        {
+          "word": "past",
+          "start": 204.455,
+          "end": 204.815
+        },
+        {
+          "word": "the",
+          "start": 204.815,
+          "end": 205.005
+        },
+        {
+          "word": "zero-shot",
+          "start": 205.005,
+          "end": 205.575
+        },
+        {
+          "word": "frontier,",
+          "start": 205.575,
+          "end": 206.245
+        },
+        {
+          "word": "we",
+          "start": 206.685,
+          "end": 206.945
+        },
+        {
+          "word": "freeze",
+          "start": 206.945,
+          "end": 207.255
+        },
+        {
+          "word": "the",
+          "start": 207.255,
+          "end": 207.465
+        },
+        {
+          "word": "smaller",
+          "start": 207.465,
+          "end": 207.885
+        },
+        {
+          "word": "skeleton",
+          "start": 207.885,
+          "end": 208.465
+        },
+        {
+          "word": "and",
+          "start": 208.545,
+          "end": 208.735
+        },
+        {
+          "word": "run",
+          "start": 208.735,
+          "end": 208.965
+        },
+        {
+          "word": "just",
+          "start": 208.965,
+          "end": 209.175
+        },
+        {
+          "word": "200",
+          "start": 209.245,
+          "end": 209.925
+        },
+        {
+          "word": "steps",
+          "start": 209.925,
+          "end": 210.135
+        },
+        {
+          "word": "of",
+          "start": 210.135,
+          "end": 210.365
+        },
+        {
+          "word": "teacher-student",
+          "start": 210.435,
+          "end": 210.885
+        },
+        {
+          "word": "KL",
+          "start": 210.885,
+          "end": 211.235
+        },
+        {
+          "word": "distillation",
+          "start": 211.275,
+          "end": 211.885
+        },
+        {
+          "word": "on",
+          "start": 211.885,
+          "end": 212.265
+        },
+        {
+          "word": "the",
+          "start": 212.265,
+          "end": 212.475
+        },
+        {
+          "word": "surviving",
+          "start": 212.785,
+          "end": 213.195
+        },
+        {
+          "word": "attention",
+          "start": 213.195,
+          "end": 213.625
+        },
+        {
+          "word": "weights\u2014zero",
+          "start": 213.625,
+          "end": 214.175
+        },
+        {
+          "word": "added",
+          "start": 214.175,
+          "end": 214.345
+        },
+        {
+          "word": "parameters,",
+          "start": 214.775,
+          "end": 216.175
+        },
+        {
+          "word": "under",
+          "start": 216.605,
+          "end": 216.905
+        },
+        {
+          "word": "three",
+          "start": 216.905,
+          "end": 217.005
+        },
+        {
+          "word": "minutes",
+          "start": 217.005,
+          "end": 217.615
+        },
+        {
+          "word": "on",
+          "start": 217.615,
+          "end": 217.855
+        },
+        {
+          "word": "a",
+          "start": 217.855,
+          "end": 218.065
+        },
+        {
+          "word": "single",
+          "start": 218.065,
+          "end": 218.395
+        },
+        {
+          "word": "GPU.",
+          "start": 218.395,
+          "end": 218.795
+        },
+        {
+          "word": "On",
+          "start": 219.405,
+          "end": 219.575
+        },
+        {
+          "word": "Pythia",
+          "start": 219.575,
+          "end": 220.035
+        },
+        {
+          "word": "2.8B",
+          "start": 220.035,
+          "end": 220.265
+        },
+        {
+          "word": "with",
+          "start": 220.265,
+          "end": 221.145
+        },
+        {
+          "word": "37.5",
+          "start": 221.205,
+          "end": 222.105
+        },
+        {
+          "word": "percent",
+          "start": 222.105,
+          "end": 222.595
+        },
+        {
+          "word": "of",
+          "start": 222.595,
+          "end": 222.975
+        },
+        {
+          "word": "heads",
+          "start": 222.975,
+          "end": 223.195
+        },
+        {
+          "word": "removed,",
+          "start": 223.195,
+          "end": 223.755
+        },
+        {
+          "word": "WikiText-2",
+          "start": 224.255,
+          "end": 225.135
+        },
+        {
+          "word": "perplexity",
+          "start": 225.135,
+          "end": 226.215
+        },
+        {
+          "word": "drops",
+          "start": 226.215,
+          "end": 226.435
+        },
+        {
+          "word": "from",
+          "start": 226.435,
+          "end": 226.635
+        },
+        {
+          "word": "57.8",
+          "start": 226.635,
+          "end": 227.615
+        },
+        {
+          "word": "down",
+          "start": 227.955,
+          "end": 228.285
+        },
+        {
+          "word": "to",
+          "start": 228.285,
+          "end": 228.855
+        },
+        {
+          "word": "25.9\u2014within",
+          "start": 228.855,
+          "end": 229.465
+        },
+        {
+          "word": "1.84",
+          "start": 229.805,
+          "end": 230.905
+        },
+        {
+          "word": "points",
+          "start": 230.905,
+          "end": 231.165
+        },
+        {
+          "word": "of",
+          "start": 231.165,
+          "end": 231.425
+        },
+        {
+          "word": "the",
+          "start": 231.465,
+          "end": 231.895
+        },
+        {
+          "word": "unmodified",
+          "start": 231.935,
+          "end": 232.735
+        },
+        {
+          "word": "24.1",
+          "start": 232.735,
+          "end": 233.575
+        },
+        {
+          "word": "baseline\u2014while",
+          "start": 233.575,
+          "end": 234.595
+        },
+        {
+          "word": "keeping",
+          "start": 234.935,
+          "end": 235.085
+        },
+        {
+          "word": "the",
+          "start": 235.155,
+          "end": 235.345
+        },
+        {
+          "word": "full",
+          "start": 235.345,
+          "end": 235.545
+        },
+        {
+          "word": "31.6",
+          "start": 235.545,
+          "end": 236.775
+        },
+        {
+          "word": "percent",
+          "start": 236.775,
+          "end": 237.305
+        },
+        {
+          "word": "speedup",
+          "start": 237.305,
+          "end": 237.795
+        },
+        {
+          "word": "and",
+          "start": 237.845,
+          "end": 238.175
+        },
+        {
+          "word": "37.5",
+          "start": 238.625,
+          "end": 239.475
+        },
+        {
+          "word": "percent",
+          "start": 239.475,
+          "end": 239.975
+        },
+        {
+          "word": "KV",
+          "start": 239.975,
+          "end": 240.395
+        },
+        {
+          "word": "reduction.",
+          "start": 240.435,
+          "end": 241.335
+        },
+        {
+          "word": "Then",
+          "start": 241.905,
+          "end": 242.645
+        },
+        {
+          "word": "we",
+          "start": 242.645,
+          "end": 242.875
+        },
+        {
+          "word": "layer",
+          "start": 242.875,
+          "end": 243.195
+        },
+        {
+          "word": "our",
+          "start": 243.195,
+          "end": 243.965
+        },
+        {
+          "word": "freestanding",
+          "start": 243.965,
+          "end": 244.485
+        },
+        {
+          "word": "nine-kilobyte",
+          "start": 244.485,
+          "end": 245.695
+        },
+        {
+          "word": "C23",
+          "start": 245.695,
+          "end": 245.905
+        },
+        {
+          "word": "B8",
+          "start": 245.945,
+          "end": 246.435
+        },
+        {
+          "word": "kernel",
+          "start": 246.705,
+          "end": 247.075
+        },
+        {
+          "word": "directly",
+          "start": 247.075,
+          "end": 247.865
+        },
+        {
+          "word": "onto",
+          "start": 247.865,
+          "end": 248.395
+        },
+        {
+          "word": "a",
+          "start": 248.395,
+          "end": 248.915
+        },
+        {
+          "word": "128-dimensional",
+          "start": 248.915,
+          "end": 249.495
+        },
+        {
+          "word": "residual",
+          "start": 249.495,
+          "end": 249.945
+        },
+        {
+          "word": "slice",
+          "start": 249.945,
+          "end": 250.155
+        },
+        {
+          "word": "of",
+          "start": 250.155,
+          "end": 250.575
+        },
+        {
+          "word": "the",
+          "start": 250.875,
+          "end": 251.255
+        },
+        {
+          "word": "recovered",
+          "start": 251.255,
+          "end": 251.915
+        },
+        {
+          "word": "1.4B",
+          "start": 251.915,
+          "end": 252.155
+        },
+        {
+          "word": "model.",
+          "start": 252.155,
+          "end": 252.935
+        },
+        {
+          "word": "Sixty-four",
+          "start": 253.415,
+          "end": 254.145
+        },
+        {
+          "word": "bytes",
+          "start": 254.145,
+          "end": 254.595
+        },
+        {
+          "word": "of",
+          "start": 254.645,
+          "end": 254.975
+        },
+        {
+          "word": "packed",
+          "start": 254.975,
+          "end": 255.275
+        },
+        {
+          "word": "pose",
+          "start": 255.275,
+          "end": 255.565
+        },
+        {
+          "word": "tags\u2014512",
+          "start": 255.565,
+          "end": 255.735
+        },
+        {
+          "word": "times",
+          "start": 256.085,
+          "end": 256.765
+        },
+        {
+          "word": "smaller",
+          "start": 256.765,
+          "end": 257.095
+        },
+        {
+          "word": "than",
+          "start": 257.095,
+          "end": 257.535
+        },
+        {
+          "word": "a",
+          "start": 257.535,
+          "end": 258.205
+        },
+        {
+          "word": "dense",
+          "start": 258.205,
+          "end": 258.475
+        },
+        {
+          "word": "orthogonal",
+          "start": 258.475,
+          "end": 259.425
+        },
+        {
+          "word": "matrix,",
+          "start": 259.425,
+          "end": 259.595
+        },
+        {
+          "word": "verified",
+          "start": 260.075,
+          "end": 260.805
+        },
+        {
+          "word": "bit-exact",
+          "start": 260.805,
+          "end": 261.405
+        },
+        {
+          "word": "against",
+          "start": 261.405,
+          "end": 261.815
+        },
+        {
+          "word": "GPU",
+          "start": 261.815,
+          "end": 262.025
+        },
+        {
+          "word": "decode\u2014compose",
+          "start": 262.025,
+          "end": 263.225
+        },
+        {
+          "word": "cleanly",
+          "start": 263.335,
+          "end": 263.845
+        },
+        {
+          "word": "with",
+          "start": 263.845,
+          "end": 263.955
+        },
+        {
+          "word": "zero",
+          "start": 263.955,
+          "end": 264.895
+        },
+        {
+          "word": "quality",
+          "start": 264.895,
+          "end": 265.365
+        },
+        {
+          "word": "cliff,",
+          "start": 265.365,
+          "end": 265.655
+        },
+        {
+          "word": "holding",
+          "start": 266.165,
+          "end": 266.855
+        },
+        {
+          "word": "WikiText-2",
+          "start": 266.855,
+          "end": 267.435
+        },
+        {
+          "word": "perplexity",
+          "start": 267.435,
+          "end": 268.195
+        },
+        {
+          "word": "at",
+          "start": 268.375,
+          "end": 268.515
+        },
+        {
+          "word": "29.95",
+          "start": 268.515,
+          "end": 270.215
+        },
+        {
+          "word": "where",
+          "start": 270.565,
+          "end": 270.745
+        },
+        {
+          "word": "pruning",
+          "start": 270.745,
+          "end": 271.685
+        },
+        {
+          "word": "the",
+          "start": 271.685,
+          "end": 271.995
+        },
+        {
+          "word": "same",
+          "start": 271.995,
+          "end": 272.315
+        },
+        {
+          "word": "slice",
+          "start": 272.315,
+          "end": 272.555
+        },
+        {
+          "word": "collapses",
+          "start": 272.555,
+          "end": 273.195
+        },
+        {
+          "word": "to",
+          "start": 273.195,
+          "end": 273.395
+        },
+        {
+          "word": "70.72.",
+          "start": 273.395,
+          "end": 274.085
+        }
+      ]
+    },
+    {
+      "id": "s06_positioning",
+      "text": "Let us stay clear about what is and is not claimed. This does not make quadratic attention linear, and after 200-step KL distillation, folded and pruned versions of the same transport-selected skeleton converge to similar recovered perplexity\u2014while zero-shot orthogonal folding stays decisively ahead whenever no post-hoc training is run. What is new is the complete verified pipeline: machine-checked univalence, ShapeSpace quotients, Gram identifiability, and a freestanding zero-libc C23 library turning directly into measured, cross-scale decode speedups and physical KV-cache savings on standard pretrained transformers.",
+      "start": 274.882,
+      "speech": 44.199,
+      "duration": 44.799,
+      "words": [
+        {
+          "word": "Let",
+          "start": 274.952,
+          "end": 275.122
+        },
+        {
+          "word": "us",
+          "start": 275.122,
+          "end": 275.362
+        },
+        {
+          "word": "stay",
+          "start": 275.362,
+          "end": 275.552
+        },
+        {
+          "word": "clear",
+          "start": 275.552,
+          "end": 275.702
+        },
+        {
+          "word": "about",
+          "start": 275.702,
+          "end": 276.192
+        },
+        {
+          "word": "what",
+          "start": 276.192,
+          "end": 276.422
+        },
+        {
+          "word": "is",
+          "start": 276.482,
+          "end": 276.982
+        },
+        {
+          "word": "and",
+          "start": 277.072,
+          "end": 277.342
+        },
+        {
+          "word": "is",
+          "start": 277.342,
+          "end": 277.662
+        },
+        {
+          "word": "not",
+          "start": 277.702,
+          "end": 277.972
+        },
+        {
+          "word": "claimed.",
+          "start": 277.972,
+          "end": 278.142
+        },
+        {
+          "word": "This",
+          "start": 278.682,
+          "end": 278.862
+        },
+        {
+          "word": "does",
+          "start": 278.862,
+          "end": 279.052
+        },
+        {
+          "word": "not",
+          "start": 279.052,
+          "end": 279.412
+        },
+        {
+          "word": "make",
+          "start": 279.412,
+          "end": 279.682
+        },
+        {
+          "word": "quadratic",
+          "start": 279.682,
+          "end": 280.192
+        },
+        {
+          "word": "attention",
+          "start": 280.192,
+          "end": 280.572
+        },
+        {
+          "word": "linear,",
+          "start": 280.572,
+          "end": 281.142
+        },
+        {
+          "word": "and",
+          "start": 281.572,
+          "end": 281.832
+        },
+        {
+          "word": "after",
+          "start": 281.832,
+          "end": 282.012
+        },
+        {
+          "word": "200-step",
+          "start": 282.012,
+          "end": 282.652
+        },
+        {
+          "word": "KL",
+          "start": 282.652,
+          "end": 282.852
+        },
+        {
+          "word": "distillation,",
+          "start": 282.902,
+          "end": 284.122
+        },
+        {
+          "word": "folded",
+          "start": 284.472,
+          "end": 284.972
+        },
+        {
+          "word": "and",
+          "start": 284.972,
+          "end": 285.192
+        },
+        {
+          "word": "pruned",
+          "start": 285.192,
+          "end": 285.562
+        },
+        {
+          "word": "versions",
+          "start": 285.562,
+          "end": 286.022
+        },
+        {
+          "word": "of",
+          "start": 286.022,
+          "end": 286.352
+        },
+        {
+          "word": "the",
+          "start": 286.352,
+          "end": 286.642
+        },
+        {
+          "word": "same",
+          "start": 286.642,
+          "end": 287.042
+        },
+        {
+          "word": "transport-selected",
+          "start": 287.042,
+          "end": 287.582
+        },
+        {
+          "word": "skeleton",
+          "start": 287.582,
+          "end": 287.862
+        },
+        {
+          "word": "converge",
+          "start": 287.862,
+          "end": 288.172
+        },
+        {
+          "word": "to",
+          "start": 288.172,
+          "end": 288.422
+        },
+        {
+          "word": "similar",
+          "start": 288.692,
+          "end": 289.242
+        },
+        {
+          "word": "recovered",
+          "start": 289.242,
+          "end": 290.062
+        },
+        {
+          "word": "perplexity\u2014while",
+          "start": 290.062,
+          "end": 291.512
+        },
+        {
+          "word": "zero-shot",
+          "start": 291.562,
+          "end": 292.612
+        },
+        {
+          "word": "orthogonal",
+          "start": 292.612,
+          "end": 293.352
+        },
+        {
+          "word": "folding",
+          "start": 293.352,
+          "end": 293.862
+        },
+        {
+          "word": "stays",
+          "start": 293.862,
+          "end": 294.002
+        },
+        {
+          "word": "decisively",
+          "start": 294.002,
+          "end": 294.862
+        },
+        {
+          "word": "ahead",
+          "start": 294.862,
+          "end": 295.502
+        },
+        {
+          "word": "whenever",
+          "start": 295.732,
+          "end": 296.402
+        },
+        {
+          "word": "no",
+          "start": 296.402,
+          "end": 296.662
+        },
+        {
+          "word": "post-hoc",
+          "start": 296.662,
+          "end": 296.912
+        },
+        {
+          "word": "training",
+          "start": 296.912,
+          "end": 297.372
+        },
+        {
+          "word": "is",
+          "start": 297.372,
+          "end": 297.612
+        },
+        {
+          "word": "run.",
+          "start": 297.612,
+          "end": 297.732
+        },
+        {
+          "word": "What",
+          "start": 298.312,
+          "end": 298.692
+        },
+        {
+          "word": "is",
+          "start": 298.692,
+          "end": 299.122
+        },
+        {
+          "word": "new",
+          "start": 299.122,
+          "end": 299.302
+        },
+        {
+          "word": "is",
+          "start": 299.302,
+          "end": 299.432
+        },
+        {
+          "word": "the",
+          "start": 299.432,
+          "end": 299.642
+        },
+        {
+          "word": "complete",
+          "start": 299.642,
+          "end": 299.962
+        },
+        {
+          "word": "verified",
+          "start": 299.962,
+          "end": 300.542
+        },
+        {
+          "word": "pipeline:",
+          "start": 300.542,
+          "end": 301.112
+        },
+        {
+          "word": "machine-checked",
+          "start": 301.692,
+          "end": 302.392
+        },
+        {
+          "word": "univalence,",
+          "start": 302.392,
+          "end": 303.232
+        },
+        {
+          "word": "ShapeSpace",
+          "start": 303.572,
+          "end": 304.242
+        },
+        {
+          "word": "quotients,",
+          "start": 304.242,
+          "end": 304.862
+        },
+        {
+          "word": "Gram",
+          "start": 305.232,
+          "end": 305.542
+        },
+        {
+          "word": "identifiability,",
+          "start": 305.542,
+          "end": 306.642
+        },
+        {
+          "word": "and",
+          "start": 307.032,
+          "end": 307.332
+        },
+        {
+          "word": "a",
+          "start": 307.332,
+          "end": 307.632
+        },
+        {
+          "word": "freestanding",
+          "start": 307.632,
+          "end": 308.482
+        },
+        {
+          "word": "zero-libc",
+          "start": 308.482,
+          "end": 309.112
+        },
+        {
+          "word": "C23",
+          "start": 309.112,
+          "end": 309.452
+        },
+        {
+          "word": "library",
+          "start": 309.452,
+          "end": 310.172
+        },
+        {
+          "word": "turning",
+          "start": 310.172,
+          "end": 310.512
+        },
+        {
+          "word": "directly",
+          "start": 310.792,
+          "end": 311.492
+        },
+        {
+          "word": "into",
+          "start": 311.492,
+          "end": 311.842
+        },
+        {
+          "word": "measured,",
+          "start": 311.842,
+          "end": 312.502
+        },
+        {
+          "word": "cross-scale",
+          "start": 312.782,
+          "end": 313.202
+        },
+        {
+          "word": "decode",
+          "start": 313.202,
+          "end": 313.692
+        },
+        {
+          "word": "speedups",
+          "start": 313.692,
+          "end": 314.062
+        },
+        {
+          "word": "and",
+          "start": 314.062,
+          "end": 314.532
+        },
+        {
+          "word": "physical",
+          "start": 314.722,
+          "end": 315.542
+        },
+        {
+          "word": "KV-cache",
+          "start": 315.582,
+          "end": 316.022
+        },
+        {
+          "word": "savings",
+          "start": 316.022,
+          "end": 316.892
+        },
+        {
+          "word": "on",
+          "start": 316.942,
+          "end": 317.222
+        },
+        {
+          "word": "standard",
+          "start": 317.222,
+          "end": 317.602
+        },
+        {
+          "word": "pretrained",
+          "start": 317.602,
+          "end": 318.152
+        },
+        {
+          "word": "transformers.",
+          "start": 318.152,
+          "end": 318.862
+        }
+      ]
+    }
+  ],
+  "tts_model": "elevenlabs/eleven-v4-turbo",
+  "tts_voice": "Brian"
+}
