@@ -125,13 +125,18 @@ cubical_hits def sphericalPoseSurface (P : Type) (m : S2 → P) :
 
 -- **11-Axiom Joint Cubical PRH Witness:**
 -- Simultaneously exercises `bnot_bnot_funext` (`funext₀₀`), `cyclicPoseBundle`
--- (`S1.rec₁` + `ua₀`), `doubleLoop` (`S1.rec₀`), and `s2Surface` (`S2` + `S2.merid` + `S1.loop`).
+-- (`S1.rec₁` + `ua₀`), `doubleLoop` (`S1.rec₀`), and `sphericalPoseSurface`
+-- (`S2` + `S2.north` + `S2.south` + `S2.merid` + `S1.loop`).
 cubical_hits def cubical_joint_pose_hits :
     (_ : @Identity (Bool → Bool) (fun b => bnot (bnot b)) (fun b => b)) ×
     (_ : S1 → Type) ×
     (_ : S1 → S1) ×
-      @Identity (@Identity S2 S2.north S2.south) (S2.merid S1.base) (S2.merid S1.base) :=
-  ⟨bnot_bnot_funext, ⟨cyclicPoseBundle Bool bnot_equiv, ⟨doubleLoop, s2Surface⟩⟩⟩
+      @Identity (@Identity S2 S2.north S2.south)
+        (ap₀ S2 S2 (fun s => s) S2.north S2.south (S2.merid S1.base))
+        (ap₀ S2 S2 (fun s => s) S2.north S2.south (S2.merid S1.base)) :=
+  ⟨bnot_bnot_funext,
+    ⟨cyclicPoseBundle Bool bnot_equiv,
+      ⟨doubleLoop, sphericalPoseSurface S2 (fun s => s)⟩⟩⟩
 
 end PlatonicHoTT.CubicalPoseLoop
 

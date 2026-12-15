@@ -16,5 +16,6 @@ import PlatonicHoTT.CubicalPoseLoopSemantics
 /-!
 # `PlatonicHoTT` — Synthetic Homotopy Type Theory Layer for the Platonic Representation Hypothesis
 
-Built on `witt3rd/HoTTLean` (`GroupoidModel.SetModel.uHomSeq`) and `witt3rd/Poly`.
+Built on `witt3rd/HoTTLean` (both `GroupoidModel.SetModel.uHomSeq` and untruncated CCHM
+`Cubical.cubicalUHomSeq` in `cSet.{4}`) and `witt3rd/Poly`.
 -/
