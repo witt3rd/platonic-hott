@@ -72,6 +72,8 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lak
 - `include/platonic_hott.h`, `abi/platonic_hott.c`, `scripts/build_native.sh` — freestanding zero-libc C23 ABI & build pipeline producing `libplatonic_core.{a,so}` (`nm -u` empty).
 - `examples/bench_transport.c` — C23 differential verification (`{apple, elephant, rat}` + `INT64_MIN/MAX`) and shape+pose vs. brute-force cost benchmark.
 - `examples/demo_prh.c` — minimal 64-line end-to-end C23 demo linking against freestanding `libplatonic_core.a` (packed 4-byte $B_8$ on `INT64_MIN`/`INT64_MAX`, printing before/after memory & timing + Lean theorem provenance).
+- `experiments/pythia_1_4b/` — empirical GPT-NeoX Pythia (`410M / 1.4B / 2.8B`) reproduction harness (`instrument.py`, `ab_retrofit.py`, `fold_heads.py`, `global_cka_fold.py`, `recover_kl.py`, `compound_b8.py`, `README.md`, and saved JSON reports) demonstrating physical head-quotient decode speedups (`+25%–33%` tok/s, `-37.5%` KV cache), 200-step KL recovery, and freestanding C23 `B₈` residual-slice compounding.
+- `docs/PYTHIA-HEAD-QUOTIENT.md` — technical note connecting the verified Lean/HoTT/C23 stack directly to the cross-scale Pythia (`410M → 2.8B`) empirical results.
 - `docs/explainer/platonic-hott-v1/` — narrated 3D WebGL2 continuous-stage explainer (`TREATMENT.md`, `script.txt`, `script.json`, `explainer.src.html`, `build_page.py`, `index.html`, `shoot_all.py`, `render_mp4.py`).
 - `docs/ROADMAP.md` — phased formalization plan connecting `PlatonicCore`, `witt3rd/HoTTLean` (`SetModel` / univalence / HITs), `witt3rd/Poly`, and Mathlib `ℝ` extraction.
 - `CONTRIBUTING.md` — machine-agnostic Lean 4.36.0 setup, verification, and contribution guide.
