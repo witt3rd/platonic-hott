@@ -1,0 +1,92 @@
+{
+  "model_a": {
+    "name": "pythia-2.8b",
+    "layers": 32,
+    "hidden_size": 2560,
+    "vocab_size": 50304
+  },
+  "model_b": {
+    "name": "qwen3-4b",
+    "layers": 36,
+    "hidden_size": 2560,
+    "vocab_size": 151936
+  },
+  "domains": [
+    "biology",
+    "computer_science",
+    "economics",
+    "geography",
+    "history",
+    "mathematics",
+    "music",
+    "physics"
+  ],
+  "n_calib": 80,
+  "n_test": 80,
+  "peak_layer_pair": {
+    "layer_a": 31,
+    "layer_b": 35,
+    "calib_cka": 0.9424,
+    "test_cka": 0.922,
+    "test_gram_cos": 0.922
+  },
+  "subspaces": {
+    "16": {
+      "ortho_err": 6.486878229736562e-15,
+      "unaligned_retrieval": {
+        "top1_pct": 0.0,
+        "top5_pct": 0.0
+      },
+      "aligned_retrieval": {
+        "top1_pct": 71.25,
+        "top5_pct": 97.5
+      },
+      "probe_a_native_pct": 97.5,
+      "probe_b_oracle_pct": 98.75,
+      "probe_a_to_b_unaligned_pct": 0.0,
+      "probe_a_to_b_transported_pct": 100.0,
+      "probe_b_to_a_unaligned_pct": 0.0,
+      "probe_b_to_a_transported_pct": 98.75
+    },
+    "32": {
+      "ortho_err": 9.59627158803379e-15,
+      "unaligned_retrieval": {
+        "top1_pct": 0.0,
+        "top5_pct": 0.0
+      },
+      "aligned_retrieval": {
+        "top1_pct": 85.0,
+        "top5_pct": 100.0
+      },
+      "probe_a_native_pct": 98.75,
+      "probe_b_oracle_pct": 98.75,
+      "probe_a_to_b_unaligned_pct": 0.0,
+      "probe_a_to_b_transported_pct": 98.75,
+      "probe_b_to_a_unaligned_pct": 0.0,
+      "probe_b_to_a_transported_pct": 98.75
+    },
+    "64": {
+      "ortho_err": 1.8790250849713658e-14,
+      "unaligned_retrieval": {
+        "top1_pct": 0.0,
+        "top5_pct": 0.0
+      },
+      "aligned_retrieval": {
+        "top1_pct": 92.5,
+        "top5_pct": 100.0
+      },
+      "probe_a_native_pct": 98.75,
+      "probe_b_oracle_pct": 100.0,
+      "probe_a_to_b_unaligned_pct": 0.0,
+      "probe_a_to_b_transported_pct": 100.0,
+      "probe_b_to_a_unaligned_pct": 0.0,
+      "probe_b_to_a_transported_pct": 97.5
+    }
+  },
+  "bilingual_en_zh_model_b": {
+    "layer": 35,
+    "cka": 0.9592,
+    "top1_pct": 100.0,
+    "top5_pct": 100.0
+  }
+}
