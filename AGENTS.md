@@ -1,19 +1,33 @@
 # platonic-hott
 
-Lean 4.36.0 formalization of the **Platonic Representation Hypothesis (PRH)** through Homotopy Type Theory (HoTT), building on [`witt3rd/HoTTLean`](https://github.com/witt3rd/HoTTLean) and [`witt3rd/Poly`](https://github.com/witt3rd/Poly) with the Verified Bare Metal (VBM) methodology.
+Lean 4.36.0 formalization of the **Platonic Representation Hypothesis (PRH)** through Homotopy Type Theory (HoTT), building on [`witt3rd/HoTTLean`](https://github.com/witt3rd/HoTTLean) (M4 CCHM Cubical + 27-axiom `SetModel`) and [`witt3rd/Poly`](https://github.com/witt3rd/Poly) with the Verified Bare Metal (VBM) methodology—closed end-to-end into a freestanding zero-libc C23 library and cross-scale (`410M → 2.8B`) physical head-quotient speedups on pretrained Pythia transformers.
 
 ## Core Thesis
 
-Treat the platonic representation as a **type** $P$, and a trained model's embedding as a map $f : X \to P$. Two models $f, g : X \to P$ that agree up to an orthogonal transformation / isometry $e : P \simeq P$ are connected by a **path** $\mathsf{ua}(e) : f = g$ in the type of representations. Agreement "up to rotation" is not an approximation tacked on after training—it is the observable shadow of univalence.
+Treat the platonic representation as a **type** $P$, and a trained model's embedding as a map $f : X \to P$. Two models $f, g : X \to P$ that agree up to an orthogonal transformation / isometry $e : P \simeq P$ are connected by a **path** $\mathsf{ua}(e) : f = g$ in the type of representations. Agreement "up to rotation" is not an approximation tacked on after training—it is the observable shadow of univalence. Once alignment is a path, you compute on the shared **shape** once and **transport** the pose instead of recomputing.
 
-## Architecture (Planned 3-Library Hierarchy)
+## Headline Results
 
-| Library | Role | Dependencies |
+- **Zero-Sorry Dual-Model Formal Stack:**
+  - `PlatonicCore` + `PlatonicCoreProofs`: `Init`-only, `nl-fast` dual-kernel verified, compiling to a freestanding zero-libc C23 library (`libplatonic_core.{a,so}`, `8.2 KiB` x86-64 / `9.0 KiB` aarch64, `nm -u` empty).
+  - `PlatonicHoTT` (`HoTTLean@6ebe0e7` M4): compiled into **both** 27-axiom `GroupoidModel.SetModel.uHomSeq` (`S¹`, `Trunc`, `SetQuot` `ShapeSpace`, `Poly.{0}`-backed `WBinTree` `SceneTreeShapeSpace`, `PolyView` descent) **and** untruncated CCHM Cubical Sets `Cubical.cubicalUHomSeq` (`cSet.{4}`, no `isSet` hypothesis, joint `{ua₀, funext₀₀}` soundness).
+  - `PlatonicAnalytic`: Mathlib `v4.36.0` $O(n)$ action, `gram_identifiability` ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), and Linear CKA invariances + `[0, 1]` bounds.
+- **Bare-Metal `B₈` C23 Kernel (`examples/demo_prh.c`):** All `10,321,920` symmetries of $B_8 \subset O(8)$ packed into 4 bytes (`uint32_t`), bit-exact on `INT64_MIN`/`INT64_MAX`, delivering **32× memory** (`128 MiB → 4 MiB + 128 B`) and **~53× compute** wins.
+- **Cross-Scale Pretrained Transformer Speedups ([`docs/PYTHIA-HEAD-QUOTIENT.md`](docs/PYTHIA-HEAD-QUOTIENT.md)):**
+  - Global output-weighted transport-residual orbit selection + static Procrustes folding into `attention.dense` + physical `QKV` / KV-cache slicing across `EleutherAI/pythia-{410m,1.4b,2.8b}` (NVIDIA GB10, `bfloat16`):
+    - **Zero-shot @ 37.5% heads & KV removed:** `+25.4%` (`410M`) → `+30.0%` (`1.4B`) → **`+33.1%` (`2.8B`)** `b16` decode tok/s, exact `-37.5%` physical KV cache (`600 MB` saved on `2.8B`), beating head pruning at **15/15** cross-scale points (`2.71×` lower KL at `2.8B @ 31.25%` with `+0.64 PPL`).
+    - **200-step KL recovery (zero added params):** `Pythia-2.8B @ 37.5%` recovers `WT2 PPL 57.8 → 25.9` (`+1.84` vs. `24.1` baseline, `4.5×` lower KL) while keeping `+31.6%` tok/s and `-37.5%` KV.
+    - **Compound `B₈` C23 quotient:** Layering `64 B` freestanding C23 `B₈` transport (`512×` smaller than `32 KiB O(128)`, `0.00e+00` C23/GPU diff) onto `L20 → L21 slice 10` of the recovered `1.4B @ 37.5%` skeleton composes with zero quality cliff (`WT2 PPL 29.95` vs. `70.72` pruned).
+
+## Architecture (Complete 4-Layer Formal-to-Empirical Stack)
+
+| Layer | Role | Dependencies |
 | --- | --- | --- |
-| **`PlatonicCore/`** | Zero-Mathlib, `Init`-only executable algebraic & transport core: symmetry actions, `Type`-valued `AlignmentWitness`, constructive `transportProbe` / shape+pose factoring, and C23-exported transport kernels (`libplatonic_core`) | Core Lean 4.36.0 `Init` only (freestanding C23 target) |
-| **`PlatonicCoreProofs/`** | Machine-checked proofs for `PlatonicCore` (never linked into C23 artifacts): equivalence laws, kernel/JEPA/world-factoring invariance, transport-instead-of-recompute theorems, and concrete non-vacuity witnesses | `PlatonicCore` + Core Lean 4.36.0 (`nl-fast` verified) |
-| **`PlatonicHoTT/`** *(Phase 2, active)* | Synthetic HoTT formalization inside `witt3rd/HoTTLean` + `witt3rd/Poly`: univalent alignment-as-path (`ua_of_equiv`), synthetic probe transport (`synthetic_transportProbe_comp`), Structure Identity Principle for `RepStructure` (`rep_eq_of_path`), path-induction kernel & JEPA view-consistency invariance, and verified compilation into `GroupoidModel.SetModel.uHomSeq` | `witt3rd/HoTTLean`, `witt3rd/Poly` (Mathlib `v4.36.0`) |
-| **`PlatonicAnalytic/`** *(Phase 3, active)* | Concrete Euclidean / Hilbert-space realization over $\mathbb{R}$: orthogonal group $O(n)$ instantiating `SymGroup`/`SymAction`, continuous linear-probe transport, Gram-matrix identifiability ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), and Linear CKA orthogonal/scale invariance | Mathlib `v4.36.0` |
+| **`PlatonicCore/`** | Zero-Mathlib, `Init`-only executable algebraic & transport core: symmetry actions, `Type`-valued `AlignmentWitness`, constructive `transportProbe` / `ShapePoseFamily`, `LocalAtlas` / `PolyView`, and C23-exported $C_4$ & packed 4-byte $B_8$ kernels (`libplatonic_core`) | Core Lean 4.36.0 `Init` only (freestanding C23 target) |
+| **`PlatonicCoreProofs/`** | Machine-checked proofs for `PlatonicCore` (never linked into C23 artifacts): equivalence laws, kernel/JEPA/world-factoring invariance, transport-instead-of-recompute theorems, `Chart4` cocycle counterexample + Čech gluing, and unconditional `Int64` $B_d$ invariance | `PlatonicCore` + Core Lean 4.36.0 (`nl-fast` verified) |
+| **`PlatonicHoTT/`** | Dual-model synthetic HoTT library on `witt3rd/HoTTLean@6ebe0e7` + `witt3rd/Poly`: 27-axiom `SetModel.uHomSeq` (`ShapeSpace`, `SceneTreeShapeSpace`, `PolyView` descent, `rep_eq_of_equiv`, `transportProbe_ua_beta`), untruncated CCHM Cubical `Cubical.cubicalUHomSeq` (`cSet.{4}`, `CubicalPRH`), and concrete C23 `B₈` vector/tree bridges | `witt3rd/HoTTLean` (M4), `witt3rd/Poly` (Mathlib `v4.36.0`) |
+| **`PlatonicAnalytic/`** | Concrete Euclidean realization over $\mathbb{R}^n$: orthogonal group $O(n)$ instantiating `SymGroup`/`SymAction`, continuous linear-probe transport, `gram_identifiability` ($G_f = G_g \iff \exists Q \in O(n),\ g = Q \circ f$), and Linear CKA invariances + `[0, 1]` bounds | Mathlib `v4.36.0` |
+| **`experiments/pythia_1_4b/`** | Empirical GPT-NeoX Pythia (`410M / 1.4B / 2.8B`) reproduction harness: `pos > 0` CKA instrumentation, gated A/B C23 `B₈` retrofit, physical weight-folded head-quotient sweeps, 200-step KL recovery, and `B₈` residual-slice compounding | PyTorch, Transformers, freestanding `libplatonic_core.so` |
 
 ## Invariants
 
