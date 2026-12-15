@@ -8,6 +8,8 @@ import PlatonicHoTT.HierarchySemantics
 import PlatonicHoTT.SceneDescentSemantics
 import PlatonicHoTT.Bridge
 import PlatonicHoTT.TreeBridge
+import PlatonicHoTT.CubicalPRH
+import PlatonicHoTT.CubicalSemantics
 
 /-!
 # `PlatonicHoTT` — Synthetic Homotopy Type Theory Layer for the Platonic Representation Hypothesis
