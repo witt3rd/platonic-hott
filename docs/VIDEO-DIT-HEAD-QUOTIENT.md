@@ -91,7 +91,48 @@ Measured on an NVIDIA GB10 (`bfloat16`, `768×448`, `124` frames @ 24fps + `32 k
 
 ---
 
-## 5. Reproduction & Exported Demo MP4s
+## 5. Content-Side Platonic Folding Codec (`Shape + Pose` over MiniMax-H3 VAE Latents)
+
+While Sections 3–4 fold redundant symmetry orbits inside the **model weights**, the exact same verified transport primitive (`libplatonic_core.so`, packed 4-byte $B_8 \subset O(8)$) can fold **content bitstreams** directly in VAE latent space:
+
+- **Observation:** `MiniMax-H3`'s Visual VAE produces `24`-channel latents (`24 = 3 × 8`) and its Audio VAE produces `32`-channel stereo latents (`32 = 4 × 8`). Both channel widths factor exactly into 8D blocks matching our freestanding zero-libc C23 $B_8$ kernel (`10,321,920` symmetries packed into `4` bytes, verified bit-exact over $\mathbb{Z}/2^{64}\mathbb{Z}$).
+- **Encoding (`experiments/video_dit/content_fold_codec.py`):** Keep only `50% / 25% / 12.5%` of temporal latent frames (video) or `8`-frame chunks (audio) as canonical `ShapeSpace` representatives, and replace every dropped frame/chunk purely with a compact pose tag relative to its best-orbit representative:
+  - `copy`: pose $= I$ (`2` B index, naive frame-hold baseline).
+  - `b8_c23`: freestanding `libplatonic_core.so` packed `4`-byte $B_8$ pose tags (`3 × 4 = 12` B + scale/shift = `68` B/video frame; `4 × 4 = 16` B + scale/shift = `88` B/audio chunk; verified `0.0e+00` C23/GPU diff).
+  - `procrustes`: dense affine orthogonal $Q \in O(C)$ (`604` B/video frame; `1,060` B/audio chunk).
+
+### Video Content-Side Folding (`768×448 @ 24fps`, `5.17s`, raw `fp16` latent = `2,331 KB / 3,696 kbps`, H.264 MP4 = `2,309 KB`)
+
+| Kept Shapes | Unfolder | Size (Ratio vs. `fp16`) | Bitrate | Unfold Time | Latent CKA | Latent Cos | Video PSNR | Video SSIM |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **50.0%** (`18/37`) | `copy` ($Q=I$) | `1,134.0 KB` (`2.06×`) | `1,798 kbps` | `0.88 ms` | `0.8476` | `0.9562` | `17.57 dB` | `0.6770` |
+| **50.0%** (`18/37`) | **`b8_c23`** (`3 × 4B`) | **`1,135.3 KB`** (`2.05×`) | `1,800 kbps` | **`1.89 ms`** | **`0.9475`** | **`0.9828`** | **`25.65 dB`** (`+8.08`) | **`0.7919`** |
+| **50.0%** (`18/37`) | `procrustes` ($O(24)$) | `1,145.2 KB` (`2.04×`) | `1,816 kbps` | `0.43 ms` | `0.9574` | `0.9869` | `26.32 dB` | `0.7994` |
+| **25.0%** (`9/37`) | `copy` ($Q=I$) | `567.1 KB` (`4.11×`) | `899 kbps` | `0.17 ms` | `0.8530` | `0.9468` | `19.52 dB` | `0.6297` |
+| **25.0%** (`9/37`) | **`b8_c23`** (`1.8 KB` poses) | **`568.9 KB`** (**`4.10×`**) | **`902 kbps`** | **`1.74 ms`** | **`0.9261`** | **`0.9736`** | **`24.55 dB`** (`+5.03`) | **`0.6874`** |
+| **25.0%** (`9/37`) | `procrustes` ($O(24)$) | `583.5 KB` (`3.99×`) | `925 kbps` | `2.61 ms` | `0.9297` | `0.9770` | `24.25 dB` | `0.6771` |
+| **12.5%** (`5/37`) | `copy` ($Q=I$) | `315.1 KB` (`7.40×`) | `500 kbps` | `0.17 ms` | `0.8110` | `0.9354` | `18.00 dB` | `0.5625` |
+| **12.5%** (`5/37`) | **`b8_c23`** (`2.0 KB` poses) | **`317.1 KB`** (**`7.35×`**) | **`503 kbps`** | **`1.96 ms`** | **`0.8999`** | **`0.9655`** | **`22.92 dB`** (`+4.92`) | **`0.6335`** |
+| **12.5%** (`5/37`) | `procrustes` ($O(24)$) | `333.9 KB` (`6.98×`) | `529 kbps` | `0.57 ms` | `0.9063` | `0.9694` | `22.95 dB` | `0.6236` |
+
+### Stereo Audio Content-Side Folding (`32 kHz` stereo, `32` ch = `4 × B₈`, raw `fp16` latent = `25.9 KB / 41.0 kbps`)
+
+| Kept Chunks | Unfolder | Size (Ratio vs. `fp16`) | Bitrate | Unfold Time | Latent CKA | Latent Cos | Wave Cos |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **25.0%** (`6/25`) | `copy` ($Q=I$) | `6.0 KB` (`4.29×`) | `9.6 kbps` | `0.11 ms` | `0.1189` | `0.9049` | `0.2633` |
+| **25.0%** (`6/25`) | **`b8_c23`** (`4 × 4B`) | **`7.7 KB`** (**`3.37×`**) | **`12.2 kbps`** | **`1.48 ms`** | **`0.5022`** (`4.2×`) | **`0.9625`** | **`0.3748`** |
+| **25.0%** (`6/25`) | `procrustes` ($O(32)$) | `25.7 KB` (`1.01×`) | `40.7 kbps` | `0.29 ms` | `0.7816` | `0.9855` | `0.6222` |
+| **12.5%** (`3/25`) | `copy` ($Q=I$) | `3.0 KB` (`8.50×`) | `4.8 kbps` | `0.11 ms` | `0.0685` | `0.8888` | `0.1838` |
+| **12.5%** (`3/25`) | **`b8_c23`** (`4 × 4B`) | **`4.9 KB`** (**`5.24×`**) | **`7.8 kbps`** | **`1.70 ms`** | **`0.4274`** (`6.2×`) | **`0.9567`** | **`0.2959`** |
+| **12.5%** (`3/25`) | `procrustes` ($O(32)$) | `25.8 KB` (`1.00×`) | `40.9 kbps` | `0.32 ms` | `0.7453` | `0.9831` | `0.5706` |
+
+- **Takeaways:**
+  - On video, the freestanding C23 **`B₈` unfolder** (`1.8–2.0 KB` total pose overhead for all dropped frames, `0.0e+00` C23/GPU diff) **matches or beats full dense $O(24)$ Procrustes** at `4.1×` (`24.55 dB` vs. `24.25 dB`) and `7.35×` (`22.92 dB` vs. `22.95 dB`) compression, beats frame-hold by **`+4.9` to `+8.1 dB` PSNR**, and runs in **`1.7–2.0 ms`** (`0.01%` of the `18,797 ms` VAE decode).
+  - On compact stereo audio chunks (`1,024` B/chunk), a dense $O(32)$ Procrustes matrix (`1,058` B/chunk) eliminates compression (`1.00×`), whereas packed `4 × B₈` C23 poses (`88` B/chunk) deliver **`3.37×–5.24×` real bitrate compression (`12.2 → 7.8 kbps` stereo)** with **`4.2×–6.2×` higher CKA** than frame-hold.
+
+---
+
+## 6. Reproduction & Exported Demo MP4s
 
 All scripts and saved JSON reports live in [`experiments/video_dit/`](../experiments/video_dit/):
 
@@ -113,11 +154,16 @@ python3 experiments/video_dit/h3_head_quotient.py \
 # 4. Export comparison MP4s (with native 32 kHz stereo audio)
 python3 experiments/video_dit/h3_export_demos.py \
   --model-dir /path/to/minimax-h3 --embeds h3_prompt_embeds.pt --out-dir h3_demos
+
+# 5. Content-side Platonic folding codec benchmark (freestanding B₈ C23 vs. O(d) vs. copy)
+python3 experiments/video_dit/content_fold_codec.py \
+  --model-dir /path/to/minimax-h3 --mp4 h3_demos/baseline.mp4 \
+  --lib-so .build/native/libplatonic_core.so --out experiments/video_dit/content_fold_codec_report.json
 ```
 
 ---
 
-## 6. Honest Scope & Next Steps
+## 7. Honest Scope & Next Steps
 
 - **Zero-shot ODE drift vs. perceptual quality:** In a 20-step flow-matching ODE, small early-step perturbations shift exact pixel alignment (lowering raw PSNR even when visual coherence remains strong). Our `12.5%` folded skeleton holds `0.928` CKA / `17.71 dB` PSNR zero-shot; at `25%–37.5%`, a short velocity/MSE distillation pass on the surviving attention weights (the DiT analogue of our 200-step Pythia KL pass) is the natural next step to tighten trajectory alignment while keeping the full `+15%–27%` speedup.
 - **Orthogonal to sparse attention:** Because MiniMax-H3's open-source release runs full quadratic attention and physical head-quotienting reduces head count $H$ statically, it composes multiplicatively with future sparse-attention or step-caching (TeaCache/TaylorSeer) optimizations.

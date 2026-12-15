@@ -56,11 +56,11 @@ Full technical writeup: [`docs/CROSS-FAMILY-CONCEPT-MAPPER.md`](docs/CROSS-FAMIL
 - Aligns two completely independent model families (**US EleutherAI `Pythia-2.8B`** [GPT-NeoX, 50k vocab] ↔ **Chinese Alibaba `Qwen3-4B`** [Qwen3 GQA, 152k vocab]) via a single $64 \times 64$ orthogonal matrix $Q \in O(64)$ fitted on 80 concepts (`0.9220` held-out CKA on 80 unseen concepts).
 - Lifts out-of-sample cross-model concept retrieval from **`0.00%`** unaligned to **`92.5%` Top-1 / `100.0%` Top-5**, and takes an 8-domain linear probe trained *only* on Pythia-2.8B from **`0.00%`** unaligned to **`100.0%` zero-shot transported** on Qwen3-4B (matching Qwen's native oracle, with `97.5%–98.75%` in reverse `Qwen → Pythia`).
 
-### 5. Video & Omni-Modal DiT Head Quotient (`Wan2.1-1.3B → MiniMax-H3 33.1B`)
+### 5. Video & Omni-Modal DiT Head Quotient + Content-Side Folding Codec (`Wan2.1-1.3B → MiniMax-H3 33.1B`)
 Full technical writeup: [`docs/VIDEO-DIT-HEAD-QUOTIENT.md`](docs/VIDEO-DIT-HEAD-QUOTIENT.md) · Harness: [`experiments/video_dit/`](experiments/video_dit/)
 
-- Extends global output-weighted transport-residual head folding + physical Q/K/V/O slicing to 3D spacetime Diffusion Transformers (`Wan-AI/Wan2.1-T2V-1.3B` and `MiniMaxAI/MiniMax-H3`, `33.1B` DiT, `50 × 56 = 2,800` heads, joint `768×448 @ 24fps` video + `32 kHz` stereo audio).
-- On **`MiniMax-H3` (zero-shot, zero added params)**: removing `12.5%` (`350/2800`) heads holds **`0.9284` video CKA** / **`0.8481` audio cosine** / **`17.71 dB` PSNR** (`+9.15 dB` over pruning); removing `37.5%` (`1,050/2800`) heads delivers **`+26.7%` real end-to-end denoising speedup** (`210.1s → 165.8s`, saving `44.3s`/clip) with **`6.9×` higher video CKA** (`0.5959` vs `0.0858`) and **`+5.77 dB` PSNR** over matched pruning.
+- **Model-side head quotient (`MiniMaxAI/MiniMax-H3`, `33.1B` DiT, `50 × 56 = 2,800` heads, joint `768×448 @ 24fps` video + `32 kHz` stereo audio):** removing `12.5%` (`350/2800`) heads zero-shot holds **`0.9284` video CKA** / **`0.8481` audio cosine** / **`17.71 dB` PSNR** (`+9.15 dB` over pruning); removing `37.5%` (`1,050/2800`) heads delivers **`+26.7%` real end-to-end denoising speedup** (`210.1s → 165.8s`, saving `44.3s`/clip) with **`6.9×` higher video CKA** (`0.5959` vs `0.0858`) and **`+5.77 dB` PSNR** over matched pruning.
+- **Content-side `B₈` C23 folding codec (`MiniMax-H3` `24`-ch video & `32`-ch audio VAE latents):** unfolding via our freestanding zero-libc `libplatonic_core.so` (`12` B/frame video, `16` B/chunk audio, `0.0e+00` C23/GPU diff, `1.7–2.0 ms` unfold) achieves **`4.10×`–`7.35×` video compression** (`902–503 kbps`, `24.55–22.92 dB` PSNR, `+5.0` to `+8.1 dB` over frame-hold, matching/beating dense $O(24)$ Procrustes) and **`3.37×`–`5.24×` stereo audio compression** (`12.2–7.8 kbps`, `4.2×–6.2×` higher CKA than frame-hold where dense $O(32)$ gives `1.00×`).
 
 ---
 
