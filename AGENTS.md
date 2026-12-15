@@ -98,4 +98,4 @@ ssh mcfeely 'cd ~/src/witt3rd/platonic-hott && eval "$(mise env -s bash)" && lak
 
 ## House Rules
 
-`README.md` is a symlink to `AGENTS.md`. Git and repo-steward conventions live in `fleet-git` and `fleet-caretaker`.
+`README.md` is intentionally standalone (public-facing human documentation for GitHub, kept separate from `AGENTS.md` so internal fleet/build details stay out of `README.md`). Git and repo-steward conventions live in `fleet-git` and `fleet-caretaker`.
